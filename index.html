@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.123"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.123"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.124"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.124"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.123"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.123"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.123"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.123"></script>
-<script src="assets/js/online-presence.js?v=4.51.123"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.123"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.123"></script>
-<script src="assets/js/match-challenges.js?v=4.51.123"></script>
-<script src="assets/js/notification-center.js?v=4.51.123"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.124"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.124"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.124"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.124"></script>
+<script src="assets/js/online-presence.js?v=4.51.124"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.124"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.124"></script>
+<script src="assets/js/match-challenges.js?v=4.51.124"></script>
+<script src="assets/js/notification-center.js?v=4.51.124"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.123 RC</small>
+        <small class="modern-brand-version">v4.51.124 RC</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.123 RC</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.124 RC</div>
         </div>
       </div>
     </div>
@@ -6592,7 +6592,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">RC v4.51.123</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">RC v4.51.124</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6771,7 +6771,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   let adminReportsSync=null;
   let cloudApplyingRemote=false;
   let cloudLastError='';
-  const CLOUD_POLL_MS=2500;
+  const CLOUD_POLL_MS=30000;
 
   function normalizeDataObject(parsed){
     if(!parsed || typeof parsed!=='object') parsed=defaultData();
@@ -7746,7 +7746,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.123 RC',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.124 RC',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8610,10 +8610,27 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     let el=$('seriesPersistenceStatus');if(!el){el=document.createElement('p');el.id='seriesPersistenceStatus';el.setAttribute('role','status');el.style.cssText='padding:10px;overflow-wrap:anywhere';$('tournamentSeriesPanel').prepend(el);}
     el.textContent=text;toast(text);
   }
+  let seriesCacheUnavailable=false;
+  function persistSecureSeriesCache(){
+    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}
+    catch(error){
+      let status=$('seriesCacheStatus');
+      if(!status){
+        status=document.createElement('div');status.id='seriesCacheStatus';status.setAttribute('role','status');status.style.cssText='padding:10px;overflow-wrap:anywhere';
+        const text=document.createElement('p'),retry=document.createElement('button');
+        text.textContent='Série jsou dostupné v paměti, ale místní cache se nepodařila uložit. Po obnovení stránky je nutné načtení z cloudu. Toto není potvrzení zálohy rozehraného zápasu.';
+        retry.type='button';retry.className='btn';retry.textContent='ZKUSIT ULOŽIT MÍSTNÍ CACHE';retry.onclick=()=>persistSecureSeriesCache();
+        status.append(text,retry);$('tournamentSeriesPanel').prepend(status);
+      }
+      if(!seriesCacheUnavailable)toast('Místní cache není dostupná. Podrobnosti jsou v přehledu sérií.');
+      seriesCacheUnavailable=true;return false;
+    }
+    seriesCacheUnavailable=false;$('seriesCacheStatus')?.remove();return true;
+  }
   function publishSecureSeries(series){
     const index=data.tournamentSeries.findIndex(s=>s.id===series.id);if(index<0)data.tournamentSeries.push(series);else data.tournamentSeries[index]=series;
     renderSeriesList();renderTournamentSeriesSelect();if(selectedSeriesId)renderSeriesModal();renderResultsSeries();
-    localStorage.setItem(DB_KEY,JSON.stringify(data));
+    persistSecureSeriesCache();
   }
   const secureSeriesActions=window.TournamentSeriesRepository.createActions({repository:secureSeriesRepository,identity:secureSeriesIdentity,
     pending:busy=>{document.querySelectorAll('#seriesModalBody button').forEach(b=>b.disabled=busy||!!(selectedSeriesId&&!canManageSeries(data.tournamentSeries.find(s=>s.id===selectedSeriesId))));if($('createSeriesBtn'))$('createSeriesBtn').disabled=busy;},confirmed:publishSecureSeries,message:seriesPersistenceMessage});
@@ -8638,7 +8655,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         }else renderSeriesModal();
       }
     }else renderSeriesList();
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){seriesPersistenceMessage('Série byly načteny z cloudu; místní cache není dostupná. Po reloadu je nutné nové načtení.');}
+    if(changed)persistSecureSeriesCache();
     return list;
   }
   function refreshSecureSeriesView(){const scope=JSON.stringify(secureSeriesIdentity());return loadSecureSeries().catch(error=>{if(scope===JSON.stringify(secureSeriesIdentity())&&!['SERIES_SESSION_CHANGED','SERIES_READ_SUPERSEDED','SERIES_BUSY'].includes(error.code))seriesPersistenceMessage('Série nelze načíst; stará appData nejsou náhradní autorita.');});}

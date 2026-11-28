@@ -1,3 +1,11 @@
+## Dominik – úspornější globální obnova a cache sérií (v4.51.124 RC)
+Zadavatel: Dominik
+Datum: 28. 11. 2026
+Změny: Globální /appData interval 30 s místo 2,5 s; úvodní a explicitní obnovy zachované. Nezměněné série znovu nezapisují celý archiv do cache. Samostatný stav selhání s jedním toastem a ručním opakováním místního zápisu; odstranění až po úspěšném zápisu. Potvrzená cloudová publikace používá stejný nevyhazující cache helper.
+Testy: 5 cílených testů PASS; produkční Node 464 PASS / 0 FAIL / 3 SKIP. Skutečná aplikace a repository v izolovaném browseru na 1440/390/320 px: quota/denied, nezměněné obnovy, jediný toast, trvalý stav a ruční oprava PASS, 0 RTDB mutací. Existující cloud-refresh browser: navigace, A/B, logout, pozdní odpovědi, single-flight a návrat spojení PASS. Porovnání proti main c41dc79: 24 → 2 pravidelné GET/min pro každou z větví appData/série/FC; 24 → 1 lokální zápis při 24 stejných načteních sérií. Release gate PASS. První běhy zachytily chybu konců řádků při lokální editaci a kolizi testovacího zachytávání 30s časovačů; opraveny formátováním souboru a zúžením harnessu na CloudRefresh, bez oslabení očekávání. Experimentální a historické audity nebyly opakovány.
+Nasazení: Kandidát, nenasazeno. Produkce v4.51.123 RC; žádné produkční požadavky ani změny Rules.
+Omezení: Polling /matches ve Federal Cupu, Livescore a zálohy zápasů beze změny. Nedostatečná kapacita pro archiv a možné selhání záloh se tím neřeší. Změny z jiného zařízení se automaticky projeví až v následujícím 30s cyklu; výpadek cache je oznámen v přehledu sérií.
+
 Doplnění 25.11.2026 (Dominik): Produkční transport existujícího migrátoru je implementovaný s odděleným schválením čtení/zápisu, explicitním projektem/databází/CLI identitou a fail-closed IAM kontrolou, jedním podmíněným PUT, soukromými úplnými receipts a nezávislým offline verifikátorem. Převod a migrační sekvence beze změny. Lokálně 9 nových +6 původních kontraktů PASS, produkční Node459/0/3skip,15 stávajících engine scénářů a stejná první kopie novým transportem+nezávislá kontrola PASS. CLI provider ověřen pouze na testovacím projektu bez RTDB požadavků; uzavřené živé Auth/Rules4PASS neopakovány. První localhost sandbox chyby zaznamenány jako prostředí. Produkční Firebase nekontaktována; aktivace false, nenasazeno. Viz docs/series-production-migration.md.
 
 # Revize aplikace Poolčítadlo

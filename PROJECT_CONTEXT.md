@@ -1,3 +1,9 @@
+# Globální obnova a místní cache — kandidát v4.51.124 RC (Dominik, 28. 11. 2026)
+
+CloudRefresh nadále vlastní jeden globální interval, nově 30 s. Úvodní 700ms obnova, explicitní refresh, single-flight, identity a visibility ochrany zůstávají původní. Série a FC se dál obnovují ze svých autorit při globálním čtení; /tournamentSeries není nahrazena /appData. Livescore a 25s FC archiv mají nezměněné vlastní intervaly.
+
+loadSecureSeries ukládá DB_KEY jen při změně obsahu. persistSecureSeriesCache sdílí tuto cestu s potvrzenou publikací série; chyba místní cache nezneplatní potvrzený cloudový výsledek. Samostatný seriesCacheStatus přežije ostatní zprávy o operacích a zmizí pouze po úspěšném zápisu tímto helperem. Ruční tlačítko opakuje jen místní zápis aktuálních dat, nikoli cloudovou operaci. Nezměněné neúspěšně uložené série automaticky nespouštějí další serializaci. Stav není perzistován ani vydáván za potvrzení recovery zálohy; problém kapacity archivu a tiše selhávajících záloh zůstává samostatný.
+
 Aktualizace Dominik 25.11.2026: scripts/series-production-migration.cjs přidává produkční vstup nad stejnou sekvencí migrátoru; výchozí offline plan, explicitní projekt/URL, soukromé read/write approvals. Transport načítá existující CLI identitu, kontroluje IAM fail-closed a nikdy neukládá/neprintuje credentials; ETag create-only, žádný retry/root writer. Raw privátní receipts + nezávislý scripts/series-migration-verify.py umožní úplné ověření druhému kontrolujícímu. Nejde o automaticky zajištěnou nezávislou úschovu ani důkaz klidu privilegovaných writerů. Historická tvrzení o chybějícím transportu níže jsou tímto nahrazena; produkční operace/aktivace stále nepovoleny. [Kontrakt](docs/series-production-migration.md).
 
 # Varianta B — kandidát v4.51.123 RC, izolovaná implementace 25. 11. 2026
