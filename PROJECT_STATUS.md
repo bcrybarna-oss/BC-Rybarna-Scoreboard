@@ -1,3 +1,11 @@
+# Kandidát v4.51.124 RC — globální obnova a cache sérií (Dominik, 28. 11. 2026)
+
+Aktuální verze: **v4.51.124 RC**, lokální kandidát; nenasazeno. Základ origin/main c41dc79, produkce v4.51.123 RC (PR #73 sloučen a ověřen v předání). Níže uvedené starší kandidátní záznamy popisují stav před cutover.
+
+Globální /appData obnova 30 s; okamžité úvodní/ruční obnovy zůstávají. Série ukládají cache jen při změně a při explicitním opakování. Neúspěch má samostatný trvalý stav do úspěšného zápisu, bez opakovaných toastů. Livescore, 25s FC archiv, Rules B, autorita sérií i zálohy zápasů nezměněné. Plný archiv se nadále nemusí vejít do místního úložiště.
+
+Ověření: 5 cílených testů PASS; produkční Node 464 PASS / 0 FAIL / 3 SKIP; browser skutečné aplikace 1440/390/320 a existující cloud lifecycle browser PASS. Release gate PASS. Pravidelné obnovy 24 → 2/min a cache zápisy 24 → 1 na stejných vstupech. Žádné produkční požadavky, merge ani deployment; experimenty/historické audity neopakovány.
+
 Aktualizace Dominik 25.11.2026: Úzký produkční transport a CLI/IAM autorizace migrátoru jsou implementované, bez produkčního připojení. Převod/pořadí kontrol zůstává jediné. Offline default plan, samostatné schválení cloudového dry-run čtení a jediného přesně schváleného create; privátní raw receipts/ETag/hashes a nezávislý Python verifier. Produkční Node459PASS/0FAIL/3SKIP, původních15 engine scénářů a první kopie transportem v loopback enginu PASS, provider testprojekt bez RTDB PASS. Živé Auth/Rules4PASS uzavřené/neopakovány. Zbývá provozní schválení skutečné identity/oprávnění, klid writerů, čerstvé snapshoty/Rules, druhý kontrolující a vlastní cutover. Produkce122, kandidát123 nevydán, authority=false. [Transport a přesný postup](docs/series-production-migration.md).
 
 # Kandidát v4.51.123 RC — varianta B implementována izolovaně (Dominik, 25. 11. 2026)
