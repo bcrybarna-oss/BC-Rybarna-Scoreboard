@@ -1,4 +1,6 @@
-# Globální obnova a místní cache — kandidát v4.51.124 RC (Dominik, 28. 11. 2026)
+# Globální obnova a místní cache — nasazeno v4.51.124 RC (Dominik, 28. 11. 2026)
+
+PR #74 je nasazený jako merge 70d6edf; rozsah ověření je v PROJECT_STATUS.md. Starší kandidátní záznamy níže jsou historické.
 
 CloudRefresh nadále vlastní jeden globální interval, nově 30 s. Úvodní 700ms obnova, explicitní refresh, single-flight, identity a visibility ochrany zůstávají původní. Série a FC se dál obnovují ze svých autorit při globálním čtení; /tournamentSeries není nahrazena /appData. Livescore a 25s FC archiv mají nezměněné vlastní intervaly.
 
