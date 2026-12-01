@@ -23,3 +23,5 @@ Cílená oprava neposkytuje transakci přes /matches a /tournaments. Při odmít
 Návrat revertem celého PR v novém vydání, bez vracení dat. Nenasazeno, bez migrace a bez změn Rules B.
 
 Při foreground v Livescore, jeho otevřeném detailu a Federal Cupu ponecháváme původní úplné čtení: activeLiveMatches kombinuje stream s chráněnými aktivními /matches snapshoty, takže samotné odebrání položky streamu nestačí k odstranění starého rozehraného záznamu. Jejich optimalizace vyžaduje samostatnou analýzu; běžná správa turnaje tyto cesty neotevírá.
+
+Protože domovská obrazovka v turnajovém kontextu již předem nestahuje archiv, vstup do globálních/osobních statistik jej v tomto kontextu načte výslovně. Tím se údaje jiného zařízení promítnou i do těchto přehledů; nejde o další čtení při správě turnaje. Browserový test tuto návaznost kontroluje.

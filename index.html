@@ -9958,6 +9958,11 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     }
     if(name==='stats') renderStats();
     if(name==='my-stats') renderMyStats();
+    // In tournament context Home no longer preloads the archive; global statistics still need it explicitly.
+    if(['stats','my-stats'].includes(name)&&cloudAuthenticated&&selectedTournamentId){
+      loadSecureMatches().then(()=>{if(document.querySelector('.screen.active')?.id==='screen-'+name){if(name==='stats')renderStats();else renderMyStats();}})
+        .catch(()=>toast('Aktuální statistiky nelze načíst; zobrazené místní údaje nemusí být aktuální.'));
+    }
     if(name==='federal-cup-2026' || name==='federal-cup-editor'){
       try{if(typeof window.renderFederalCup2026==='function')window.renderFederalCup2026();}catch(e){console.warn('Federal Cup 2026:',e);}
       if(name==='federal-cup-2026'){
