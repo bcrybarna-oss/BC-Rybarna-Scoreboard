@@ -89,7 +89,7 @@ test('Ghost režimy a oddělení ELO/klasických zápasů zůstávají v kódu',
   assert.ok(html.includes('id="ghostMode"'));
   assert.ok(html.includes('id="ghostBallCount"'));
   assert.ok(html.includes('const ghost14On=is14'));
-  const facts=html.match(/function completedRealMatchFacts\(\)\{([\s\S]*?)function playerMatchHistoryFacts\(/);
+  const facts=html.match(/function completedRealMatchFacts\(forElo=false\)\{([\s\S]*?)function playerMatchHistoryFacts\(/);
   assert.ok(facts);
   assert.ok(facts[1].includes('if(m.solo14 || m.ghostMode || m.winnerTableMode || m.doublesMode)return;'));
 });
