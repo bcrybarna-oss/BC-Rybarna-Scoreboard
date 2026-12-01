@@ -1,3 +1,7 @@
+# Kandidát v4.51.125 RC — ELO podle délky a skóre (Jaroslav, 1. 12. 2026)
+
+Aktuální verze: **v4.51.125 RC** (kandidát na větvi `jaroslav/elo-race-score`). Vydání **v4.51.124 RC** je poslední ověřená produkční verze. Release gate, produkční Node (468 PASS / 3 SKIP) a izolovaný browser ELO prošly. Produkční Firebase odmítla anonymní čtení archivů (HTTP 401).
+
 # Nasazeno v4.51.124 RC — globální obnova a cache sérií (Dominik, 28. 11. 2026)
 
 Aktuální verze: **v4.51.124 RC**, nasazeno a v uvedeném rozsahu ověřeno. Nasazeno 28. 11. 2026 přes PR #74, merge `70d6edf4e6c9d07731df1bac5db30115f82b42de`. [Pages 46190733541](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46190733541) build/deploy SUCCESS. Veřejné HTML a 17 vlastních JS odpovídají merge; v4.51.124 RC, polling 30000 ms, autorita sérií true. Veřejný anonymní FC/Livescore desktop 1440 a mobil 390 bez JS chyb. CLI GET-only appData, série a prázdný Livescore PASS; aktivní Rules B sémanticky shodné se schválenými. Publikovaný kód izolovaně 1440/390/320: načtení a opakované obnovy sérií, quota/denied, trvalý stav a ruční oprava PASS, 0 RTDB mutací. Předmerge i main release/produkční Node PASS (464/0/3skip), PR mobil/stream PASS. Experiment 28/2: stejné vady reloadu bez identity a stale UID jako baseline. Produkční data a Rules nebyly měněny. Živé přihlášené UI, fyzický mobil a OBS neověřeny. Údržba tímto není ukončena. Návrat revertem kódu v novém vydání bez vracení dat.

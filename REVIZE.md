@@ -1,3 +1,11 @@
+## Jaroslav – ELO podle délky a skóre (v4.51.125 RC)
+Zadavatel: Jaroslav
+Datum: 1. 12. 2026
+Změny: Společný chronologický přepočet ELO pro žebříček, profily, disciplíny, graf, nasazení a samostatnou Ligu Sever. Délka a skóre upravují základní K = 32, 14.1 používá původní výpočet. Přepočet vynechává nehodnocené formáty a výsledky, zohledňuje turnajové opravy a neduplikuje kopie z pavouka. Aktualizována nápověda.
+Testy: Node 22 produkční sada 468 PASS / 0 FAIL / 3 SKIP a release gate PASS. Izolovaný browser 1440/390 ověřil žebříček, profily, disciplínu, graf, nasazení, ligu, opravy a mazání. SKO 15 scénářů a mobilní sady PASS. Starý historický editor končí na aktivní autoritě sérií stejně jako na main; jeho kompatibilní režim prošel s vypnutou autoritou v izolované kopii. Syntetické porovnání 22 zápasů: A 1688 → 1559, B 1481 → 1512, C 1450 → 1475, D 1459 → 1484, E 1460 → 1485, F 1462 → 1485.
+Nasazení: Kandidát zatím nebyl nasazen.
+Omezení: Anonymní čtení produkčních hráčů, zápasů a turnajů vrací HTTP 401. Produkční žebříček nelze porovnat bez čtecího přístupu. Způsob rekonstrukce Race to je v PROJECT_CONTEXT.md.
+
 ## Dominik – úspornější globální obnova a cache sérií (v4.51.124 RC)
 Zadavatel: Dominik
 Datum: 28. 11. 2026

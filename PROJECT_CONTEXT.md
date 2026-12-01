@@ -1,3 +1,11 @@
+# Přepočet ELO podle délky a skóre — v4.51.125 RC
+
+`replayElo` chronologicky přepočítává nezaokrouhlené hodnoty od 1500 stejnou funkcí pro aplikaci i oddělený ligový žebříček. Body získané vítězem se odečtou poraženému. U 14.1 platí původní K = 32. U 8/9/10-ball se zohledňuje plánované Race to a rozdíl skóre vzhledem k jeho součtu. Zaokrouhlují se pouze zobrazené hodnoty.
+
+Historie používá uložené `target` nebo `raceTo` včetně odkazu na turnaj či ligu. Pokud u turnajového zápasu chybí, použije se jeho konfigurace kola, fáze nebo celého turnaje. Pro ligové dvouhry platí Race to 3. U samostatného zápasu z počítadla bez cíle lze použít skóre vítěze pouze při explicitním dokončení a doloženém začátku i konci. Tento postup vychází z automatického ukončení po dosažení cíle. Ručně zapsaný rackový výsledek bez doloženého cíle zůstává ve výsledcích a statistikách bez vlivu na ELO. Výsledek pod cílem a výsledek, kde cíle dosáhli oba, se do ELO nepromítá. Historický turnaj se zařadí podle data konání. V rámci dne se použije uložené pořadí časů zápisů, pokud je dostupné, a poté klíč zápasu. Starší souhrnné importy v sériích zůstávají podkladem pro body a výsledky série. ELO vychází z archivních zápasů a turnajové struktury.
+
+Klíčem turnajového zápasu je turnaj a pozice v pavouku. Pokud pozice odkazuje na zápas z počítadla, po jeho smazání se kopie v pavouku do ELO nevrací. Oprava potvrzená v turnaji má pro ELO přednost před původním skóre z počítadla. Archivy, herní statistiky, Firebase Rules a autorita `/tournamentSeries` se tím nemění.
+
 # Globální obnova a místní cache — nasazeno v4.51.124 RC (Dominik, 28. 11. 2026)
 
 PR #74 je nasazený jako merge 70d6edf; rozsah ověření je v PROJECT_STATUS.md. Starší kandidátní záznamy níže jsou historické.
