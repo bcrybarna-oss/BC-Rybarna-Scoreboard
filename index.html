@@ -9515,7 +9515,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden && cloudAuthenticated){
       const screen=document.querySelector('.screen.active')?.id||'';
-      const archiveNeeded=['screen-history','screen-stats','screen-my-stats','screen-results','screen-results-tournaments','screen-results-series'].includes(screen);
+      const archiveNeeded=$('liveScoreModal')?.classList.contains('show')||['screen-history','screen-stats','screen-my-stats','screen-results','screen-results-tournaments','screen-results-series','screen-live','screen-federal-cup-2026','screen-federal-cup-editor'].includes(screen);
       const reads=archiveNeeded?[loadSecureMatches(),loadSecureTournaments()]:[refreshTournamentScreenData()];
       Promise.all([...reads,...(SERIES_AUTHORITY_ENABLED?[loadSecureSeries(),loadSecureFederalConfig()]:[])])
         .then(()=>{try{renderHistory();renderStats();renderPlayers();renderTournament();}catch(e){}})

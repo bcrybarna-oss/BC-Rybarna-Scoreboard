@@ -488,3 +488,5 @@ Etapa 2 uzavřena: PR #22 sloučen jako cc3c78959779c02a21fea222524ce7a187145cad
 ## Kandidát94 – vlajky v exportech
 
 Pouze reportFlag pro A1/A2/B používá společné přesné rovné SVG přímo, bez cloth deformačního filtru/předrasterizovaného PNG. Přehled ponechává cloth PNG. PNG1920×1080 a PDF16:9 se stejnými lossless pixely, bez změny layoutu/statistik. Nesloučeno/nenasazeno; produkce93. Detaily docs/federal-report-flags-v4.51.94.md.
+
+Při foreground v Livescore, jeho otevřeném detailu a Federal Cupu ponecháváme původní úplné čtení: activeLiveMatches kombinuje stream s chráněnými aktivními /matches snapshoty, takže samotné odebrání položky streamu nestačí k odstranění starého rozehraného záznamu. Jejich optimalizace vyžaduje samostatnou analýzu; běžná správa turnaje tyto cesty neotevírá.

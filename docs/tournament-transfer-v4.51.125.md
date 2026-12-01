@@ -21,3 +21,5 @@ Stejný produkční browserový scénář: dokončení zápasu → potvrzení v�
 Cílená oprava neposkytuje transakci přes /matches a /tournaments. Při odmítnutí druhého zápisu může samostatný výsledek již existovat; stav zůstane nepotvrzený a nesmí se automaticky opakovat. Úplnou rekonstrukci zachováváme pro tuto i starší neúplnou evidenci. Všechny ostatní celoturnajové PUT a staré klienty tato oprava nepřevádí na nový protokol. Ani foreground nepředstírá soustavné živé sledování detailu.
 
 Návrat revertem celého PR v novém vydání, bez vracení dat. Nenasazeno, bez migrace a bez změn Rules B.
+
+Při foreground v Livescore, jeho otevřeném detailu a Federal Cupu ponecháváme původní úplné čtení: activeLiveMatches kombinuje stream s chráněnými aktivními /matches snapshoty, takže samotné odebrání položky streamu nestačí k odstranění starého rozehraného záznamu. Jejich optimalizace vyžaduje samostatnou analýzu; běžná správa turnaje tyto cesty neotevírá.
