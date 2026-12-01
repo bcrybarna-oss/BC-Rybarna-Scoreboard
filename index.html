@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.124"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.124"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.125"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.125"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.124"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.124"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.124"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.124"></script>
-<script src="assets/js/online-presence.js?v=4.51.124"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.124"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.124"></script>
-<script src="assets/js/match-challenges.js?v=4.51.124"></script>
-<script src="assets/js/notification-center.js?v=4.51.124"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.125"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.125"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.125"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.125"></script>
+<script src="assets/js/online-presence.js?v=4.51.125"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.125"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.125"></script>
+<script src="assets/js/match-challenges.js?v=4.51.125"></script>
+<script src="assets/js/notification-center.js?v=4.51.125"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.124 RC</small>
+        <small class="modern-brand-version">v4.51.125 RC</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.124 RC</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.125 RC</div>
         </div>
       </div>
     </div>
@@ -6592,7 +6592,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">RC v4.51.124</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">RC v4.51.125</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7746,7 +7746,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.124 RC',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.125 RC',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8181,13 +8181,50 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   async function secureTournamentRequest(tournamentId,method,body=null,requestContext=null){
     if(!await ensureCloudToken(requestContext) || (requestContext&&!requestContext.current()))throw new Error('NO_AUTH');
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
+    if(requestContext?.withEtag)opts.headers['X-Firebase-ETag']='true';
+    if(requestContext?.expectedEtag)opts.headers['if-match']=requestContext.expectedEtag;
     if(body!==null) opts.body=JSON.stringify(body);
     const r=await fetch(cloudUrl('tournaments/'+tournamentId),opts);
     if(!r.ok){
       const response=await r.text().catch(()=> '');
       throw new Error('TOURNAMENT_SECURE_'+r.status+(response?': '+response.slice(0,160):''));
     }
-    return await r.json();
+    const value=await r.json();
+    if(requestContext&&!requestContext.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+    return requestContext?.withEtag?{value,etag:r.headers.get('ETag')}:value;
+  }
+
+  const tournamentReads=new Map();
+  const tournamentCloudModels=new WeakSet();
+  function readSecureTournament(tid){
+    const scope=JSON.stringify(secureSeriesIdentity()),key=scope+':'+tid;
+    if(tournamentReads.has(key))return tournamentReads.get(key).promise;
+    const before=JSON.stringify((data.tournaments||[]).find(t=>t.id===tid)||null);
+    const current=()=>scope===JSON.stringify(secureSeriesIdentity());
+    const job={promise:null};tournamentReads.set(key,job);
+    job.promise=Promise.resolve().then(async()=>{
+      const result=await secureTournamentRequest(tid,'GET',null,{current,withEtag:true});
+      if(!current())throw Error('TOURNAMENT_SESSION_CHANGED');
+      if(before!==JSON.stringify((data.tournaments||[]).find(t=>t.id===tid)||null))throw Error('TOURNAMENT_READ_SUPERSEDED');
+      if(!result.value||result.value.id!==tid)throw Error('TOURNAMENT_NOT_FOUND');
+      return {...result,current};
+    }).finally(()=>{if(tournamentReads.get(key)===job)tournamentReads.delete(key);});
+    return job.promise;
+  }
+  async function loadSecureTournament(tid){
+    const result=await readSecureTournament(tid);
+    const t=result.value;if(!result.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+    if(!t.managerUids||typeof t.managerUids!=='object'||Array.isArray(t.managerUids))t.managerUids={};
+    const i=data.tournaments.findIndex(x=>x.id===tid);
+    if(i<0)data.tournaments.push(t);else data.tournaments[i]=t;
+    tournamentCloudModels.add(t);return t;
+  }
+  async function refreshTournamentScreenData(){
+    const screen=document.querySelector('.screen.active')?.id||'';
+    const tid=match?.tournamentLink?.tournamentId||selectedTournamentId;
+    if(tid){await loadSecureTournament(tid);if(screen==='screen-tournament-detail'&&selectedTournamentId===tid)renderTournamentDetail();}
+    else{await loadSecureTournaments();data.tournaments.forEach(t=>tournamentCloudModels.add(t));}
+    renderTournament();
   }
 
   // Series evidence is valid only after a complete, current-account collection read.
@@ -8248,7 +8285,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     finally{if(evidence){evidence.pending--;updateSeriesHistoryNotices();if(evidence===seriesTournamentCoverageForIdentity()&&!evidence.pending&&!evidence.failed&&evidence.completed===evidence.latest){renderResultsSeries();document.querySelectorAll('[data-series-standings-slot]').forEach(el=>{const series=(data.tournamentSeries||[]).find(s=>s.id===el.dataset.seriesStandingsSlot);if(series)el.innerHTML=seriesStandingsHtml(series);});}}}
   }
 
-  async function saveSecureTournament(tournament){
+  async function saveSecureTournament(tournament,requestContext=null){
     if(!tournament || !tournament.id) throw new Error('TOURNAMENT_INVALID');
 
     const copy=JSON.parse(JSON.stringify(tournament));
@@ -8256,11 +8293,13 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     copy.updatedAt=new Date().toISOString();
 
     // JEDINÝ zápis do /tournaments/{id}. Žádné rekurzivní volání.
-    await secureTournamentRequest(copy.id,'PUT',copy);
+    await secureTournamentRequest(copy.id,'PUT',copy,requestContext);
+    if(requestContext&&!requestContext.current())throw Error('TOURNAMENT_SESSION_CHANGED');
 
     const i=(data.tournaments||[]).findIndex(t=>t.id===copy.id);
     if(i>=0) data.tournaments[i]=copy;
     else data.tournaments.push(copy);
+    if(requestContext?.expectedEtag||tournamentCloudModels.has(tournament))tournamentCloudModels.add(copy);
 
     try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
@@ -9475,7 +9514,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   // Secure-list refresh is a separate app-owned job, outside this module's /appData scope.
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden && cloudAuthenticated){
-      Promise.all([loadSecureMatches(),loadSecureTournaments(),...(SERIES_AUTHORITY_ENABLED?[loadSecureSeries(),loadSecureFederalConfig()]:[])])
+      const screen=document.querySelector('.screen.active')?.id||'';
+      const archiveNeeded=['screen-history','screen-stats','screen-my-stats','screen-results','screen-results-tournaments','screen-results-series'].includes(screen);
+      const reads=archiveNeeded?[loadSecureMatches(),loadSecureTournaments()]:[refreshTournamentScreenData()];
+      Promise.all([...reads,...(SERIES_AUTHORITY_ENABLED?[loadSecureSeries(),loadSecureFederalConfig()]:[])])
         .then(()=>{try{renderHistory();renderStats();renderPlayers();renderTournament();}catch(e){}})
         .catch(()=>{});
     }
@@ -14974,13 +15016,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
       renderStats();
       renderPlayers();
 
-      try{
-        await loadSecureMatches();
-        await loadSecureTournaments();
-        reconcileTournamentResultsFromMatches(tournamentId);
-      }catch(e){
-        console.error('Tournament auto-finalize refresh:',e);
-      }
+
 
       renderTournament();
       await returnToTournamentDetail(tournamentId);
@@ -15149,13 +15185,7 @@ $('winnerText').textContent = match.solo14
     renderPlayers();
 
     if(postMatchReturnScreen==='tournament'){
-      try{
-        await loadSecureMatches();
-        await loadSecureTournaments();
-        reconcileTournamentResultsFromMatches(postMatchTournamentId);
-      }catch(e){
-        console.error('Tournament post-match refresh:',e);
-      }
+
 
       const targetTournamentId=postMatchTournamentId||selectedTournamentId||null;
       renderTournament();
@@ -15223,8 +15253,17 @@ $('winnerText').textContent = match.solo14
 
     if(finished.tournamentLink && (finished.status||'complete')==='complete' && finished.winner!==null){
       let linkedTournament=null;
+      const resultScope=JSON.stringify(secureSeriesIdentity());
       try{
-        linkedTournament=processTournamentResult(finished);
+        const fresh=await readSecureTournament(finished.tournamentLink.tournamentId);
+        if(!fresh.etag)throw Error('TOURNAMENT_ETAG_MISSING');
+        const index=data.tournaments.findIndex(t=>t.id===fresh.value.id);
+        if(index<0)data.tournaments.push(fresh.value);else data.tournaments[index]=fresh.value;
+        tournamentCloudModels.add(fresh.value);
+        const previous=findTournamentMatch(fresh.value,finished.tournamentLink.tournamentMatchId);
+        const alreadyDone=previous&&(previous.status==='done'||previous.winnerId);
+        if(alreadyDone&&(previous.scoreCorrection?.at||previous.scoreboardMatchId!==finished.id||previous.score1!==finished.scores?.[0]||previous.score2!==finished.scores?.[1]))throw Error('TOURNAMENT_RESULT_CHANGED');
+        linkedTournament=alreadyDone?fresh.value:processTournamentResult(finished);
         if(!linkedTournament){
           toast('Zápas je uložený, ale nepodařilo se propojit výsledek s turnajem.');
           return false;
@@ -15239,8 +15278,10 @@ $('winnerText').textContent = match.solo14
         // ani u staršího pavouka.
         try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
 
-        await saveSecureTournament(linkedTournament);
+        if(!alreadyDone)await saveSecureTournament(linkedTournament,{current:fresh.current,expectedEtag:fresh.etag});
       }catch(e){
+        if(resultScope!==JSON.stringify(secureSeriesIdentity()))return false;
+        $('tournamentResultModal').classList.remove('show');
         console.error('Tournament result processing/save:',e);
         toast('Chyba při ukládání výsledku turnaje: '+String(e.message||e));
         return false;
@@ -20336,7 +20377,7 @@ function renderSKOTournament(t){
 
     (data.tournaments||[]).forEach(t=>{
       if(targetTournamentId && t.id!==targetTournamentId) return;
-      if(t.historicalStructure)return;
+      if(t.historicalStructure||tournamentCloudModels.has(t))return;
 
       completed
         .filter(sm=>sm.tournamentLink.tournamentId===t.id)
@@ -20400,7 +20441,9 @@ function renderSKOTournament(t){
     return changed;
   }
 
-  async function refreshTournamentFromCloud(tid){
+  async function refreshTournamentFromCloud(tid,reconstruct=false){
+    if(!reconstruct){try{await loadSecureTournament(tid);renderTournament();if(selectedTournamentId===tid)renderTournamentDetail();toast('Turnaj načten z cloudu.');}catch(e){toast('Aktuální turnaj nelze načíst. Místní data nemusí být aktuální.');}return;}
+    if(!confirm('Rekonstrukce stáhne celý archiv zápasů (může mít desítky MB). Pokračovat?'))return;
     toast('Obnovuji turnaj…');
     try{
       await loadSecureMatches();
@@ -20428,6 +20471,8 @@ function renderSKOTournament(t){
   }
 
 
+
+  window.refreshTournamentFromCloud=refreshTournamentFromCloud;
 
   async function cleanupEmptyTournaments(){
     const empty=(data.tournaments||[]).filter(t=>
@@ -20495,7 +20540,7 @@ function renderSKOTournament(t){
     if(t)btn.textContent='Aktuální: '+(t.name||'Turnaj');
   }
 
-window.openTournamentDetail=async function(tid){
+window.openTournamentDetail=async function(tid,confirmed=false){
   if((data.tournaments||[]).some(t=>t.id===tid&&t.historicalStructure)){openHistoricalStructure(tid);return;}
     if(preserveTournamentDetailReturn){
       preserveTournamentDetailReturn=false;
@@ -20505,16 +20550,11 @@ window.openTournamentDetail=async function(tid){
     selectedTournamentId=tid;
     updateCurrentTournamentShortcut();
 
-    let t=(data.tournaments||[]).find(x=>x.id===tid);
-
-    // Cloud načítáme pouze tehdy, když turnaj opravdu není lokálně.
-    if(!t){
-      try{
-        await loadSecureTournaments();
-        t=(data.tournaments||[]).find(x=>x.id===tid);
-      }catch(e){
-        console.error('Open tournament detail:',e);
-      }
+    let t=null;
+    try{t=confirmed?(data.tournaments||[]).find(x=>x.id===tid):await loadSecureTournament(tid);if(t&&confirmed)tournamentCloudModels.add(t);}catch(e){
+      if(!cloudAuthenticated)t=(data.tournaments||[]).find(x=>x.id===tid);
+      toast(t?'Offline místní kopie turnaje; aktuálnost nelze ověřit.':'Aktuální turnaj nelze načíst. Zobrazená místní data nemusí být aktuální.');
+      if(!t)return false;
     }
 
     if(!t){
@@ -20838,7 +20878,7 @@ function renderTournamentDetail(){
     }
 
     if(t.ko)ensureSKOState(t);
-    const repairedOnOpen=rebuildSKOStateFromFinishedMatches(t);
+    const repairedOnOpen=!tournamentCloudModels.has(t)&&rebuildSKOStateFromFinishedMatches(t);
     if(repairedOnOpen){
       try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
       saveSecureTournament(t).catch(e=>console.error('Tournament auto-repair save:',e));
@@ -20902,6 +20942,8 @@ function renderTournamentDetail(){
         ${t.status==='complete' && canManageTournament(t)?'<span class="muted">Skóre opravíš tlačítkem OPRAVIT SKÓRE u příslušného zápasu níže.</span>':''}
         ${tournamentCanSeedFromGroups(t)?`<span class="tournament-badge gold">ČEKÁ NA RUČNÍ NASAZENÍ PLAY-OFF</span>`:''}
         ${t.status==='complete' && tournamentCanHistoricalReseed(t)?`<button class="btn" onclick="openTournamentHistoricalEdit('${t.id}')">UPRAVIT / ZNOVU NASADIT PLAY-OFF</button>`:''}
+        <button class="btn" data-tournament-refresh="${esc(String(t.id))}" onclick="refreshTournamentFromCloud(this.dataset.tournamentRefresh)">OBNOVIT TURNAJ</button>
+        ${canManageTournament(t)?`<button class="btn" data-tournament-refresh="${esc(String(t.id))}" onclick="refreshTournamentFromCloud(this.dataset.tournamentRefresh,true)">REKONSTRUKCE Z ARCHIVU</button>`:''}
         ${canManageTournament(t)?`
           ${canManageTournamentOrganizers(t)?`
             <button class="btn danger" onclick="deleteTournament('${t.id}')">SMAZAT TURNAJ</button>
@@ -24621,7 +24663,7 @@ function renderTournamentDetail(){
     saveData();
     renderTournament();
     showTournamentCreateFeedback('Turnaj byl uložen a ověřen v cloudu.');
-    await openTournamentDetail(t.id);
+    await openTournamentDetail(t.id,true);
     toast('Turnaj byl uložen a ověřen v cloudu.');
   };
 
@@ -24898,18 +24940,7 @@ function renderTournamentDetail(){
         toast('Turnaj se nepodařilo znovu načíst.');
       }
 
-      Promise.allSettled([loadSecureMatches(),loadSecureTournaments()])
-        .then(()=>{
-          try{
-            reconcileTournamentResultsFromMatches(targetTournamentId);
-            if(selectedTournamentId===targetTournamentId){
-              renderTournament();
-              renderTournamentDetail();
-            }
-          }catch(e){
-            console.error('Tournament result background refresh:',e);
-          }
-        });
+
     }else{
       showScreen('tournament');
     }
@@ -26393,36 +26424,7 @@ function openMatchStatsCard(m,isCurrent=false){
           toast('Výsledek uložen. Pokračuj v turnaji.');
         }
 
-        // Cloud pouze dosynchronizujeme na pozadí. Uživatele to nesmí držet
-        // na obrazovce právě skončeného zápasu.
-        Promise.allSettled([loadSecureMatches(),loadSecureTournaments()])
-          .then(async()=>{
-            try{
-              reconcileTournamentResultsFromMatches(targetTournamentId);
-              const refreshedTournament=(data.tournaments||[]).find(x=>x.id===targetTournamentId);
-              if(refreshedTournament){
-                const linkedTm=tournamentMatchId
-                  ? findTournamentMatch(refreshedTournament,tournamentMatchId)
-                  : null;
-                const repaired=forceFinalizeTournamentIfResolved(refreshedTournament,linkedTm);
-                if(repaired || refreshedTournament.status==='complete'){
-                  try{await saveSecureTournament(refreshedTournament);}catch(e){
-                    console.error('Tournament background resave:',e);
-                  }
-                }
-              }
 
-              // Pokud je uživatel stále v tomto turnaji, jen překreslíme aktuální stav.
-              if(selectedTournamentId===targetTournamentId){
-                renderTournament();
-                renderResultsTournaments();
-                renderTournamentDetail();
-              }
-            }catch(e){
-              console.error('Tournament background refresh:',e);
-            }
-          })
-          .catch(e=>console.error('Tournament background sync:',e));
       }else{
         showScreen('history');
       }
@@ -29809,7 +29811,8 @@ function renderStats(){
   };
   window.refreshModernDashboardCloud=async function(){
     if(!cloudAuthenticated)return window.getModernDashboardSnapshot();
-    const jobs=[loadSecurePlayers(),loadSecureMatches(),loadSecureTournaments()];
+    const tid=match?.tournamentLink?.tournamentId||selectedTournamentId;
+    const jobs=[loadSecurePlayers(),...(tid?[loadSecureTournament(tid)]:[loadSecureMatches(),loadSecureTournaments()])];
     if(typeof window.refreshMatchChallenges==='function')jobs.push(window.refreshMatchChallenges(false));
     await Promise.allSettled(jobs);
     return window.getModernDashboardSnapshot();

@@ -1,3 +1,11 @@
+# Kandidát v4.51.125 RC — cílená turnajová obnova (Dominik, 1. 12. 2026)
+
+Aktuální verze: **v4.51.125 RC**, připravený kandidát, nenasazeno; produkce v4.51.124 RC/main c6ef2f5.
+
+Dokončovací handlery a dialogy nečtou celý archiv. Cílený turnaj se obnovuje při otevření/foreground/ruční obnově, včetně ochrany proti starému místnímu archivu, změně účtu a souběžné úpravě. Výsledek se zapisuje pod ETag; explicitní rekonstrukce i souhrnné archivní funkce zůstávají. [Rozsah a ověření](docs/tournament-transfer-v4.51.125.md).
+
+Ověření: 7 cílených unit PASS, produkční Node 471/0/3 SKIP, browser 1440/390 a existující zakládání turnajů 1440/390/320 PASS, release gate PASS. CI bude ověřeno po pushi. Baseline/candidate stejný browserový scénář: 4 → 0 GET celého /matches. Bez produkčního připojení, migrace, Rules změn, merge a deploymentu.
+
 # Nasazeno v4.51.124 RC — globální obnova a cache sérií (Dominik, 28. 11. 2026)
 
 Aktuální verze: **v4.51.124 RC**, nasazeno a v uvedeném rozsahu ověřeno. Nasazeno 28. 11. 2026 přes PR #74, merge `70d6edf4e6c9d07731df1bac5db30115f82b42de`. [Pages 46190733541](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46190733541) build/deploy SUCCESS. Veřejné HTML a 17 vlastních JS odpovídají merge; v4.51.124 RC, polling 30000 ms, autorita sérií true. Veřejný anonymní FC/Livescore desktop 1440 a mobil 390 bez JS chyb. CLI GET-only appData, série a prázdný Livescore PASS; aktivní Rules B sémanticky shodné se schválenými. Publikovaný kód izolovaně 1440/390/320: načtení a opakované obnovy sérií, quota/denied, trvalý stav a ruční oprava PASS, 0 RTDB mutací. Předmerge i main release/produkční Node PASS (464/0/3skip), PR mobil/stream PASS. Experiment 28/2: stejné vady reloadu bez identity a stale UID jako baseline. Produkční data a Rules nebyly měněny. Živé přihlášené UI, fyzický mobil a OBS neověřeny. Údržba tímto není ukončena. Návrat revertem kódu v novém vydání bez vracení dat.

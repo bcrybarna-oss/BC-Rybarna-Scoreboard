@@ -1,3 +1,9 @@
+# Cílené turnajové obnovy — kandidát v4.51.125 RC
+
+readSecureTournament sdílí pouze probíhající GET konkrétního ID a vrací serverový ETag. Identitu (včetně generace) kontroluje před požadavkem i po JSON; změna místního turnaje během čtení odmítne publikaci. loadSecureTournament publikuje serverový model bez načítání samostatných zápasů. WeakSet označuje tyto modely a jejich potvrzené kopie, aby je render/reconcile nezměnil podle staršího lokálního archivu. Žádná nová persistence nebo serverová metadata. Explicitní rekonstrukce načte původní úplné kolekce a používá původní sportovní algoritmy.
+
+persistFinishedMatch uloží samostatný zápas původní cestou, načte cílený turnaj a aplikuje výsledek na čerstvý model. Podmíněný turnajový PUT použije ETag; 412, nedostupný ETag nebo nejasný výsledek nevyvolá automatický retry ani potvrzení úspěchu. Již shodný hotový výsledek se znovu neaplikuje. Existující nechráněné celoturnajové PUT jiných operací/starých klientů zůstávají omezením; tato etapa je nepřepisuje. Dokončovací dialogy už neobnovují celou historii. Foreground vyžaduje archiv pouze na archivních/výsledkových/statistických obrazovkách, jinde obnovuje turnajová data. FC, Livescore polling, 30s appData, série a zálohy zápasů jsou beze změny.
+
 # Globální obnova a místní cache — nasazeno v4.51.124 RC (Dominik, 28. 11. 2026)
 
 PR #74 je nasazený jako merge 70d6edf; rozsah ověření je v PROJECT_STATUS.md. Starší kandidátní záznamy níže jsou historické.
