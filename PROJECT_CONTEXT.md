@@ -1,4 +1,6 @@
-# Přepočet ELO podle délky a skóre — v4.51.125 RC
+# Přepočet ELO podle délky a skóre — nasazeno v4.51.125 RC
+
+Nasazeno 1. 12. 2026 na zadání Jaroslava přes [PR #76](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/pull/76), merge `3cd2414e83c4504c5c9db2c6a9b638ecbfba40e5`. [GitHub Pages 46688824646](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46688824646) a veřejný index.html ověřeny.
 
 `replayElo` chronologicky přepočítává nezaokrouhlené hodnoty od 1500 stejnou funkcí pro aplikaci i oddělený ligový žebříček. Body získané vítězem se odečtou poraženému. U 14.1 platí původní K = 32. U 8/9/10-ball se zohledňuje plánované Race to a rozdíl skóre vzhledem k jeho součtu. Zaokrouhlují se pouze zobrazené hodnoty.
 

@@ -1,6 +1,8 @@
-# Kandidát v4.51.125 RC — ELO podle délky a skóre (Jaroslav, 1. 12. 2026)
+# Nasazeno v4.51.125 RC — ELO podle délky a skóre (Jaroslav, 1. 12. 2026)
 
-Aktuální verze: **v4.51.125 RC** (kandidát na větvi `jaroslav/elo-race-score`). Vydání **v4.51.124 RC** je poslední ověřená produkční verze. Release gate, produkční Node (468 PASS / 3 SKIP) a izolovaný browser ELO prošly. Produkční Firebase odmítla anonymní čtení archivů (HTTP 401).
+Aktuální verze: **v4.51.125 RC**, nasazeno a ověřeno na veřejné URL. [PR #76](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/pull/76), aplikační merge `3cd2414e83c4504c5c9db2c6a9b638ecbfba40e5`. [GitHub Pages 46688824646](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46688824646) build/deploy SUCCESS. Veřejný index.html je bajtově shodný s merge a hlavička zobrazuje v4.51.125 RC.
+
+Před sloučením znovu prošly produkční Node 22 (468 PASS / 0 FAIL / 3 SKIP) a release gate. Na main oba produkční joby prošly. Izolovaný browser ELO, SKO, mobilní a streamové CI prošly. Experimentální sada má 28 PASS a dvě známá selhání obnovy identity, která Jaroslav výslovně schválil ponechat otevřená při vydání. Produkční Firebase odmítla anonymní čtení (HTTP 401) a autorizovaný čtecí přístup nebyl dostupný. Srovnání 22 syntetických zápasů je v REVIZE.md. Produkční data, Rules a autorita sérií se neměnily. Živé přihlášené zobrazení a fyzická zařízení po vydání nebyla ověřena.
 
 # Nasazeno v4.51.124 RC — globální obnova a cache sérií (Dominik, 28. 11. 2026)
 
