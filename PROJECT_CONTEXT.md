@@ -1,8 +1,18 @@
-# Cílené turnajové obnovy — kandidát v4.51.125 RC
+# Cílené turnajové obnovy — kandidát v4.51.126
 
 readSecureTournament sdílí pouze probíhající GET konkrétního ID a vrací serverový ETag. Identitu (včetně generace) kontroluje před požadavkem i po JSON; změna místního turnaje během čtení odmítne publikaci. loadSecureTournament publikuje serverový model bez načítání samostatných zápasů. WeakSet označuje tyto modely a jejich potvrzené kopie, aby je render/reconcile nezměnil podle staršího lokálního archivu. Žádná nová persistence nebo serverová metadata. Explicitní rekonstrukce načte původní úplné kolekce a používá původní sportovní algoritmy.
 
 persistFinishedMatch uloží samostatný zápas původní cestou, načte cílený turnaj a aplikuje výsledek na čerstvý model. Podmíněný turnajový PUT použije ETag; 412, nedostupný ETag nebo nejasný výsledek nevyvolá automatický retry ani potvrzení úspěchu. Již shodný hotový výsledek se znovu neaplikuje. Existující nechráněné celoturnajové PUT jiných operací/starých klientů zůstávají omezením; tato etapa je nepřepisuje. Dokončovací dialogy už neobnovují celou historii. Foreground vyžaduje archiv pouze na archivních/výsledkových/statistických obrazovkách, jinde obnovuje turnajová data. FC, Livescore polling, 30s appData, série a zálohy zápasů jsou beze změny.
+
+# Přepočet ELO podle délky a skóre — nasazeno v4.51.125 RC
+
+Nasazeno 1. 12. 2026 na zadání Jaroslava přes [PR #76](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/pull/76), merge `3cd2414e83c4504c5c9db2c6a9b638ecbfba40e5`. [GitHub Pages 46688824646](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46688824646) a veřejný index.html ověřeny.
+
+`replayElo` chronologicky přepočítává nezaokrouhlené hodnoty od 1500 stejnou funkcí pro aplikaci i oddělený ligový žebříček. Body získané vítězem se odečtou poraženému. U 14.1 platí původní K = 32. U 8/9/10-ball se zohledňuje plánované Race to a rozdíl skóre vzhledem k jeho součtu. Zaokrouhlují se pouze zobrazené hodnoty.
+
+Historie používá uložené `target` nebo `raceTo` včetně odkazu na turnaj či ligu. Pokud u turnajového zápasu chybí, použije se jeho konfigurace kola, fáze nebo celého turnaje. Pro ligové dvouhry platí Race to 3. U samostatného zápasu z počítadla bez cíle lze použít skóre vítěze pouze při explicitním dokončení a doloženém začátku i konci. Tento postup vychází z automatického ukončení po dosažení cíle. Ručně zapsaný rackový výsledek bez doloženého cíle zůstává ve výsledcích a statistikách bez vlivu na ELO. Výsledek pod cílem a výsledek, kde cíle dosáhli oba, se do ELO nepromítá. Historický turnaj se zařadí podle data konání. V rámci dne se použije uložené pořadí časů zápisů, pokud je dostupné, a poté klíč zápasu. Starší souhrnné importy v sériích zůstávají podkladem pro body a výsledky série. ELO vychází z archivních zápasů a turnajové struktury.
+
+Klíčem turnajového zápasu je turnaj a pozice v pavouku. Pokud pozice odkazuje na zápas z počítadla, po jeho smazání se kopie v pavouku do ELO nevrací. Oprava potvrzená v turnaji má pro ELO přednost před původním skóre z počítadla. Archivy, herní statistiky, Firebase Rules a autorita `/tournamentSeries` se tím nemění.
 
 # Globální obnova a místní cache — nasazeno v4.51.124 RC (Dominik, 28. 11. 2026)
 

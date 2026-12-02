@@ -2,19 +2,22 @@
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..');
 function applicationVersion(html){
- const patterns=[/class="modern-brand-version">v(4\.51\.\d+) RC</,/margin-top:5px">v(4\.51\.\d+) RC</,/font-size:11px">RC v(4\.51\.\d+)</,/appVersion:'v(4\.51\.\d+) RC'/];
- const versions=patterns.map(re=>{const m=html.match(re);if(!m)throw Error('Chybí aktivní místo verze: '+re);return m[1];});
- if(new Set(versions).size!==1)throw Error('Aktivní verze nejsou konzistentní: '+versions.join(', '));
+ const patterns=[/class="modern-brand-version">v(4\.51\.\d+)(?: RC)?</,/margin-top:5px">v(4\.51\.\d+)(?: RC)?</,/font-size:11px">(?:RC )?v(4\.51\.\d+)</,/appVersion:'v(4\.51\.\d+)(?: RC)?'/];
+ const matches=patterns.map(re=>{const m=html.match(re);if(!m)throw Error('Chybí aktivní místo verze: '+re);return m;});
+ const versions=matches.map(m=>m[1]);
+ if(new Set(versions).size!==1||new Set(matches.map(m=>/\bRC\b/.test(m[0]))).size!==1)throw Error('Aktivní verze nejsou konzistentní: '+versions.join(', '));
  return versions[0];
 }
 function isApplicationPath(file){
  return file==='index.html'||file==='overlay.html'||file==='download'||/^assets\//.test(file)||/^(?:icon[^/]*|.*logo[^/]*)\.(?:png|jpg|svg|webp)$/i.test(file)||/^(?:capacitor\.config\.|android\/|ios\/)/.test(file);
 }
 function validateRelease({html,revize,status,baseHtml,changed=[]}){
- const version=applicationVersion(html),label='v'+version+' RC';
- const entry=revize.split(/^## /m).slice(1).find(s=>s.split('\n')[0].includes(label));
+ const version=applicationVersion(html),rc=/class="modern-brand-version">v4\.51\.\d+ RC</.test(html),label='v'+version+(rc?' RC':'');
+ // Stable releases start at 126; previous RC baselines and documentation remain valid.
+ if(Number(version.split('.')[2])>=126&&rc)throw Error('Od v4.51.126 používej stabilní verzi bez RC');
+ const entry=revize.split(/^## /m).slice(1).find(s=>s.split('\n')[0].match(/\bv4\.51\.\d+(?: RC)?\b/)?.[0]===label);
  if(!entry)throw Error('REVIZE.md nemá záznam '+label);
- if(!new RegExp('Aktuální verze:\\s*\\*\\*v'+version.replaceAll('.','\\.')+' RC\\*\\*').test(status))throw Error('PROJECT_STATUS.md neuvádí aktuální '+label);
+ if(!new RegExp('Aktuální verze:\\s*\\*\\*v'+version.replaceAll('.','\\.')+(rc?' RC':'')+'\\*\\*').test(status))throw Error('PROJECT_STATUS.md neuvádí aktuální '+label);
  for(const field of ['Zadavatel','Datum','Změny','Testy','Nasazení','Omezení'])if(!new RegExp('^'+field+':\\s*\\S','m').test(entry))throw Error('Revizi chybí pole '+field);
  if(!/^Zadavatel:\s*(Dominik|Jaroslav)\s*$/m.test(entry))throw Error('Revize musí uvádět Dominika nebo Jaroslava');
  if(baseHtml){

@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.125"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.125"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.126"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.126"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.125"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.125"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.125"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.125"></script>
-<script src="assets/js/online-presence.js?v=4.51.125"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.125"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.125"></script>
-<script src="assets/js/match-challenges.js?v=4.51.125"></script>
-<script src="assets/js/notification-center.js?v=4.51.125"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.126"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.126"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.126"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.126"></script>
+<script src="assets/js/online-presence.js?v=4.51.126"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.126"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.126"></script>
+<script src="assets/js/match-challenges.js?v=4.51.126"></script>
+<script src="assets/js/notification-center.js?v=4.51.126"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.125 RC</small>
+        <small class="modern-brand-version">v4.51.126</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.125 RC</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.126</div>
         </div>
       </div>
     </div>
@@ -4146,10 +4146,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <li>MISS a jeho důvod se zobrazují pouze ve statistikách konkrétního zápasu a v jeho reportu.</li>
           <li>Úniky z jistot se dlouhodobě evidují jako počet pokusů a úspěšnost v procentech.</li>
           <li>H2H zobrazuje vzájemné výsledky dvou hráčů.</li>
-          <li>ELO začíná na 1500 a používá K = 32.</li>
+          <li>ELO začíná na 1500. Změna ELO je 32 × (výsledek − očekávaná pravděpodobnost výhry) × koeficient délky × koeficient skóre. Vítěz získá přesně tolik, kolik soupeř ztratí před zaokrouhlením.</li>
+          <li>Koeficient délky pro Race to 1 až 12 je po řadě 0,20; 0,35; 0,50; 0,65; 0,80; 0,90; 1,00; 1,10; 1,20; 1,30; 1,37; 1,44. Pro Race to 13 a více je 1,50.</li>
+          <li>Koeficient skóre je 0,6 + 0,8 × rozdíl skóre ÷ součet skóre. U 14.1 platí původní K = 32 bez těchto koeficientů.</li>
           <li>Ve statistické tabulce jsou přímo pod tabulkou vysvětlivky zkratek: V = výhry, P = prohry, +/- = vyhrané : prohrané racky, 14.1 HR = High Run. U Ghost statistik H:G = body hráče : Ghosta a BIH = Ball in Hand.</li>
           <li>Ghost je dostupný pro 8-ball, 9-ball, 10-ball i 14.1. U 14.1 zapnutí hlavního přepínače Ghost automaticky aktivuje Sólo 14.1 proti Ghostovi a zobrazí nastavení obtížnosti.</li>
-          <li>Ghost, sólo 14.1, Vítěz na stole a dvojice individuální ELO nemění.</li>
+          <li>Do ELO se počítají dokončené dvouhry. Vynechávají se zápasy s přidělenými handicapovými racky, Ghost, sólo, dvojice, týmy, Vítěz na stole, kontumace a volné losy.</li>
           <li>Nedohraný zápas není definitivně uzavřený a lze jej později znovu otevřít.</li>
           <li>Smazání dokončeného zápasu přepočítá statistiky i ELO.</li>
         </ul>
@@ -4454,7 +4456,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         <div id="leaguePlayerStats" style="margin-top:12px"></div>
         <div class="muted" style="font-size:12px;margin-top:9px;line-height:1.45">
           Pořadí: výhry → úspěšnost → rozdíl racků → vyhrané racky.
-          Ligové ELO začíná na 1500 a používá K = 32; rozhodující dvojice se do individuálního ELO nezapočítává.
+          Ligové ELO se počítá samostatně od 1500 podle stejných pravidel jako celkový žebříček. Počítají se dokončené dvouhry 8-ball na Race to 3.
         </div>
       </div>
 
@@ -6020,8 +6022,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     <div class="subpanel" style="margin-top:10px">
       <strong>ELO</strong>
       <div class="muted" style="margin-top:6px;line-height:1.55">
-        ELO je dlouhodobý výkonnostní rating. Začíná na <strong>1500</strong> a po každém dokončeném zápase se přepočítá
-        podle výsledku a síly soupeře. Rostoucí křivka znamená dlouhodobé zlepšování výsledků, klesající křivka naopak ztrátu ratingu.
+        ELO je dlouhodobý výkonnostní rating. Začíná na <strong>1500</strong> a přepočítává se po započitatelných dvouhrách v pořadí jejich odehrání. Vliv zápasu závisí na síle soupeře, Race to a skóre. U 14.1 se používá původní K = 32. Rostoucí křivka znamená dlouhodobé zlepšování výsledků, klesající křivka naopak ztrátu ratingu.
       </div>
     </div>
 
@@ -6592,7 +6593,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">RC v4.51.125</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.126</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7746,7 +7747,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.125 RC',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.126',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -16647,23 +16648,23 @@ $('winnerText').textContent = match.solo14
     updateTournamentCreateButtonLabel();
   };
 
-  function tournamentEloValue(id){
+  function tournamentEloValue(id,ratings){
     // ELO nasazení používá stejné celkové ELO, které se zobrazuje v profilech hráčů.
     // Host / neregistrovaný hráč nemá historii a dostane výchozí hodnotu 1500.
     if(String(id||'').startsWith('guest_') || !data.players?.[id])return ELO_START;
-    return playerElo(id);
+    return ratings?.[id]??playerElo(id);
   }
 
-  function tournamentIdsSortedByElo(ids){
+  function tournamentIdsSortedByElo(ids,ratings=calculateEloRatings()){
     return [...(ids||[])].sort((a,b)=>{
-      const ea=tournamentEloValue(a), eb=tournamentEloValue(b);
+      const ea=tournamentEloValue(a,ratings), eb=tournamentEloValue(b,ratings);
       if(eb!==ea)return eb-ea;
       return tournamentPlayerName(a).localeCompare(tournamentPlayerName(b),'cs');
     });
   }
 
-  function eloSnakeGroups(ids,groupCount){
-    const sorted=tournamentIdsSortedByElo(ids);
+  function eloSnakeGroups(ids,groupCount,ratings){
+    const sorted=tournamentIdsSortedByElo(ids,ratings);
     const count=Math.max(1,Math.min(Number(groupCount||1),sorted.length||1));
     const groups=Array.from({length:count},()=>[]);
     let index=0,dir=1;
@@ -16789,7 +16790,8 @@ $('winnerText').textContent = match.solo14
     panel.querySelector('strong').textContent=manual?'RUČNÍ NASAZENÍ':'NASAZENÍ DLE ELO';
 
     if(eloMode){
-      const sorted=tournamentIdsSortedByElo(selected);
+      const ratings=calculateEloRatings();
+      const sorted=tournamentIdsSortedByElo(selected,ratings);
       const format=$('tournamentFormat')?.value||'dko';
       const groupMode=['groups','groups_sko','groups_dko'].includes(format);
       const groupCount=format==='groups'
@@ -16803,7 +16805,7 @@ $('winnerText').textContent = match.solo14
             : 'Hráči jsou seřazeni podle celkového ELO od nejvyššího. Toto pořadí určuje výchozí nasazení.');
 
       if(groupMode && groupCount>1){
-        const groups=eloSnakeGroups(sorted,groupCount);
+        const groups=eloSnakeGroups(sorted,groupCount,ratings);
         wrap.innerHTML=groups.map((ids,gi)=>`
           <div class="subpanel" style="margin-bottom:12px;border-color:rgba(212,175,55,.38)">
             <strong style="color:var(--gold2)">SKUPINA ${String.fromCharCode(65+gi)}</strong>
@@ -16811,7 +16813,7 @@ $('winnerText').textContent = match.solo14
               ${ids.map((id,pos)=>`
                 <div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #29292d">
                   <span><strong>${pos+1}.</strong> ${esc(tournamentPlayerName(id))}</span>
-                  <span class="elo-badge">ELO ${tournamentEloValue(id)}</span>
+                  <span class="elo-badge">ELO ${tournamentEloValue(id,ratings)}</span>
                 </div>`).join('')}
             </div>
           </div>`).join('');
@@ -16819,7 +16821,7 @@ $('winnerText').textContent = match.solo14
         wrap.innerHTML=sorted.map((id,pos)=>`
           <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #29292d">
             <span><strong>${pos+1}.</strong> ${esc(tournamentPlayerName(id))}</span>
-            <span class="elo-badge">ELO ${tournamentEloValue(id)}</span>
+            <span class="elo-badge">ELO ${tournamentEloValue(id,ratings)}</span>
           </div>`).join('');
       }
       return;
@@ -17032,10 +17034,11 @@ $('winnerText').textContent = match.solo14
     return t?.handicapEnabled ? Math.max(0,Number(t.playerHandicaps?.[id]||0)) : 0;
   }
 
-  function tournamentRaceForMatch(t,m){
+  function tournamentRaceForMatch(t,m,fallback=1){
     const hybrid=['groups_sko','groups_dko'].includes(t?.format);
     const phaseRace=hybrid&&!tournamentMatchIsGroupMatch(t,m)?t.playoffRaceTo:null;
-    const base=Math.max(1,Number(phaseRace||t?.raceTo||1));
+    const configured=Number(phaseRace||t?.raceTo||fallback);
+    const base=fallback===null?(configured>0?configured:null):Math.max(1,configured);
     if(!t?.variableRaceEnabled || !t?.raceByStage)return base;
     const stage=tournamentStageForMatch(t,m);
     const n=stage?Number(t.raceByStage[stage]||0):0;
@@ -23253,6 +23256,8 @@ function renderTournamentDetail(){
         if(saved){
           facts.push({
             key:'M:'+saved.id,
+            leagueLeg:leg,
+            leagueLegKey:'F:'+f.id+':L:'+leg.index,
             source:'saved',
             doubles:false,
             match:saved,
@@ -23271,6 +23276,8 @@ function renderTournamentDetail(){
         if(!hp||!ap)return;
         facts.push({
           key:'F:'+f.id+':L:'+leg.index,
+          leagueLeg:leg,
+          leagueLegKey:'F:'+f.id+':L:'+leg.index,
           source:'fixture',
           doubles:false,
           match:null,
@@ -23416,7 +23423,8 @@ function renderTournamentDetail(){
   function leaguePlayerStatsRows(){
     const facts=leagueFixtureMatchFacts();
     const rows=new Map();
-    const elo=new Map();
+    const eloGames=[];
+    const fixtureLegs=new Map(facts.filter(f=>f.leagueLegKey).map(f=>[f.leagueLegKey,f.leagueLeg]));
 
     function ensureRow(id,name){
       const key=leagueCanonicalPlayerKey(id,name);
@@ -23436,7 +23444,6 @@ function renderTournamentDetail(){
         rows.get(key).name=playerDisplayName(p);
       }
 
-      if(!elo.has(key))elo.set(key,1500);
       return rows.get(key);
     }
 
@@ -23479,17 +23486,27 @@ function renderTournamentDetail(){
         r1.runouts+=Number(f.stats?.[1]?.runouts||0);
       }
 
-      const k0=r0.key,k1=r1.key;
-      const e0=elo.get(k0)??1500,e1=elo.get(k1)??1500;
-      const exp0=1/(1+Math.pow(10,(e1-e0)/400));
-      const score0=Number(f.winner)===0?1:0;
-      elo.set(k0,e0+32*(score0-exp0));
-      elo.set(k1,e1+32*((1-score0)-(1-exp0)));
-      r0.singlesForElo++;r1.singlesForElo++;
+      const m=f.match,leg=f.leagueLeg;
+      const link=m?.leagueLink;
+      const key=f.leagueLegKey||(link?.fixtureId && link.legIndex!=null?'F:'+link.fixtureId+':L:'+link.legIndex:f.key);
+      if(!leg && fixtureLegs.has(key))return;
+      const corrected=leg?.matchId && Date.parse(leg.completedAt)>Date.parse(m?.endedAt);
+      const scores=(corrected || !m?leg?.score:m.scores)||[];
+      const winner=corrected?leg.winner:(m?m.winner:leg?.winner);
+      eloGames.push({
+        key,playerIds:[r0.key,r1.key],scores:[0,1].map(i=>Number(scores[i]??NaN)),winner,endedAt:f.endedAt,
+        discipline:m?.discipline||'8-ball',
+        raceTo:eloRaceTo(m?.target,m?.raceTo,link?.raceTo,3),
+        excluded:eloAdministrativeResult(leg) || (!m && !!leg?.matchId) ||
+          (m && (eloExcludedMatch(m) || matchHandicapScores(m).some(n=>n!==0)))
+      });
     });
 
+    const elo=replayElo(eloGames,game=>{
+      game.playerIds.forEach(key=>rows.get(key).singlesForElo++);
+    });
     rows.forEach(r=>{
-      r.elo=Math.round(elo.get(r.key)??1500);
+      r.elo=Math.round(elo.get(r.key)??ELO_START);
       r.winPct=r.played?Math.round(r.wins/r.played*100):0;
       r.rackDiff=r.racksFor-r.racksAgainst;
     });
@@ -23556,7 +23573,7 @@ function renderTournamentDetail(){
       </table>
     </div>
     <div class="muted" style="font-size:11px;margin-top:7px">
-      * Bez odehrané dvouhry zůstává ligové ELO na výchozí hodnotě 1500.
+      * Bez započitatelné dvouhry zůstává ligové ELO na výchozí hodnotě 1500.
       Čisté hry a dohrávky se zobrazí jen u zápasů, kde byly skutečně evidované počítadlem.
     </div>`;
   }
@@ -27629,34 +27646,72 @@ function renderHistory(){
   const ELO_START=1500;
   const ELO_K=32;
 
-  function calculateEloRatings(discipline=null){
-    const ratings={};
-    Object.keys(data.players||{}).forEach(id=>ratings[id]=ELO_START);
+  const ELO_RACE_FACTORS=[0.20,0.35,0.50,0.65,0.80,0.90,1.00,1.10,1.20,1.30,1.37,1.44,1.50];
 
-    const eligible=completedRealMatchFacts()
-      .filter(f=>{
-        if(!f || !f.winnerId) return false;
-        if(!Array.isArray(f.playerIds) || f.playerIds.length<2) return false;
-        if(!data.players[f.playerIds[0]] || !data.players[f.playerIds[1]]) return false;
-        if(discipline && f.discipline!==discipline) return false;
-        return true;
-      })
-      .sort((a,b)=>new Date(a.endedAt||0)-new Date(b.endedAt||0));
+  function eloRaceTo(...values){
+    return values.map(Number).find(n=>Number.isSafeInteger(n) && n>0)??null;
+  }
 
-    eligible.forEach(f=>{
-      const a=f.playerIds[0],b=f.playerIds[1];
-      const ra=ratings[a]??ELO_START, rb=ratings[b]??ELO_START;
-      const ea=1/(1+Math.pow(10,(rb-ra)/400));
-      const eb=1-ea;
-      const sa=f.winnerId===a?1:0;
-      const sb=f.winnerId===b?1:0;
+  function eloAdministrativeResult(m){
+    return m && (m.bye || m.walkover || m.forfeit || m.forfeited ||
+      ['bye','walkover','forfeit','forfeited'].includes(m.status));
+  }
 
-      ratings[a]=ra+ELO_K*(sa-ea);
-      ratings[b]=rb+ELO_K*(sb-eb);
-    });
+  function eloExcludedMatch(m){
+    return eloAdministrativeResult(m) || m.solo14 || m.solo14GhostMode || m.ghostMode ||
+      m.winnerTableMode || matchIsDoubles(m) || m.federalTeam ||
+      ['team','doubles'].includes(m.federalCupLink?.type);
+  }
 
-    Object.keys(ratings).forEach(id=>ratings[id]=Math.round(ratings[id]));
+  function eloWinnerGain(winnerRating,loserRating,game){
+    const winnerScore=game.scores[game.winner],loserScore=game.scores[1-game.winner];
+    if(!Number.isSafeInteger(winnerScore) || !Number.isSafeInteger(loserScore) ||
+      winnerScore<=loserScore)return null;
+
+    let weight=1;
+    if(game.discipline!=='14.1'){
+      if(!['8-ball','9-ball','10-ball'].includes(game.discipline))return null;
+      const race=game.raceTo??(game.counterFinished?winnerScore:null);
+      if(race===null || winnerScore<race || loserScore<0 || loserScore>=race)return null;
+      const scoreFactor=0.6+0.8*(winnerScore-loserScore)/(winnerScore+loserScore);
+      weight=ELO_RACE_FACTORS[Math.min(race,13)-1]*scoreFactor;
+    }
+
+    const expected=1/(1+Math.pow(10,(loserRating-winnerRating)/400));
+    return ELO_K*(1-expected)*weight;
+  }
+
+  function replayElo(games,onRated){
+    const ratings=new Map();
+    const seen=new Set();
+    const time=value=>Date.parse(value)||0;
+    const ordered=games.slice().sort((a,b)=>time(a.endedAt)-time(b.endedAt) ||
+      time(a.recordedAt)-time(b.recordedAt) || String(a.key).localeCompare(String(b.key)));
+    for(const game of ordered){
+      if(game.excluded || (game.winner!==0 && game.winner!==1))continue;
+      const win=game.playerIds[game.winner],lose=game.playerIds[1-game.winner];
+      if(!win || !lose || win===lose || seen.has(game.key))continue;
+      const rw=ratings.get(win)??ELO_START,rl=ratings.get(lose)??ELO_START;
+      const gain=eloWinnerGain(rw,rl,game);
+      if(gain===null)continue;
+      seen.add(game.key);
+      ratings.set(win,rw+gain);
+      ratings.set(lose,rl-gain);
+      onRated?.(game,ratings);
+    }
     return ratings;
+  }
+
+  function globalEloGames(discipline){
+    return completedRealMatchFacts(true).filter(f=>
+      f.playerIds.every(id=>id && Object.hasOwn(data.players||{},id)) &&
+      (!discipline || f.discipline===discipline));
+  }
+
+  function calculateEloRatings(discipline=null){
+    const ratings=replayElo(globalEloGames(discipline));
+    return Object.fromEntries(Object.keys(data.players||{}).map(id=>
+      [id,Math.round(ratings.get(id)??ELO_START)]));
   }
 
   function playerElo(pid,discipline=null){
@@ -27683,8 +27738,22 @@ function renderHistory(){
     return `<span class="elo-badge" style="margin-left:6px;${full?'':'opacity:.72'}">${full?'ROZŠÍŘENÉ STATISTIKY':'ZÁKLADNÍ SKÓRE'}</span>`;
   }
 
-  function completedRealMatchFacts(){
+  function completedRealMatchFacts(forElo=false){
     const byKey=new Map();
+    const slotsByKey=new Map();
+    const slotsByMatchId=new Map();
+    if(forElo){
+      for(const t of data.tournaments||[]){
+        if(!t?.id)continue;
+        for(const tm of allTournamentMatches(t)){
+          if(!tm?.id)continue;
+          const key='T:'+t.id+'|'+tm.id;
+          const slot={key,t,tm};
+          slotsByKey.set(key,slot);
+          if(tm.scoreboardMatchId)slotsByMatchId.set(tm.scoreboardMatchId,slot);
+        }
+      }
+    }
 
     // Nejdřív vezmeme uložené /matches. U turnajových zápasů deduplikujeme
     // podle tournamentId + tournamentMatchId, ne podle id archivního záznamu.
@@ -27695,9 +27764,13 @@ function renderHistory(){
 
       const tournamentId=m.tournamentLink?.tournamentId||'';
       const tournamentMatchId=m.tournamentLink?.tournamentMatchId||'';
-      const key=(tournamentId && tournamentMatchId)
-        ? 'T:'+tournamentId+'|'+tournamentMatchId
-        : 'M:'+String(m.id||uid());
+      const linkedKey=tournamentId && tournamentMatchId?'T:'+tournamentId+'|'+tournamentMatchId:null;
+      const slot=slotsByMatchId.get(m.id)||slotsByKey.get(linkedKey);
+      const key=slot?.key||linkedKey||(m.id?'M:'+m.id:forElo?null:'M:'+uid());
+      if(!key)return;
+      const archiveId=slot?.tm.scoreboardMatchId;
+      if(forElo && archiveId && !String(archiveId).startsWith('manual_tournament_') &&
+        !slot.tm.manualResult && m.id!==archiveId)return;
 
       const endedAt=m.endedAt||m.finishedAt||m.startedAt||'';
       const fact={
@@ -27723,6 +27796,27 @@ function renderHistory(){
         stats:m.stats||null
       };
 
+      if(forElo){
+        const {t,tm}=slot||{};
+        fact.scores=[Number(m.scores?.[0]??NaN),Number(m.scores?.[1]??NaN)];
+        if(tm?.scoreCorrection){
+          // Opravené skóre je v turnaji a může mít opačné pořadí hráčů.
+          fact.playerIds=[tm.player1Id,tm.player2Id];
+          fact.scores=[Number(tm.score1??NaN),Number(tm.score2??NaN)];
+          fact.winnerId=tm.winnerId;
+        }
+        fact.winner=fact.playerIds.indexOf(fact.winnerId);
+        fact.recordedAt=fact.endedAt;
+        fact.endedAt=t?.historicalDate||fact.endedAt||tm?.finishedAt||t?.createdAt||'';
+        fact.raceTo=eloRaceTo(m.target,m.raceTo,m.tournamentLink?.raceTo,m.leagueLink?.raceTo,
+          tm?.target,tm?.raceTo,slot?tournamentRaceForMatch(t,tm,null):null);
+        fact.counterFinished=!slot && !linkedKey && m.status==='complete' && m.endedAt && m.startedAt;
+        fact.excluded=eloExcludedMatch(m) || eloAdministrativeResult(tm) ||
+          fact.handicapScores.some(n=>n!==0) ||
+          (slot && !Array.isArray(m.handicapScores) &&
+            fact.playerIds.some(id=>tournamentHandicapForPlayer(t,id)!==0));
+      }
+
       const prev=byKey.get(key);
       if(!prev || new Date(fact.endedAt||0)>new Date(prev.endedAt||0)){
         byKey.set(key,fact);
@@ -27739,6 +27833,8 @@ function renderHistory(){
 
         const key='T:'+t.id+'|'+tm.id;
         if(byKey.has(key))return;
+        if(forElo && (!tm.id || (tm.status && tm.status!=='done') || eloAdministrativeResult(tm) ||
+          (tm.scoreboardMatchId && !String(tm.scoreboardMatchId).startsWith('manual_tournament_') && !tm.manualResult)))return;
 
         let winnerId=tm.winnerId||null;
         if(!winnerId && Number.isFinite(Number(tm.score1)) && Number.isFinite(Number(tm.score2))){
@@ -27746,7 +27842,7 @@ function renderHistory(){
           else if(Number(tm.score2)>Number(tm.score1))winnerId=tm.player2Id;
         }
 
-        byKey.set(key,{
+        const fact={
           key,
           source:'tournament',
           evidenceMode:'basic',
@@ -27767,7 +27863,16 @@ function renderHistory(){
           roundLabel:tm.roundLabel||tm.bracket||'',
           endedAt:tm.finishedAt||t.updatedAt||t.createdAt||'',
           stats:null
-        });
+        };
+        if(forElo){
+          fact.winner=fact.playerIds.indexOf(winnerId);
+          fact.scores=[Number(tm.score1??NaN),Number(tm.score2??NaN)];
+          fact.raceTo=eloRaceTo(tm.target,tm.raceTo,tournamentRaceForMatch(t,tm,null));
+          fact.excluded=fact.handicapScores.some(n=>n!==0);
+          fact.recordedAt=tm.finishedAt||tm.manualResultAt;
+          fact.endedAt=t.historicalDate||tm.finishedAt||t.createdAt||t.updatedAt||'';
+        }
+        byKey.set(key,fact);
       });
     });
 
@@ -28220,41 +28325,13 @@ function renderHistory(){
     };
   }
 
-  function chronologicalRealMatchFacts(){
-    return completedRealMatchFacts()
-      .filter(f=>f && f.winnerId && Array.isArray(f.playerIds) && f.playerIds.length>=2)
-      .sort((a,b)=>new Date(a.endedAt||0)-new Date(b.endedAt||0));
-  }
-
   function playerEloTimeline(playerId){
-    const ratings={};
-    Object.keys(data.players||{}).forEach(id=>ratings[id]=ELO_START);
     const out=[];
-
-    chronologicalRealMatchFacts().forEach(f=>{
-      const a=f.playerIds[0], b=f.playerIds[1];
-      if(!a || !b || !f.winnerId)return;
-
-      const ra=ratings[a]??ELO_START;
-      const rb=ratings[b]??ELO_START;
-      const ea=1/(1+Math.pow(10,(rb-ra)/400));
-      const eb=1-ea;
-      const sa=f.winnerId===a?1:0;
-      const sb=f.winnerId===b?1:0;
-
-      ratings[a]=ra+ELO_K*(sa-ea);
-      ratings[b]=rb+ELO_K*(sb-eb);
-
-      if(a===playerId || b===playerId){
-        out.push({
-          n:out.length+1,
-          value:Math.round(ratings[playerId]??ELO_START),
-          date:f.endedAt||'',
-          fact:f
-        });
+    replayElo(globalEloGames(),(f,ratings)=>{
+      if(f.playerIds.includes(playerId)){
+        out.push({n:out.length+1,value:Math.round(ratings.get(playerId)),date:f.endedAt||'',fact:f});
       }
     });
-
     return out;
   }
 
@@ -29344,7 +29421,7 @@ function renderHistory(){
         <div><span class="muted">JUMP SHOT</span><div style="font-size:21px;font-weight:900">${detailedRatio(a,'jump')}</div></div><div><span class="muted">BANK SHOT</span><div style="font-size:21px;font-weight:900">${detailedRatio(a,'bank')}</div></div>
         <div><span class="muted">Fauly</span><div style="font-size:21px;font-weight:900">${a.fouls||0}</div></div><div><span class="muted">3-foul prohry</span><div style="font-size:21px;font-weight:900">${a.threeFoulLosses||0}</div></div><div><span class="muted">Vyhraná tempa</span><div style="font-size:21px;font-weight:900">${a.lagWins||0}</div></div>
         ${(discipline==='14.1'||discipline==='all')?`<div><span class="muted">14.1 High Run</span><div style="font-size:21px;font-weight:900">${a.highRun14||0}</div></div><div><span class="muted">14.1 sólo session</span><div style="font-size:21px;font-weight:900">${a.soloSessions14||0}</div></div>`:''}
-      </div><div class="muted" style="margin-top:10px">Detailní herní statistiky se počítají pouze ze zápasů vedených přes rozšířené počítadlo. Výsledky, W/L, ELO a racky zahrnují i základní evidenci.</div></div>
+      </div><div class="muted" style="margin-top:10px">Detailní herní statistiky se počítají pouze ze zápasů vedených přes rozšířené počítadlo. Výsledky, W/L a racky zahrnují i základní evidenci. ELO používá pouze započitatelné dvouhry.</div></div>
       <div class="subpanel"><div style="font-weight:950;font-size:18px;margin-bottom:10px">POSLEDNÍ ZÁPASY</div>${recent.length?recent.map(f=>myStatsFactLine(f,pid)).join(''):'<div class="empty">V této disciplíně zatím nejsou uložené zápasy.</div>'}</div>`;
   }
   window.renderMyStats=renderMyStats;
@@ -29366,10 +29443,10 @@ function renderStats(){
       <div class="muted">
         Toto není oficiální žebříček hráčů. Jde pouze o statistický přehled všech hráčů, u kterých byl do aplikace zaznamenán výsledek zápasu nebo turnaje. Přehled slouží výhradně ke statistickým a analytickým účelům.<br><br>
         Ve statistikách se mohou zobrazovat také hráči, kteří zatím nemají vytvořený vlastní profil v aplikaci. Jakmile je jejich profil později založen a správně přiřazen, dříve zaznamenané výsledky a statistiky se k hráči zpětně přiřadí.<br><br>
-        <strong>Výsledkové údaje</strong> (zápasy, výhry/prohry, ELO a racková bilance) používají všechny evidované zápasy. <strong>Detailní herní statistiky</strong> (break, jistoty, úniky, Resafe, B&amp;R conversion apod.) se počítají pouze ze zápasů vedených přes <strong>ROZŠÍŘENÉ POČÍTADLO</strong>.
+        <strong>Výsledkové údaje</strong> (zápasy, výhry/prohry a racková bilance) používají evidované zápasy podle pravidel příslušné statistiky. <strong>Detailní herní statistiky</strong> (break, jistoty, úniky, Resafe, B&amp;R conversion apod.) se počítají pouze ze zápasů vedených přes <strong>ROZŠÍŘENÉ POČÍTADLO</strong>.
       </div>
     </div>
-    <div class="muted" style="margin-bottom:8px">ELO začíná na ${ELO_START} • K=${ELO_K} • počítají se pouze dokončené zápasy hráč vs hráč.</div>
+    <div class="muted" style="margin-bottom:8px">ELO začíná na ${ELO_START}. U rackových disciplín závisí na Race to a skóre. U 14.1 platí původní K = ${ELO_K}. Počítají se dokončené dvouhry bez přidělených handicapových racků.</div>
     <div style="overflow:auto"><table class="stats-table">
       <thead><tr><th>Hráč</th><th>ELO</th><th>Zápasy</th><th>Rozšířeně</th><th>V</th><th>P</th><th>+/-</th><th>Breaky</th><th>Faul z breaku</th><th>Dry break</th><th>Soft break</th><th>Úspěšnost breaku</th><th>Koule z breaku</th><th>Ø / break</th><th>Eso</th><th>Čisté</th><th>Dohrávky</th><th>Jistoty</th><th>Úspěšnost jistot</th><th>Úspěšnost úniků z jistot</th><th class="resafe-label">Resafe</th><th>14.1 sólo</th><th>14.1 HR</th></tr></thead>
       <tbody>${rows.map(x=>{

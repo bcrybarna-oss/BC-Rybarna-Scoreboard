@@ -1,4 +1,4 @@
-# Cílené obnovování turnaje – v4.51.125 RC
+# Cílené obnovování turnaje – v4.51.126
 
 Zadavatel Dominik, 1. 12. 2026. Základ main c6ef2f5; pouze izolované REST mocky, žádná produkční Firebase.
 
@@ -25,3 +25,9 @@ Návrat revertem celého PR v novém vydání, bez vracení dat. Nenasazeno, bez
 Při foreground v Livescore, jeho otevřeném detailu a Federal Cupu ponecháváme původní úplné čtení: activeLiveMatches kombinuje stream s chráněnými aktivními /matches snapshoty, takže samotné odebrání položky streamu nestačí k odstranění starého rozehraného záznamu. Jejich optimalizace vyžaduje samostatnou analýzu; běžná správa turnaje tyto cesty neotevírá.
 
 Protože domovská obrazovka v turnajovém kontextu již předem nestahuje archiv, vstup do globálních/osobních statistik jej v tomto kontextu načte výslovně. Tím se údaje jiného zařízení promítnou i do těchto přehledů; nejde o další čtení při správě turnaje. Browserový test tuto návaznost kontroluje.
+
+## Integrace 2. 12. 2026
+
+PR #75 byl začleněn proti main 1301345 (PR #76/#77). ELO algoritmus, jeho browserové a jednotkové testy i dokumentované nasazení Jaroslava jsou zachovány. Konflikty byly pouze v úvodních záznamech PROJECT_CONTEXT.md, PROJECT_STATUS.md a REVIZE.md; oba záznamy zůstaly. Aktivní vydání je nově v4.51.126 bez RC; release kontrola musí nadále přijímat historické RC baseline a odmítat RC u vydání od 126. Původní výkonová analýza se neopakuje.
+
+Integrovaná verze: produkční Node 477 PASS / 0 FAIL / 3 SKIP; 20 cílených unit kontrol (ELO, turnajové čtení a release pravidla) PASS; ELO browser i turnajový browser na 1440/390 px PASS, release gate PASS. Počáteční browserový běh skončil před testy chybějícím starým runtime modulem; po použití aktuální přibalené cesty prošel bez změny testů. Výsledný diff vůči main nemění ELO funkce ani testy Jaroslava.
