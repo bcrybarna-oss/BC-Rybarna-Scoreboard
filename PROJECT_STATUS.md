@@ -1,3 +1,11 @@
+# Kandidát v4.51.128 — pořadí Každý s každým (Dominik, 2. 12. 2026)
+
+Aktuální verze: **v4.51.128**, připravený kandidát, nenasazeno. Základ origin/main 4e09029, poslední vydání v4.51.127 podle zadání.
+
+Nová pravidla a důkazy rozhodnutí sdílí tabulka, konečné výsledky a série. Nerozhodné shody čekají na tempo/ruční pořadí; dotčená umístění a body se nevymýšlejí. Konečné pořadí lze opravit bez změny zápasů, s auditem a návratem k automatice, přes čerstvý cílený turnaj a ETag. Staré turnaje bez verze pravidel zachovávají výsledky a body do explicitního přijetí pořadatelem. [Rozsah a omezení](docs/round-robin-ranking-v4.51.128.md).
+
+11 cílených unit PASS, izolovaný browser desktop/mobil PASS. Produkční Node 495 PASS / 0 FAIL / 3 SKIP; release gate PASS. Žádné produkční Firebase operace, Rules změny, merge ani deployment.
+
 # Kandidát v4.51.127 — propojení hosta s profilem (Dominik, 2. 12. 2026)
 
 Aktuální verze: **v4.51.127**, kandidát; nenasazeno. Základ origin/main 272112c (PR #75); v4.51.126 je poslední schválené vydání podle zadání. Historické záznamy níže zachované.

@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.127"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.127"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.128"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.128"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.127"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.127"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.127"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.127"></script>
-<script src="assets/js/online-presence.js?v=4.51.127"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.127"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.127"></script>
-<script src="assets/js/match-challenges.js?v=4.51.127"></script>
-<script src="assets/js/notification-center.js?v=4.51.127"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.128"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.128"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.128"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.128"></script>
+<script src="assets/js/online-presence.js?v=4.51.128"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.128"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.128"></script>
+<script src="assets/js/match-challenges.js?v=4.51.128"></script>
+<script src="assets/js/notification-center.js?v=4.51.128"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.127</small>
+        <small class="modern-brand-version">v4.51.128</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.127</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.128</div>
         </div>
       </div>
     </div>
@@ -6594,7 +6594,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.127</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.128</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7749,7 +7749,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.127',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.128',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -17694,6 +17694,7 @@ $('winnerText').textContent = match.solo14
   function generateHybridTournament(name,playerIds,discipline,raceTo,breakMode,groupCount,advancePerGroup,playoffType,guests={},tableCount=1,seedingMode='random',thirdPlacePlayoff=false){
     const base=generateGroupTournament(name,playerIds,discipline,raceTo,breakMode,groupCount,guests,tableCount,seedingMode);
     base.format=playoffType==='dko'?'groups_dko':'groups_sko';
+    delete base.roundRobinRanking;
     base.advancePerGroup=Math.max(1,Number(advancePerGroup||2));
     base.seedingMode=seedingMode;
     base.playoffType=playoffType;
@@ -18354,6 +18355,7 @@ $('winnerText').textContent = match.solo14
       });
     });
     const t={id:uid(),createdByUid:cloudUid||'',managerUids:{},name,format:'groups',discipline,raceTo,breakMode,seedingMode,tableCount:Math.max(1,tableCount),createdAt:new Date().toISOString(),status:'active',playerIds:[...playerIds],guests:JSON.parse(JSON.stringify(guests)),groups};
+    t.roundRobinRanking={version:1};
     assignTournamentTables(t);
     return t;
   }
@@ -18713,7 +18715,123 @@ $('winnerText').textContent = match.solo14
     return out;
   }
 
+  function roundRobinModern(t){return t?.format==='groups'&&t.roundRobinRanking?.version===1;}
+  function roundRobinScoreKey(t){
+    return JSON.stringify((t.groups||[]).map(g=>({id:g.id,players:g.players,matches:(g.matches||[]).map(m=>[m.id,m.player1Id,m.player2Id,m.status,m.winnerId,m.loserId,m.score1,m.score2])})));
+  }
+  function roundRobinManualPlaces(t){return t.historicalStructure?.manualPlaces||t.manualPlaces;}
+  function roundRobinGroupRows(group,t,automatic=false){
+    const rows=rawGroupRows(group),meta=t.roundRobinRanking||{},valid=meta.scoreKey===roundRobinScoreKey(t);
+    const buckets=(items,value)=>{const map=new Map();for(const r of items){const k=value(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r);}return [...map.keys()].sort((a,b)=>b-a).map(k=>map.get(k));};
+    const explainMini=(items,criterion)=>{
+      if(items.length===2&&criterion==='miniWins'){
+        const games=(group.matches||[]).filter(m=>items.some(r=>r.id===m.player1Id)&&items.some(r=>r.id===m.player2Id)&&(m.status==='done'||m.winnerId));
+        if(games.length===1)return 'O pořadí rozhodl vzájemný zápas '+games[0].score1+':'+games[0].score2+'.';
+      }
+      return criterion==='miniWins'?'O pořadí rozhodl počet výher v minitabulce.':'O pořadí rozhodl rozdíl racků v minitabulce.';
+    };
+    function resolve(items,path=[]){
+      if(items.length<2)return items.map(r=>({...r,tieInfo:path.join(' ')}));
+      const mini=new Map(groupHeadToHeadMini(group,items.map(r=>r.id)).map(r=>[r.id,r]));
+      for(const field of ['v','diff']){
+        const parts=buckets(items,r=>mini.get(r.id)[field]);
+        if(parts.length>1)return parts.flatMap(part=>resolve(part,[...path,explainMini(items,field==='v'?'miniWins':'miniDiff')]));
+      }
+      function total(part,fields,notes){
+        if(part.length===1)return part.map(r=>({...r,tieInfo:notes.join(' ')}));
+        if(fields.length){const [field,...rest]=fields;const parts=buckets(part,r=>r[field]);return parts.flatMap(p=>total(p,rest,parts.length>1?[...notes,field==='diff'?'Minitabulka nerozhodla, rozhodl lepší celkový rozdíl racků.':'Rozhodl celkový počet vyhraných racků.']:notes));}
+        const ids=part.map(r=>r.id),decision=!automatic&&valid&&(meta.decisions||[]).find(d=>d.ids.length===ids.length&&d.ids.every(id=>ids.includes(id))&&d.order.length===ids.length&&new Set(d.order).size===ids.length&&d.order.every(id=>ids.includes(id)));
+        if(decision)return decision.order.map(id=>({...part.find(r=>r.id===id),tieInfo:decision.method==='tempo'?'Pořadí bylo rozhodnuto tempem.':'Pořadí ručně určil pořadatel.'}));
+        return part.map(r=>({...r,unresolved:true,tieIds:ids,tieInfo:'Automatická kritéria nerozhodla. Čeká se na tempo nebo ruční rozhodnutí pořadatele.'}));
+      }
+      return total(items,['diff','rf'],path);
+    }
+    let ordered=buckets(rows,r=>r.v).flatMap(cohort=>resolve(cohort));
+    const manual=!automatic&&roundRobinManualPlaces(t);
+    if(manual&&valid&&manual.length===(t.playerIds||[]).length){
+      ordered=ordered.map(r=>({...r,unresolved:false,tieIds:null,tieInfo:'Pořadí ručně upravil pořadatel.',place:manual.find(p=>p.playerId===r.id)?.place})).sort((a,b)=>a.place-b.place);
+    }else{
+      ordered=ordered.map((r,i,all)=>({...r,place:r.unresolved?null:i+1}));
+      if(!automatic&&(manual||meta.manualActive||(meta.decisions||[]).length)&&!valid)ordered=ordered.map(r=>({...r,place:null,unresolved:true,tieInfo:'Po opravě výsledku musí pořadatel ověřit platnost ručního rozhodnutí.'}));
+    }
+    const counts=new Map();rows.forEach(r=>counts.set(r.v,(counts.get(r.v)||0)+1));
+    return ordered.map(r=>({...r,hasEqualWins:counts.get(r.v)>1}));
+  }
+  function roundRobinInfoHtml(t,id){
+    if(!roundRobinModern(t))return '';
+    const g=(t.groups||[]).find(g=>g.players.includes(id)),r=g&&roundRobinGroupRows(g,t).find(r=>r.id===id);
+    if(!r?.hasEqualWins)return '';
+    return `<button type="button" class="btn" style="padding:1px 5px" aria-label="Vysvětlení pořadí" data-explanation="${esc(r.tieInfo)}" onclick="alert(this.dataset.explanation)">ⓘ</button>`;
+  }
+  function roundRobinControls(t){
+    if(t?.format!=='groups'||!groupPhaseComplete(t))return '';
+    const modern=roundRobinModern(t),manual=roundRobinManualPlaces(t),stale=modern&&(manual||t.roundRobinRanking.manualActive||(t.roundRobinRanking.decisions||[]).length)&&t.roundRobinRanking.scoreKey!==roundRobinScoreKey(t);
+    const unresolved=modern?(t.groups||[]).flatMap(g=>roundRobinGroupRows(g,t)).filter(r=>r.unresolved):[];
+    const button=(mode,text,ids=[])=>`<button type="button" class="btn" data-tid="${esc(t.id)}" data-ids="${esc(JSON.stringify(ids))}" data-mode="${mode}" onclick="openRoundRobinOrder(this.dataset.tid,this.dataset.mode,JSON.parse(this.dataset.ids))">${text}</button>`;
+    const ties=new Map();unresolved.filter(r=>r.tieIds).forEach(r=>ties.set(JSON.stringify([...r.tieIds].sort()),r.tieIds));
+    return `<div class="subpanel" style="margin-bottom:12px">${!modern?'<p>Historické pořadí zůstává zachované. Nová pravidla použijí až výslovně potvrzené pořadí pořadatele.</p>':''}${stale?'<p role="alert">Skóre se změnilo. Ověř platnost ručního pořadí; do ověření se umístění a body nepřidělují.</p>':''}${unresolved.length?'<p role="status">Konečné pořadí obsahuje nevyřešenou shodu nebo rozhodnutí čekající na ověření. U těchto hráčů se body zatím nepřidělují.</p>':''}${cloudAuthenticated&&canManageTournament(t)?`${button('manual','UPRAVIT KONEČNÉ POŘADÍ')} ${button('auto',modern?'VRÁTIT K AUTOMATICKÉMU POŘADÍ':'POTVRDIT NOVÁ AUTOMATICKÁ PRAVIDLA')}${[...ties.values()].map(ids=>`<p>${ids.map(id=>esc(tournamentPlayerName(id,t))).join(', ')}<br>${button('tempo','ROZHODNOUT TEMPEM',ids)} ${button('tie','URČIT POŘADÍ RUČNĚ',ids)}</p>`).join('')}`:''}</div>`;
+  }
+  let roundRobinOrderContext=null,roundRobinOrderPending=null,roundRobinOpenGeneration=0;
+  window.openRoundRobinOrder=async function(tid,mode,ids=[]){
+    if(roundRobinOrderPending)return;
+    try{
+      const generation=++roundRobinOpenGeneration,scope=JSON.stringify(secureSeriesIdentity()),fresh=await readSecureTournament(tid),t=fresh.value;
+      if(generation!==roundRobinOpenGeneration||!cloudAuthenticated||scope!==JSON.stringify(secureSeriesIdentity())||!canManageTournament(t)||t.format!=='groups'||!groupPhaseComplete(t))throw Error('RR_PERMISSION');
+      const preview={...t,roundRobinRanking:{version:1}},automatic=(t.groups||[]).flatMap(g=>roundRobinGroupRows(g,preview,true));
+      const selected=['tie','tempo'].includes(mode)?automatic.filter(r=>ids.includes(r.id)):automatic.slice();
+      if(mode==='manual'&&roundRobinManualPlaces(t))selected.sort((a,b)=>(roundRobinManualPlaces(t).find(r=>r.playerId===a.id)?.place||999)-(roundRobinManualPlaces(t).find(r=>r.playerId===b.id)?.place||999));
+      if(!selected.length)throw Error('RR_ORDER');
+      roundRobinOrderContext={tid,mode,ids:selected.map(r=>r.id),scope,fingerprint:historicalFingerprint(t)};
+      const old=$('roundRobinOrderModal');if(old)old.remove();
+      const modal=document.createElement('div');modal.id='roundRobinOrderModal';modal.className='modal show';modal.style.zIndex='160';
+      modal.innerHTML=`<div class="box" style="max-height:90vh;overflow:auto;max-width:640px"><h2>${esc(t.name)} – konečné pořadí</h2><p>Automatická reference: ${automatic.map(r=>esc(tournamentPlayerName(r.id,t))+' ('+(r.place||'shoda')+')').join(', ')}.</p><p>Výsledky zápasů se nemění. Změna ovlivní také body série. Historická pravidla se změní pouze tímto potvrzením.</p>${mode==='auto'?'<p>Odstraní se ruční pořadí i rozhodnutí shod; nevyřešené shody budou čekat na rozhodnutí.</p>':selected.map((r,i)=>`<label>${i+1}. místo<select class="rrOrderSelect">${selected.map(x=>`<option value="${esc(x.id)}" ${r.id===x.id?'selected':''}>${esc(tournamentPlayerName(x.id,t))}</option>`).join('')}</select></label>`).join('')}<label>Důvod rozhodnutí<textarea id="rrOrderReason" maxlength="500"></textarea></label><p id="rrOrderStatus" role="status"></p><button class="btn primary" id="rrOrderSave">POTVRDIT A ULOŽIT</button><button class="btn" id="rrOrderCancel">ZRUŠIT</button></div>`;
+      document.body.appendChild(modal);$('rrOrderCancel').onclick=()=>{if(roundRobinOrderPending)return;roundRobinOrderContext=null;modal.remove();};$('rrOrderSave').onclick=saveRoundRobinOrderDialog;
+    }catch{toast('Pořadí nelze otevřít. Ověř oprávnění a aktuální cloudový stav.');}
+  };
+  async function saveRoundRobinOrder(tid,action,expected,current){
+    const scope=JSON.stringify(secureSeriesIdentity()),valid=()=>cloudAuthenticated&&scope===JSON.stringify(secureSeriesIdentity())&&current();
+    if(!valid())throw Error('RR_PERMISSION');
+    const fresh=await readSecureTournament(tid),t=fresh.value;
+    if(!valid()||!cloudAuthenticated||!canManageTournament(t)||t.format!=='groups'||!groupPhaseComplete(t))throw Error('RR_PERMISSION');
+    if(!fresh.etag||historicalFingerprint(t)!==expected)throw Error('RR_CONFLICT');
+    const next=JSON.parse(JSON.stringify(t)),previous=tournamentPlacementRecords(t),meta=next.roundRobinRanking||{};
+    const ids=[...(next.playerIds||[])],reason=String(action.reason||'').trim();
+    if(!reason||reason.length>500)throw Error('RR_REASON');
+    const exact=(order,allowed)=>Array.isArray(order)&&order.length===allowed.length&&new Set(order).size===allowed.length&&order.every(id=>allowed.includes(id));
+    next.roundRobinRanking={...meta,version:1,scoreKey:roundRobinScoreKey(next),decisions:meta.scoreKey===roundRobinScoreKey(next)?meta.decisions||[]:[],audit:meta.audit||[]};
+    if(action.type==='auto'){
+      delete next.manualPlaces;if(next.historicalStructure)delete next.historicalStructure.manualPlaces;next.roundRobinRanking.decisions=[];next.roundRobinRanking.manualActive=false;
+    }else if(action.type==='manual'){
+      if(!exact(action.order,ids))throw Error('RR_ORDER');
+      const places=action.order.map((playerId,i)=>({playerId,place:i+1}));
+      if(next.historicalStructure)next.historicalStructure.manualPlaces=places;else next.manualPlaces=places;next.roundRobinRanking.manualActive=true;next.status='complete';
+    }else if(['tempo','tie'].includes(action.type)){
+      const modern={...next,roundRobinRanking:{version:1}},ties=(next.groups||[]).flatMap(g=>roundRobinGroupRows(g,modern,true)).filter(r=>r.unresolved);
+      if(!ties.some(r=>exact(action.order,r.tieIds)))throw Error('RR_ORDER');
+      delete next.manualPlaces;if(next.historicalStructure)delete next.historicalStructure.manualPlaces;next.roundRobinRanking.manualActive=false;
+      const key=[...action.order].sort().join('|');next.roundRobinRanking.decisions=next.roundRobinRanking.decisions.filter(d=>[...d.ids].sort().join('|')!==key);
+      next.roundRobinRanking.decisions.push({ids:[...action.order],order:[...action.order],method:action.type==='tempo'?'tempo':'manual'});
+    }else throw Error('RR_ORDER');
+    next.roundRobinRanking.audit.push({at:new Date().toISOString(),byUid:cloudUid,reason,action:action.type,previous,next:tournamentPlacementRecords(next),automatic:(next.groups||[]).map(g=>roundRobinGroupRows(g,next,true).map(r=>({playerId:r.id,place:r.place})))});
+    const saved=await saveSecureTournament(next,{current:valid,expectedEtag:fresh.etag});
+    const verified=await readSecureTournament(tid);
+    if(!valid()||historicalFingerprint(verified.value)!==historicalFingerprint(saved))throw Error('RR_ACK_VERIFY');
+    return verified.value;
+  }
+  function saveRoundRobinOrderDialog(){
+    if(roundRobinOrderPending)return roundRobinOrderPending;
+    const ctx=roundRobinOrderContext;if(!ctx)return;
+    const current=()=>roundRobinOrderContext===ctx&&ctx.scope===JSON.stringify(secureSeriesIdentity());
+    const action={type:ctx.mode,order:[...document.querySelectorAll('#roundRobinOrderModal .rrOrderSelect')].map(e=>e.value),reason:$('rrOrderReason').value};
+    if(!action.reason.trim()){$('rrOrderStatus').textContent='Vyplň důvod rozhodnutí.';return;}
+    if(!confirm('Potvrdit nové konečné pořadí a odpovídající body série? Výsledky zápasů se nezmění.'))return;
+    $('rrOrderSave').disabled=true;$('rrOrderCancel').disabled=true;
+    roundRobinOrderPending=saveRoundRobinOrder(ctx.tid,action,ctx.fingerprint,current).then(()=>{if(!current())return;roundRobinOrderContext=null;$('roundRobinOrderModal').remove();renderTournamentDetail();if(historicalActiveId===ctx.tid&&$('historicalStructureModal').classList.contains('show'))historicalRenderStructure(data.tournaments.find(t=>t.id===ctx.tid));renderResultsTournaments();renderResultsSeries();if(selectedSeriesId)renderSeriesModal();toast('Pořadí bylo uloženo a ověřeno.');}).catch(e=>{if(!current())return;ctx.blocked=!['RR_ORDER','RR_REASON'].includes(e.message);$('rrOrderStatus').textContent=e.message==='RR_ORDER'?'Vyber každého dotčeného hráče právě jednou. Nic nebylo zapsáno.':e.message==='RR_REASON'?'Vyplň důvod rozhodnutí (nejvýše 500 znaků). Nic nebylo zapsáno.':['RR_PERMISSION','RR_CONFLICT'].includes(e.message)?'Oprávnění nebo turnaj se změnily. Nic nebylo zapsáno; zavři dialog a načti aktuální stav.':'Pořadí nebylo ověřeno. Zápis mohl proběhnout; nic automaticky neopakujeme. Zavři dialog a načti aktuální turnaj.';}).finally(()=>{roundRobinOrderPending=null;if(current()){$('rrOrderCancel').disabled=false;$('rrOrderSave').disabled=!!ctx.blocked;}});
+    return roundRobinOrderPending;
+  }
+
   function groupStandings(group,t,series=null){
+    if(roundRobinModern(t))return roundRobinGroupRows(group,t);
     const rows=rawGroupRows(group);
     const lounska=isLounskaRoundRobin(t,series);
     const penaltyOrder=(t?.groupPenaltyWinners?.[group.id]||[]);
@@ -19155,6 +19273,7 @@ $('winnerText').textContent = match.solo14
           : 'Výsledek se zapíše přímo do turnaje bez spuštění počítadla. Započítá se do tabulky a dalšího průběhu turnaje, ale nevytvoří podrobné herní statistiky.');
     }
 
+    if(roundRobinModern(t)&&(roundRobinManualPlaces(t)||t.roundRobinRanking.manualActive||(t.roundRobinRanking.decisions||[]).length)&&info)info.textContent+=' Turnaj má ruční rozhodnutí pořadí. Po změně skóre bude nutné jeho platnost znovu potvrdit; do té doby se umístění a body nepřidělí.';
     $('historicalTournamentScoreModal').classList.add('show');
   };
 
@@ -19752,12 +19871,15 @@ $('winnerText').textContent = match.solo14
 
     // U čistého "každý s každým" je každá skupina samostatná tabulka.
     // Pokud je jen jedna skupina, pořadí je jednoznačné 1., 2., 3. ...
+    if(roundRobinModern(t)&&roundRobinManualPlaces(t)&&t.roundRobinRanking.scoreKey===roundRobinScoreKey(t)){
+      return roundRobinManualPlaces(t).map(r=>{const g=t.groups.find(g=>g.players.includes(r.playerId)),stats=rawGroupRows(g).find(x=>x.id===r.playerId);return {...stats,playerId:r.playerId,place:r.place,label:r.place+'. místo'};}).sort((a,b)=>a.place-b.place);
+    }
     if(t.groups.length===1){
       const st=groupStandings(t.groups[0],t,series);
       return st.map((r,i)=>({
         playerId:r.id,
-        place:i+1,
-        label:(i+1)+'. místo',
+        place:roundRobinModern(t)?r.place:i+1,
+        label:roundRobinModern(t)&&r.unresolved?'Čeká na rozhodnutí':(roundRobinModern(t)?r.place:i+1)+'. místo',
         z:r.z,v:r.v,p:r.p,rf:r.rf,ra:r.ra,diff:r.diff
       }));
     }
@@ -19793,8 +19915,8 @@ $('winnerText').textContent = match.solo14
             </thead>
             <tbody>
               ${rows.map(r=>`<tr>
-                <td class="standings-pos">${r.place}.</td>
-                <td><strong>${esc(tournamentPlayerName(r.playerId,t))}</strong></td>
+                <td class="standings-pos">${r.place||'—'}${r.place?'.':''}</td>
+                <td><strong>${esc(tournamentPlayerName(r.playerId,t))}</strong>${roundRobinInfoHtml(t,r.playerId)}</td>
                 <td class="num">${r.z}</td>
                 <td class="num">${r.v}</td>
                 <td class="num">${r.p}</td>
@@ -19820,7 +19942,7 @@ $('winnerText').textContent = match.solo14
 
   function renderGroupTournament(t){
     const finalSummary=renderRoundRobinFinalSummary(t);
-    return `${finalSummary}<div class="tournament-columns">${t.groups.map(g=>{
+    return `${roundRobinControls(t)}${finalSummary}<div class="tournament-columns">${t.groups.map(g=>{
       ensureGroupRoundOrder(g);
       const st=groupStandings(g,t);
 
@@ -19851,9 +19973,9 @@ $('winnerText').textContent = match.solo14
           <tbody>${st.map((r,i)=>{
             const seedPos=(g.players||[]).indexOf(r.id)+1;
             return `<tr>
-              <td class="standings-pos">${i+1}${t.format!=='groups'&&i<Number(t.advancePerGroup||0)?' Q':''}</td>
+              <td class="standings-pos">${roundRobinModern(t)?r.place||'—':i+1}${t.format!=='groups'&&i<Number(t.advancePerGroup||0)?' Q':''}</td>
               ${t.seedingMode==='manual'?`<td class="num">${esc(g.id)}${seedPos}</td>`:''}
-              <td><strong>${esc(tournamentPlayerName(r.id,t))}</strong></td>
+              <td><strong>${esc(tournamentPlayerName(r.id,t))}</strong>${roundRobinInfoHtml(t,r.id)}</td>
               <td class="num">${r.z}</td><td class="num">${r.v}</td><td class="num">${r.p}</td>
               <td class="num">${r.rf}:${r.ra}</td><td class="num">${r.diff>0?'+':''}${r.diff}</td>
             </tr>`;
@@ -21448,6 +21570,7 @@ function renderTournamentDetail(){
   }
 
   function seriesTournamentPlacementRecords(s,t){
+    if(roundRobinModern(t))return t.status==='complete'?roundRobinOverallStandings(t).filter(r=>r.place!=null).map(r=>({playerId:r.playerId,value:r.place,label:r.label})):[];
     if(t?.historicalStructure?.manualPlaces && t.status==='complete')return t.historicalStructure.manualPlaces.map(r=>({playerId:r.playerId,value:r.place,label:r.place+'. místo',sharedPlace:t.historicalStructure.manualPlaces.filter(x=>x.place===r.place).length>1}));
     const rows=seriesRefineTournamentPlacements(s,t,baseTournamentPlacementRecords(t,s));
 
@@ -21570,11 +21693,11 @@ function renderTournamentDetail(){
     model.results=model.results||{};
     const result={p1:slot.m.player1Id,p2:slot.m.player2Id,names:[tournamentPlayerName(slot.m.player1Id,t),tournamentPlayerName(slot.m.player2Id,t)],s1,s2,by,at:new Date().toISOString(),label:slot.label};
     if(previous && previous.s1===s1 && previous.s2===s2)return {t:next,invalid:[],unchanged:true};
-    model.results[key]=result;model.manualPlaces=null;
+    model.results[key]=result;if(!roundRobinModern(t))model.manualPlaces=null;
     // A changed group score invalidates only the affected group's recorded penalty order.
     if(key.startsWith('g_')&&previous){const gi=Number(key.split('_')[1]);delete model.initial.groupPenaltyWinners?.[model.initial.groups[gi].id];}
     const plan=historicalReplay(next);
-    plan.manualPlacesCleared=!!t.historicalStructure.manualPlaces;
+    plan.manualPlacesCleared=!roundRobinModern(t)&&!!t.historicalStructure.manualPlaces;
     plan.t.historicalStructure.audit.push({at:result.at,byUid:by,action:previous?'score-correction':'score',key,previous,next:result,invalidated:plan.invalid});
     return plan;
   }
@@ -21741,18 +21864,19 @@ function renderTournamentDetail(){
     const qualifiers=canSeed?groupPlayoffSeeds(t):[],seeds=model.playoffOrder?.length?model.playoffOrder:qualifiers;
     const seedEditable=editable&&(!slots.some(s=>!s.key.startsWith('g_')&&s.m.status==='done')||model.seedReview);
     const finalRows=complete?tournamentPlacementRecords(t):[];
-    $('historicalStructureBody').innerHTML=`<h3>${esc(t.name)} • ${esc(t.historicalDate)}</h3><p>${complete?'DOKONČENO – započítává se do série':'ROZPRACOVÁNO – zatím bez bodů v sérii'}</p><button class="btn" data-historical-action onclick="historicalRefreshStructure()">OBNOVIT ULOŽENÝ STAV</button><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">${(t.playerIds||[]).filter(id=>t.guests?.[id]).map(id=>`<span class="tournament-badge">${esc(tournamentPlayerName(id,t))} • HOST ${guestAssignButtonHtml(t,id)}</span>`).join('')}</div>${dormant?`<p class="muted">Uchované výsledky navazujících kol: ${dormant}. Použijí se pouze při shodných účastnících; mimo aktuální strukturu se nezapočítávají.</p>`:''}
-      ${(t.groups||[]).map(g=>`<h3>Skupina ${esc(g.id)}</h3><table class="stats-table"><thead><tr><th>Hráč</th><th>Výhry</th><th>Skóre</th></tr></thead><tbody>${groupStandings(g,t).map(r=>`<tr><td>${esc(tournamentPlayerName(r.id,t))}</td><td>${r.v}</td><td>${r.rf}:${r.ra}</td></tr>`).join('')}</tbody></table>`).join('')}
+    $('historicalStructureBody').innerHTML=`<h3>${esc(t.name)} • ${esc(t.historicalDate)}</h3><p>${complete?'DOKONČENO – započítává se do série':'ROZPRACOVÁNO – zatím bez bodů v sérii'}</p><button class="btn" data-historical-action onclick="historicalRefreshStructure()">OBNOVIT ULOŽENÝ STAV</button><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">${(t.playerIds||[]).filter(id=>t.guests?.[id]).map(id=>`<span class="tournament-badge">${esc(tournamentPlayerName(id,t))} • HOST ${guestAssignButtonHtml(t,id)}</span>`).join('')}</div>${roundRobinControls(t)}${dormant?`<p class="muted">Uchované výsledky navazujících kol: ${dormant}. Použijí se pouze při shodných účastnících; mimo aktuální strukturu se nezapočítávají.</p>`:''}
+      ${(t.groups||[]).map(g=>`<h3>Skupina ${esc(g.id)}</h3><table class="stats-table"><thead><tr><th>Hráč</th><th>Výhry</th><th>Skóre</th></tr></thead><tbody>${groupStandings(g,t).map(r=>`<tr><td>${esc(tournamentPlayerName(r.id,t))}${roundRobinInfoHtml(t,r.id)}</td><td>${r.v}</td><td>${r.rf}:${r.ra}</td></tr>`).join('')}</tbody></table>`).join('')}
       ${tie?`<div class="subpanel">Nerozhodnuté penalty ve skupině ${esc(tie.groupId)} – vyber dalšího hráče v pořadí:<select id="hsPenalty">${historicalOptions(tie.candidates,t)}</select>${editable?'<button class="btn primary" data-historical-action onclick="historicalResolvePenalty()">POTVRDIT PENALTY</button>':''}</div>`:''}
       ${canSeed?`<details ${!t.playoffStarted||model.seedReview?'open':''}><summary>NASAZENÍ PLAY-OFF ${model.seedReview?'– POTVRĎ ZMĚNĚNÉ POSTUPUJÍCÍ':''}</summary><p>Návrh podle stávajících pravidel můžeš před výsledky ručně změnit. Musí obsahovat všechny postupující právě jednou.</p><div class="grid two">${seeds.map((id,i)=>`<label>Pozice ${i+1}<select class="hsPlayoffSeed" ${seedEditable?'':'disabled'}>${historicalOptions(qualifiers,t,id)}</select></label>`).join('')}</div><label>Napojení semifinále pro 8 postupujících<select id="hsRouting" ${seedEditable?'':'disabled'}>${[['cross13','QF1 × QF3'],['cross14','QF1 × QF4'],['adjacent','QF1 × QF2']].map(([v,label])=>`<option value="${v}" ${(model.initial.manualGroupPlayoffSemiRouting||'cross13')===v?'selected':''}>${label}</option>`).join('')}</select></label>${seedEditable?'<button class="btn primary" data-historical-action onclick="historicalApplySeeds()">POTVRDIT RUČNÍ NASAZENÍ</button>':''}</details>`:''}
       <h3>Skupiny a pavouk – výsledky</h3><div style="overflow:auto">${slots.map(({key,label,m})=>`<div class="subpanel" data-historical-slot="${key}"><strong>${esc(label)}</strong> • ${esc(tournamentPlayerName(m.player1Id,t))} × ${esc(tournamentPlayerName(m.player2Id,t))}<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><input id="hs1_${key}" aria-label="Skóre prvního hráče" type="number" min="0" style="width:90px" value="${m.status==='done'?m.score1:''}"><span>:</span><input id="hs2_${key}" aria-label="Skóre druhého hráče" type="number" min="0" style="width:90px" value="${m.status==='done'?m.score2:''}">${editable?`<button class="btn primary" data-historical-action onclick="historicalSaveScore('${key}')">${m.status==='done'?'OPRAVIT':'ULOŽIT VÝSLEDEK'}</button>${m.status==='done'?`<button class="btn" data-historical-action onclick="historicalClearScore('${key}')">VRÁTIT NA NEVYPLNĚNÝ</button>`:''}`:''}</div></div>`).join('')}</div>
-      ${complete||t.format==='groups'&&groupPhaseComplete(t)?`<details><summary>Ruční konečné pořadí (alternativa${(t.groups||[]).length>1&&t.format==='groups'?' – pro více samostatných skupin povinné':''})</summary>${t.playerIds.map(id=>`<label>${esc(tournamentPlayerName(id,t))}<input class="hsPlace" data-player="${esc(id)}" type="number" min="1" max="${t.playerIds.length}" value="${model.manualPlaces?.find(r=>r.playerId===id)?.place||finalRows.find(r=>r.playerId===id)?.value||''}"></label>`).join('')}${editable?'<button class="btn" data-historical-action onclick="historicalSavePlaces()">POTVRDIT KONEČNÉ POŘADÍ</button>':''}</details>`:''}
+      ${t.format!=='groups'&&(complete||t.format==='groups'&&groupPhaseComplete(t))?`<details><summary>Ruční konečné pořadí (alternativa${(t.groups||[]).length>1&&t.format==='groups'?' – pro více samostatných skupin povinné':''})</summary>${t.playerIds.map(id=>`<label>${esc(tournamentPlayerName(id,t))}<input class="hsPlace" data-player="${esc(id)}" type="number" min="1" max="${t.playerIds.length}" value="${model.manualPlaces?.find(r=>r.playerId===id)?.place||finalRows.find(r=>r.playerId===id)?.value||''}"></label>`).join('')}${editable?'<button class="btn" data-historical-action onclick="historicalSavePlaces()">POTVRDIT KONEČNÉ POŘADÍ</button>':''}</details>`:''}
       ${finalRows.length?'<h3>Konečné pořadí</h3>'+finalRows.map(r=>`<div>${esc(r.label)} • ${esc(tournamentPlayerName(r.playerId,t))}</div>`).join(''):''}
       <details><summary>Historie zadání a oprav (${model.audit?.length||0})</summary>${(model.audit||[]).slice().reverse().map(a=>`<p>${esc(a.at)} • ${esc(a.byUid)} • ${esc(a.action)}${a.key?' • '+esc(a.key):''}${a.previous?.names?' • '+esc(a.previous.names.join(' × ')):''}${a.previous?` • ${a.previous.s1}:${a.previous.s2} → ${a.next?.s1??'–'}:${a.next?.s2??'–'}`:''}</p>`).join('')}</details>`;
   }
   async function historicalAcceptPlan(before,plan){
     if(!historicalCanManage(before))throw Error('Nemáš oprávnění k opravě.');
     if(plan.unchanged)return;
+    if(roundRobinModern(before)&&(roundRobinManualPlaces(before)||before.roundRobinRanking.manualActive||(before.roundRobinRanking.decisions||[]).length)&&!confirm('Turnaj má ruční rozhodnutí pořadí. Po změně výsledků bude nutné jeho platnost znovu potvrdit; do té doby se umístění a body nepřidělí. Pokračovat?'))return false;
     if(plan.invalid.length||plan.manualPlacesCleared){
       const lines=plan.invalid.map(r=>`${r.label}: ${tournamentPlayerName(r.p1,before)} – ${tournamentPlayerName(r.p2,before)} ${r.s1}:${r.s2}`);
       const manual=plan.manualPlacesCleared?'\nPůvodní ruční konečné pořadí se zruší. Použije se přepočet; u více samostatných skupin je nutné pořadí znovu zadat.\n':'';
@@ -22057,16 +22181,16 @@ function renderTournamentDetail(){
     const rows=complete ? seriesTournamentPlacementRecords(s,t).slice().sort((a,b)=>a.value-b.value) : [];
     const label=complete ? 'Konečné pořadí v sérii' : 'Průběžné pořadí v sérii';
     return `<details class="series-round-robin" style="margin-top:8px">
-      <summary>${label} • ${esc(s.name||'Série')}</summary>
-      ${isLounskaRoundRobin(t,s) && !t.historicalStructure?.manualPlaces ? lounskaRoundRobinNote() : ''}
+      <summary>${label} • ${esc(s.name||'Série')}</summary>${roundRobinControls(t)}
+      ${isLounskaRoundRobin(t,s) && !roundRobinModern(t) && !t.historicalStructure?.manualPlaces ? lounskaRoundRobinNote() : ''}
       ${complete
         ? (rows.length ? `<div style="overflow:auto"><table class="stats-table">
           <thead><tr><th>Místo</th><th>Hráč</th><th>Body</th></tr></thead>
-          <tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(tournamentPlayerName(r.playerId,t))}</td><td>${seriesPointsForPlacement(s,r,t)}</td></tr>`).join('')}</tbody>
+          <tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(tournamentPlayerName(r.playerId,t))}${roundRobinInfoHtml(t,r.playerId)}</td><td>${seriesPointsForPlacement(s,r,t)}</td></tr>`).join('')}</tbody>
         </table></div>` : '<p class="muted">Společné konečné pořadí není k dispozici.</p>')
         : (t.groups||[]).map(g=>`<div style="overflow:auto"><strong>Skupina ${esc(g.id)}</strong><table class="stats-table">
           <thead><tr><th>Hráč</th><th>Výhry</th><th>Racky</th></tr></thead>
-          <tbody>${groupStandings(g,t,s).map(r=>`<tr><td>${esc(tournamentPlayerName(r.id,t))}</td><td>${r.v}</td><td>${r.rf}:${r.ra}</td></tr>`).join('')}</tbody>
+          <tbody>${groupStandings(g,t,s).map(r=>`<tr><td>${esc(tournamentPlayerName(r.id,t))}${roundRobinInfoHtml(t,r.id)}</td><td>${r.v}</td><td>${r.rf}:${r.ra}</td></tr>`).join('')}</tbody>
         </table></div>`).join('')}
     </details>`;
   }
@@ -29044,6 +29168,7 @@ function renderHistory(){
 
   
   function baseTournamentPlacementRecords(t,series=null){
+    if(roundRobinModern(t))return t.status==='complete'?roundRobinOverallStandings(t).filter(r=>r.place!=null).map(r=>({playerId:r.playerId,value:r.place,label:r.label})):[];
     if(!t || t.status!=='complete') return [];
     if(t.historicalStructure?.manualPlaces)return t.historicalStructure.manualPlaces.map(r=>({playerId:r.playerId,value:r.place,label:r.place+'. místo'}));
     const records=[];

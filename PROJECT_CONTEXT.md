@@ -1,3 +1,11 @@
+# Pořadí groups — kandidát v4.51.128
+
+Nové čisté skupinové turnaje nesou roundRobinRanking.version=1; hybridní generátor tuto značku odstraní, takže groups_sko/groups_dko používají původní logiku. Group rows obsahují place/unresolved a vysvětlení přímo z rekurzivního řešení minitabulky. RoundRobinOverallStandings a oba placement entrypoints používají stejný výsledek, série jej dále nepřetřiďuje. Nerozhodné nebo zneplatněné místo se neexportuje jako umístění a nezíská body. U více samostatných skupin je celkové pořadí pouze explicitní ruční.
+
+Ruční konečné pořadí používá existující model manualPlaces (historicalStructure.manualPlaces pro historický editor); metadata drží scoreKey, dílčí rozhodnutí a audit důvodu/UID/času/starého/nového/referenčního pořadí. ScoreKey se váže na skupiny, hráče a výsledky. Po změně výsledků se ruční rozhodnutí zneplatní pro výpočet, zůstává k ověření; potvrzení jedné shody nepotvrdí jiné staré shody. Existující turnaje bez verze si uchovají předchozí vyhodnocení, dokud pořadatel výslovně neaktivuje nová pravidla bezpečným zápisem konkrétního turnaje. Žádná automatická historická migrace ani oprava bodů.
+
+Nové order handlery čtou pouze konkrétní turnaj, ověřují oprávnění a úplný otevírací stav, používají If-Match, následný readback a ochranu relace. Jediný probíhající save a zablokování dialogu po neověřeném výsledku brání slepému retry. Nejde o nový serverový protokol; ostatní staré zapisovací cesty nezískávají ETag automaticky. Cache, Firebase Rules, přenosové optimalizace a ostatní sportovní formáty se nemění.
+
 # Přiřazení hosta — kandidát v4.51.127
 
 Aktivní ruční seed pořadí, skupinové seedOrder a checkin používají po přiřazení nové ID. playoffRevisionHistory je archiv a nepřepisuje se; současné editory z něj aktivní stav neobnovují. Ověřeno pozdější přenasazení nad přemapovanými skupinami, bez návratu hosta. Syntetický prefix manual_tournament_ nezastupuje ověření cíleným GET.
