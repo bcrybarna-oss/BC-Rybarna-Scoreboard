@@ -19,7 +19,7 @@ Tato pravidla platí pro každou AI pracující v tomto repozitáři.
 
 ## Povinné verzování každého vydání
 
-- Každá samostatně nasazovaná funkční nebo vizuální úprava aplikace MUSÍ zvýšit číslo verze. V současném schématu `v4.51.X RC` standardně zvyš poslední číslo o 1.
+- Každá samostatně nasazovaná funkční nebo vizuální úprava aplikace MUSÍ zvýšit číslo verze. Od vydání `v4.51.126` se podle zadání Dominika z 2. 12. 2026 používá stabilní označení `v4.51.X` bez RC; standardně zvyš poslední číslo o 1. Historická vydání do v4.51.125 RC a jejich záznamy se nemění.
 - Novou verzi určuj podle aktuálního vzdáleného `main` po čerstvém fetchi, nikdy podle zastaralé lokální kopie. Před sloučením ověř, zda jiná změna mezitím nevydala stejnou verzi; při souběhu nejprve bezpečně aktualizuj větev, číslo a dokumentaci a zopakuj kontroly.
 - Více commitů tvořících jedno vydání nezvyšuje verzi opakovaně. Čistě dokumentační commit bez změny aplikace novou verzi nevyžaduje. Nikdy nenasazuj novou funkční ani vizuální změnu pod číslem předchozí verze.
 - Aktualizuj všechna aktivní zobrazení i použití verze: hlavičku, informace o aplikaci, dialog nasazení play-off a nově vytvářená hlášení chyb. Historické revize, uložená hlášení a snapshoty se zpětně nepřečíslovávají.
@@ -27,7 +27,7 @@ Tato pravidla platí pro každou AI pracující v tomto repozitáři.
 ## Povinná dokumentace každé nové verze
 
 - Každá nová verze MUSÍ mít vlastní záznam v `REVIZE.md`; celou předchozí historii zachovej. Záznam obsahuje zadavatele Dominik/Jaroslav, datum, číslo verze, konkrétní změny, výsledky testů, stav nasazení a známá omezení.
-- Pro automatickou kontrolu používej nadpis `## Dominik/Jaroslav – popis (v4.51.X RC)` a samostatná neprázdná pole `Zadavatel:`, `Datum:`, `Změny:`, `Testy:`, `Nasazení:`, `Omezení:`. Autor v poli Zadavatel musí být přesně Dominik nebo Jaroslav.
+- Pro automatickou kontrolu používej nadpis `## Dominik/Jaroslav – popis (v4.51.X)` (u historických RC vydání ponech příponu RC) a samostatná neprázdná pole `Zadavatel:`, `Datum:`, `Změny:`, `Testy:`, `Nasazení:`, `Omezení:`. Autor v poli Zadavatel musí být přesně Dominik nebo Jaroslav.
 - Aktualizuj `PROJECT_STATUS.md` na správnou aktuální verzi a skutečný stav vydání. Při dlouhodobé změně chování, architektury nebo procesu aktualizuj také `PROJECT_CONTEXT.md`.
 
 ## Povinná kontrola před dokončením

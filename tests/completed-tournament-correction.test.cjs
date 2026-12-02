@@ -84,11 +84,11 @@ test('Cloud reconciliation does not undo a manually approved correction',()=>{
   };
   const reconcile=new Function(
     'data','findTournamentMatch','forceFinalizeTournamentIfResolved','localStorage','DB_KEY',
-    'tournamentHasGroups','assignTournamentTables','repairDKOInvalidFutureMatches',
+    'tournamentHasGroups','assignTournamentTables','repairDKOInvalidFutureMatches','tournamentCloudModels',
     html.slice(start,end)+'\nreturn reconcileTournamentResultsFromMatches;'
   )(
     data,(t,id)=>t.groups[0].matches.find(x=>x.id===id),()=>false,
-    {setItem(){}},'DB_KEY',()=>true,()=>{},()=>{}
+    {setItem(){}},'DB_KEY',()=>true,()=>{},()=>{},new WeakSet()
   );
   assert.equal(reconcile('t1'),false);
   assert.equal(tm.score2,4);

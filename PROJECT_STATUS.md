@@ -1,3 +1,11 @@
+# Kandidát v4.51.126 — cílená turnajová obnova (Dominik, 2. 12. 2026)
+
+Aktuální verze: **v4.51.126**, připravený kandidát, nenasazeno; produkce v4.51.125 RC/main 1301345; zachovány PR #76 a #77 včetně ELO.
+
+Dokončovací handlery a dialogy nečtou celý archiv. Cílený turnaj se obnovuje při otevření/foreground/ruční obnově, včetně ochrany proti starému místnímu archivu, změně účtu a souběžné úpravě. Výsledek se zapisuje pod ETag; explicitní rekonstrukce i souhrnné archivní funkce zůstávají. [Rozsah a ověření](docs/tournament-transfer-v4.51.126.md).
+
+Ověření integrace 2. 12.: produkční Node 477 PASS / 0 FAIL / 3 SKIP; ELO a turnajový browser 1440/390 PASS; release gate a 9 verzovacích testů PASS. ELO funkce jsou shodné s main. Původní ověření: 7 cílených unit PASS, produkční Node 471/0/3 SKIP, browser 1440/390 a existující zakládání turnajů 1440/390/320 PASS, release gate PASS. CI bude ověřeno po pushi. Baseline/candidate stejný browserový scénář: 4 → 0 GET celého /matches. Bez produkčního připojení, migrace, Rules změn, merge a deploymentu.
+
 # Nasazeno v4.51.125 RC — ELO podle délky a skóre (Jaroslav, 1. 12. 2026)
 
 Aktuální verze: **v4.51.125 RC**, nasazeno a ověřeno na veřejné URL. [PR #76](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/pull/76), aplikační merge `3cd2414e83c4504c5c9db2c6a9b638ecbfba40e5`. [GitHub Pages 46688824646](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46688824646) build/deploy SUCCESS. Veřejný index.html je bajtově shodný s merge a hlavička zobrazuje v4.51.125 RC.

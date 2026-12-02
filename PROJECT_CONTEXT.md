@@ -1,3 +1,9 @@
+# Cílené turnajové obnovy — kandidát v4.51.126
+
+readSecureTournament sdílí pouze probíhající GET konkrétního ID a vrací serverový ETag. Identitu (včetně generace) kontroluje před požadavkem i po JSON; změna místního turnaje během čtení odmítne publikaci. loadSecureTournament publikuje serverový model bez načítání samostatných zápasů. WeakSet označuje tyto modely a jejich potvrzené kopie, aby je render/reconcile nezměnil podle staršího lokálního archivu. Žádná nová persistence nebo serverová metadata. Explicitní rekonstrukce načte původní úplné kolekce a používá původní sportovní algoritmy.
+
+persistFinishedMatch uloží samostatný zápas původní cestou, načte cílený turnaj a aplikuje výsledek na čerstvý model. Podmíněný turnajový PUT použije ETag; 412, nedostupný ETag nebo nejasný výsledek nevyvolá automatický retry ani potvrzení úspěchu. Již shodný hotový výsledek se znovu neaplikuje. Existující nechráněné celoturnajové PUT jiných operací/starých klientů zůstávají omezením; tato etapa je nepřepisuje. Dokončovací dialogy už neobnovují celou historii. Foreground vyžaduje archiv pouze na archivních/výsledkových/statistických obrazovkách, jinde obnovuje turnajová data. FC, Livescore polling, 30s appData, série a zálohy zápasů jsou beze změny.
+
 # Přepočet ELO podle délky a skóre — nasazeno v4.51.125 RC
 
 Nasazeno 1. 12. 2026 na zadání Jaroslava přes [PR #76](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/pull/76), merge `3cd2414e83c4504c5c9db2c6a9b638ecbfba40e5`. [GitHub Pages 46688824646](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/actions/runs/46688824646) a veřejný index.html ověřeny.
@@ -492,3 +498,5 @@ Etapa 2 uzavřena: PR #22 sloučen jako cc3c78959779c02a21fea222524ce7a187145cad
 ## Kandidát94 – vlajky v exportech
 
 Pouze reportFlag pro A1/A2/B používá společné přesné rovné SVG přímo, bez cloth deformačního filtru/předrasterizovaného PNG. Přehled ponechává cloth PNG. PNG1920×1080 a PDF16:9 se stejnými lossless pixely, bez změny layoutu/statistik. Nesloučeno/nenasazeno; produkce93. Detaily docs/federal-report-flags-v4.51.94.md.
+
+Při foreground v Livescore, jeho otevřeném detailu a Federal Cupu ponecháváme původní úplné čtení: activeLiveMatches kombinuje stream s chráněnými aktivními /matches snapshoty, takže samotné odebrání položky streamu nestačí k odstranění starého rozehraného záznamu. Jejich optimalizace vyžaduje samostatnou analýzu; běžná správa turnaje tyto cesty neotevírá.
