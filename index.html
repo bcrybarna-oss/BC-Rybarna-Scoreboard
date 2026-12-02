@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.126"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.126"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.127"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.127"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.126"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.126"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.126"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.126"></script>
-<script src="assets/js/online-presence.js?v=4.51.126"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.126"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.126"></script>
-<script src="assets/js/match-challenges.js?v=4.51.126"></script>
-<script src="assets/js/notification-center.js?v=4.51.126"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.127"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.127"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.127"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.127"></script>
+<script src="assets/js/online-presence.js?v=4.51.127"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.127"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.127"></script>
+<script src="assets/js/match-challenges.js?v=4.51.127"></script>
+<script src="assets/js/notification-center.js?v=4.51.127"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.126</small>
+        <small class="modern-brand-version">v4.51.127</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.126</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.127</div>
         </div>
       </div>
     </div>
@@ -6201,6 +6201,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       <div id="guestAssignInfo" class="muted" style="margin-bottom:12px"></div>
       <label>Profil hráče</label>
       <select id="guestAssignProfile"></select>
+      <p id="guestAssignStatus" class="muted" role="status" style="overflow-wrap:anywhere"></p>
       <div class="modal-actions" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
         <button id="guestAssignCancel" class="btn">ZRUŠIT</button>
         <button id="guestAssignConfirm" class="btn primary">PŘIŘADIT A PROPOJIT VÝSLEDKY</button>
@@ -6593,7 +6594,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.126</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.127</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7230,6 +7231,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   let tournamentCreationBusy=false;
   const TOURNAMENT_PHASE_FIELDS=['tournamentName','tournamentFormat','tournamentSeedingMode','tournamentDiscipline','tournamentPlayoffDiscipline','tournamentRace','tournamentPlayoffRace','tournamentGroupCount','tournamentAdvanceCount','tournamentVariableRace','raceStageGroups','raceStage32','raceStage16','raceStage8','raceStage4','raceStage2','raceStageBronze'];
   let guestAssignContext=null;
+  let guestAssignPending=null;
 
   // Jeden trvale používaný audio kontext.
   let audioCtx = null;
@@ -7747,7 +7749,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.126',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.127',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -20855,7 +20857,7 @@ function renderTournamentDetail(){
     const t=(data.tournaments||[]).find(x=>x.id===selectedTournamentId);
     if(t?.historicalStructure){
       title.textContent=t.name;
-      body.innerHTML=`<div class="subpanel">Historicky odehraný turnaj • ${t.status==='complete'?'dokončený':'rozpracovaný'}<p><button class="btn primary" onclick="openHistoricalStructure('${t.id}')">OTEVŘÍT HISTORICKÉ VÝSLEDKY</button></p></div>`;
+      body.innerHTML=`<div class="subpanel">Historicky odehraný turnaj • ${t.status==='complete'?'dokončený':'rozpracovaný'}<p><button class="btn primary" onclick="openHistoricalStructure('${t.id}')">OTEVŘÍT HISTORICKÉ VÝSLEDKY</button></p></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${(t.playerIds||[]).filter(id=>t.guests?.[id]).map(id=>`<span class="tournament-badge">${esc(tournamentPlayerName(id,t))} • HOST ${guestAssignButtonHtml(t,id)}</span>`).join('')}</div>`;
       return;
     }
     if(t && forcedTournamentReturnId===selectedTournamentId){
@@ -20932,7 +20934,7 @@ function renderTournamentDetail(){
         <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px">
           ${(t.playerIds||[]).map(id=>`
             <span class="tournament-badge ${String(id).startsWith('guest_')?'':'gold'}">
-              ${esc(tournamentPlayerName(id,t))}${String(id).startsWith('guest_')?' • HOST':''}
+              ${esc(tournamentPlayerName(id,t))}${String(id).startsWith('guest_')?' • HOST':''}${guestAssignButtonHtml(t,id)}
             </span>
           `).join('')}
         </div>
@@ -21739,7 +21741,7 @@ function renderTournamentDetail(){
     const qualifiers=canSeed?groupPlayoffSeeds(t):[],seeds=model.playoffOrder?.length?model.playoffOrder:qualifiers;
     const seedEditable=editable&&(!slots.some(s=>!s.key.startsWith('g_')&&s.m.status==='done')||model.seedReview);
     const finalRows=complete?tournamentPlacementRecords(t):[];
-    $('historicalStructureBody').innerHTML=`<h3>${esc(t.name)} • ${esc(t.historicalDate)}</h3><p>${complete?'DOKONČENO – započítává se do série':'ROZPRACOVÁNO – zatím bez bodů v sérii'}</p><button class="btn" data-historical-action onclick="historicalRefreshStructure()">OBNOVIT ULOŽENÝ STAV</button>${dormant?`<p class="muted">Uchované výsledky navazujících kol: ${dormant}. Použijí se pouze při shodných účastnících; mimo aktuální strukturu se nezapočítávají.</p>`:''}
+    $('historicalStructureBody').innerHTML=`<h3>${esc(t.name)} • ${esc(t.historicalDate)}</h3><p>${complete?'DOKONČENO – započítává se do série':'ROZPRACOVÁNO – zatím bez bodů v sérii'}</p><button class="btn" data-historical-action onclick="historicalRefreshStructure()">OBNOVIT ULOŽENÝ STAV</button><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">${(t.playerIds||[]).filter(id=>t.guests?.[id]).map(id=>`<span class="tournament-badge">${esc(tournamentPlayerName(id,t))} • HOST ${guestAssignButtonHtml(t,id)}</span>`).join('')}</div>${dormant?`<p class="muted">Uchované výsledky navazujících kol: ${dormant}. Použijí se pouze při shodných účastnících; mimo aktuální strukturu se nezapočítávají.</p>`:''}
       ${(t.groups||[]).map(g=>`<h3>Skupina ${esc(g.id)}</h3><table class="stats-table"><thead><tr><th>Hráč</th><th>Výhry</th><th>Skóre</th></tr></thead><tbody>${groupStandings(g,t).map(r=>`<tr><td>${esc(tournamentPlayerName(r.id,t))}</td><td>${r.v}</td><td>${r.rf}:${r.ra}</td></tr>`).join('')}</tbody></table>`).join('')}
       ${tie?`<div class="subpanel">Nerozhodnuté penalty ve skupině ${esc(tie.groupId)} – vyber dalšího hráče v pořadí:<select id="hsPenalty">${historicalOptions(tie.candidates,t)}</select>${editable?'<button class="btn primary" data-historical-action onclick="historicalResolvePenalty()">POTVRDIT PENALTY</button>':''}</div>`:''}
       ${canSeed?`<details ${!t.playoffStarted||model.seedReview?'open':''}><summary>NASAZENÍ PLAY-OFF ${model.seedReview?'– POTVRĎ ZMĚNĚNÉ POSTUPUJÍCÍ':''}</summary><p>Návrh podle stávajících pravidel můžeš před výsledky ručně změnit. Musí obsahovat všechny postupující právě jednou.</p><div class="grid two">${seeds.map((id,i)=>`<label>Pozice ${i+1}<select class="hsPlayoffSeed" ${seedEditable?'':'disabled'}>${historicalOptions(qualifiers,t,id)}</select></label>`).join('')}</div><label>Napojení semifinále pro 8 postupujících<select id="hsRouting" ${seedEditable?'':'disabled'}>${[['cross13','QF1 × QF3'],['cross14','QF1 × QF4'],['adjacent','QF1 × QF2']].map(([v,label])=>`<option value="${v}" ${(model.initial.manualGroupPlayoffSemiRouting||'cross13')===v?'selected':''}>${label}</option>`).join('')}</select></label>${seedEditable?'<button class="btn primary" data-historical-action onclick="historicalApplySeeds()">POTVRDIT RUČNÍ NASAZENÍ</button>':''}</details>`:''}
@@ -25359,20 +25361,27 @@ function renderTournamentDetail(){
 
 
   
+  function guestAssignButtonHtml(t,id){
+    if(!cloudAuthenticated||!canManageTournament(t)||!t.guests?.[id])return '';
+    return `<button type="button" class="btn" style="font-size:10px;padding:4px 7px;margin-left:6px" data-tid="${esc(String(t.id))}" data-gid="${esc(String(id))}" onclick="openGuestAssign(this.dataset.tid,this.dataset.gid)">PŘIŘADIT PROFIL</button>`;
+  }
   window.openGuestAssign=function(tid,gid){
+    if(guestAssignPending)return;
     const t=(data.tournaments||[]).find(x=>x.id===tid);
-    if(!t || !t.guests || !t.guests[gid]) return;
-    const players=Object.values(data.players||{}).sort((a,b)=>playerDisplayName(a).localeCompare(playerDisplayName(b),'cs'));
-    if(!players.length){toast('Nejdřív vytvoř profil hráče.');return;}
-    guestAssignContext={tournamentId:tid,guestId:gid};
-    $('guestAssignInfo').textContent='Host: '+t.guests[gid].name;
-    $('guestAssignProfile').innerHTML=players.map(p=>`<option value="${esc(p.id)}">${esc(playerDisplayName(p))}</option>`).join('');
+    if(!cloudAuthenticated||!t||!canManageTournament(t)||!t.guests?.[gid]){toast('Nemáš oprávnění přiřadit hosta tohoto turnaje.');return;}
+    const players=Object.values(data.players||{}).filter(p=>p?.id&&!(t.playerIds||[]).includes(p.id)).sort((a,b)=>playerDisplayName(a).localeCompare(playerDisplayName(b),'cs'));
+    if(!players.length){toast('Není dostupný další profil hráče.');return;}
+    guestAssignContext={tournamentId:tid,guestId:gid,scope:JSON.stringify(secureSeriesIdentity())};
+    $('guestAssignInfo').textContent='Host: '+t.guests[gid].name+' • '+t.name;
+    $('guestAssignStatus').textContent='Před potvrzením se ověří aktuální turnaj a samostatné zápasy. Skóre ani body se nemění.';
+    $('guestAssignProfile').innerHTML=players.map(p=>`<option value="${esc(p.id)}">${esc(playerSelectionLabel(p))}</option>`).join('');
+    $('guestAssignConfirm').disabled=false;$('guestAssignCancel').disabled=false;$('guestAssignProfile').disabled=false;
+    $('guestAssignModal').style.zIndex='150';
     $('guestAssignModal').classList.add('show');
   };
-
   $('guestAssignCancel').onclick=()=>{
-    guestAssignContext=null;
-    $('guestAssignModal').classList.remove('show');
+    if(guestAssignPending)return;
+    guestAssignContext=null;$('guestAssignModal').classList.remove('show');
   };
 
   function replaceTournamentParticipantId(t,oldId,newId){
@@ -25387,6 +25396,14 @@ function renderTournamentDetail(){
       for(const field of ['initial','results','playoffOrder','manualPlaces'])if(h[field])h[field]=remap(h[field]);
       (h.audit??=[]).push({at:new Date().toISOString(),byUid:cloudUid||'',action:'participant-link',oldId,newId});
     }
+    const remapIdentity=value=>{
+      if(value===oldId)return newId;
+      if(Array.isArray(value))return value.map(remapIdentity);
+      if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k===oldId?newId:k,remapIdentity(v)]));
+      return value;
+    };
+    for(const field of ['swiss','groupPenaltyWinners'])if(t[field])t[field]=remapIdentity(t[field]);
+    for(const m of allTournamentMatches(t))for(const field of ['scoreCorrection','scoreCorrectionHistory'])if(m[field])m[field]=remapIdentity(m[field]);
     t.playerIds=(t.playerIds||[]).map(id=>id===oldId?newId:id);
 
     if(tournamentHasGroups(t)){
@@ -25474,31 +25491,70 @@ function renderTournamentDetail(){
     }
   }
 
+  function guestAssignmentReferences(value,id){
+    if(value===id)return true;
+    if(!value||typeof value!=='object')return false;
+    return Object.entries(value).some(([key,item])=>key===id||guestAssignmentReferences(item,id));
+  }
+  async function linkTournamentGuest(tid,gid,pid,approve,isCurrent=()=>true){
+    const scope=JSON.stringify(secureSeriesIdentity());
+    const current=()=>cloudAuthenticated&&scope===JSON.stringify(secureSeriesIdentity())&&isCurrent();
+    const guard=()=>{if(!current())throw Error('GUEST_SESSION_CHANGED');};
+    guard();if([tid,gid,pid].some(id=>typeof id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(id)||['__proto__','constructor','prototype'].includes(id)))throw Error('GUEST_INVALID_ID');
+    const local=(data.tournaments||[]).find(t=>t.id===tid);
+    if(!local||!canManageTournament(local))throw Error('GUEST_PERMISSION_DENIED');
+    const fresh=await readSecureTournament(tid);guard();
+    const t=fresh.value;if(!canManageTournament(t))throw Error('GUEST_PERMISSION_DENIED');
+    if(!t.guests?.[gid])return {status:'not-present'};
+    if(!(t.playerIds||[]).includes(gid))throw Error('GUEST_NOT_PARTICIPANT');
+    const participants=new Set([...(t.playerIds||[]),...(t.ko?.participantIds||[]),...(t.dko?.participantIds||[]),...(t.historicalStructure?.initial?.playerIds||[]),...(t.groups||[]).flatMap(g=>g.players||[]),...allTournamentMatches(t).flatMap(m=>[m.player1Id,m.player2Id]),...(t.ko?.seedSlots||[]),...Object.keys(t.dko?.losses||{}),...(t.historicalStructure?.manualPlaces||[]).map(r=>r.playerId)]);
+    if(participants.has(pid))throw Error('GUEST_DUPLICATE_PARTICIPANT');
+    const profile=await securePlayerRequest(pid,'GET');guard();
+    if(!profile||profile.id!==pid||pid===gid)throw Error('GUEST_PROFILE_NOT_FOUND');
+    const games=allTournamentMatches(t),affected=games.filter(m=>[m.player1Id,m.player2Id,m.winnerId,m.loserId].includes(gid));
+    if(affected.some(m=>m.status==='playing')||[match,...Object.values(loadDeviceActiveMatches())].some(m=>m&&!m.endedAt&&m.tournamentLink?.tournamentId===tid&&guestAssignmentReferences(m,gid)))throw Error('GUEST_ACTIVE_MATCH');
+    const ids=new Set(affected.map(m=>m.scoreboardMatchId).filter(Boolean));
+    for(const m of data.matches||[])if(m?.tournamentLink?.tournamentId===tid&&guestAssignmentReferences(m,gid)){if(!m.id)throw Error('GUEST_LINKED_MATCH_REPAIR_REQUIRED');ids.add(m.id);}
+    for(const id of ids){
+      if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(id))throw Error('GUEST_LINKED_MATCH_REPAIR_REQUIRED');
+      guard();const m=await secureMatchRequest(id,'GET',null,{current});guard();
+      const slot=affected.find(item=>item.scoreboardMatchId===id);
+      if(m&&(m.id!==id||m.tournamentLink?.tournamentId!==tid||(slot&&m.tournamentLink?.tournamentMatchId!==slot.id)||guestAssignmentReferences(m,gid)))throw Error('GUEST_LINKED_MATCH_REPAIR_REQUIRED');
+    }
+    if(!fresh.etag)throw Error('GUEST_ETAG_MISSING');
+    if(!approve({guest:t.guests[gid].name,profile:playerSelectionLabel(profile),tournament:t.name,matches:games.length,affected:affected.length,links:ids.size}))return {status:'cancelled'};
+    guard();const next=JSON.parse(JSON.stringify(t));
+    replaceTournamentParticipantId(next,gid,pid);delete next.guests[gid];
+    let sent=false,acknowledged=false;
+    try{
+      guard();sent=true;const saved=await saveSecureTournament(next,{current,expectedEtag:fresh.etag});acknowledged=true;guard();
+      const verified=await readSecureTournament(tid);guard();
+      if(historicalFingerprint(verified.value)!==historicalFingerprint(saved))throw Error('GUEST_VERIFY_MISMATCH');
+      relinkHistoricalGuestMatches(verified.value,gid,pid);
+      return {status:'saved',tournament:verified.value};
+    }catch(error){error.guestWriteState=acknowledged?'acknowledged':sent&&!/TOURNAMENT_SECURE_4\d\d/.test(error.message)?'unknown':'rejected';throw error;}
+  }
+  function guestAssignmentError(error){
+    if(error.guestWriteState==='acknowledged')return 'Cloud zápis byl potvrzen, ale následné ověření se nezdařilo. Změnu nevracíme ani neopakujeme; načti aktuální turnaj.';
+    if(error.guestWriteState==='unknown')return 'Výsledek zápisu není jistý. Neopakuj jej naslepo; načti aktuální turnaj. Obnovení stránky již odeslaný zápis neruší.';
+    const messages={GUEST_DUPLICATE_PARTICIPANT:'Vybraný profil již v tomto turnaji vystupuje. Přiřazení je zablokované.',GUEST_LINKED_MATCH_REPAIR_REQUIRED:'Host má samostatně uložené zápasy, které vyžadují opravu identity. Bez bezpečné koordinace více záznamů je přiřazení zablokované; nic nebylo zapsáno.',GUEST_PERMISSION_DENIED:'Nemáš oprávnění spravovat aktuální turnaj.',GUEST_ACTIVE_MATCH:'Host má rozehraný zápas. Přiřazení je zablokované.',GUEST_PROFILE_NOT_FOUND:'Cílový profil nelze ověřit.',GUEST_ETAG_MISSING:'Nelze získat ETag turnaje. Nic nebylo zapsáno.'};
+    return messages[error.message]||'Přiřazení nebylo potvrzeno. Načti aktuální turnaj a ověř oprávnění nebo souběžnou změnu. Nic se automaticky neopakuje.';
+  }
   $('guestAssignConfirm').onclick=()=>{
-    if(!guestAssignContext) return;
-    const t=(data.tournaments||[]).find(x=>x.id===guestAssignContext.tournamentId);
-    const gid=guestAssignContext.guestId;
-    const pid=$('guestAssignProfile').value;
-    if(!t || !t.guests || !t.guests[gid] || !data.players[pid]) return;
-
-    const guestName=t.guests[gid].name;
-    const profileName=playerDisplayName(data.players[pid]);
-
-    if(!confirm('Přiřadit výsledky hráče „'+guestName+'“ profilu „'+profileName+'“?')) return;
-
-    replaceTournamentParticipantId(t,gid,pid);
-    relinkHistoricalGuestMatches(t,gid,pid);
-    delete t.guests[gid];
-
-    guestAssignContext=null;
-    $('guestAssignModal').classList.remove('show');
-    saveData();
-    renderTournament();
-    renderHistory();
-    renderStats();
-    toast('Host byl přiřazen k profilu a výsledky propojeny.');
+    if(guestAssignPending)return guestAssignPending.promise;
+    const context=guestAssignContext,pid=$('guestAssignProfile').value;if(!context)return;
+    const current=()=>guestAssignContext===context&&context.scope===JSON.stringify(secureSeriesIdentity())&&$('guestAssignModal').classList.contains('show');
+    const job={promise:null};guestAssignPending=job;
+    $('guestAssignConfirm').disabled=$('guestAssignCancel').disabled=$('guestAssignProfile').disabled=true;
+    $('guestAssignStatus').textContent='Ověřuji aktuální data…';
+    job.promise=Promise.resolve().then(()=>linkTournamentGuest(context.tournamentId,context.guestId,pid,plan=>confirm('Přiřadit hosta „'+plan.guest+'“ profilu „'+plan.profile+'“ v turnaji „'+plan.tournament+'“? Změní se pouze identita účastníka v tomto turnaji ('+plan.matches+' zápasů, host v '+plan.affected+'). Skóre, pořadí a bodování zůstanou zachované. Série použijí společnou identitu. Samostatné zápasy se nezapisují.'),current))
+      .then(result=>{if(!current())return;if(result.status==='saved'){
+        guestAssignContext=null;$('guestAssignModal').classList.remove('show');renderTournament();renderTournamentDetail();renderHistory();renderStats();renderResultsSeries();if(selectedSeriesId)renderSeriesModal();if(historicalActiveId===context.tournamentId&&$('historicalStructureModal').classList.contains('show'))historicalRenderStructure(result.tournament);toast('Host byl přiřazen k profilu; cloudový zápis ověřen.');
+      }else $('guestAssignStatus').textContent=result.status==='cancelled'?'Přiřazení zrušeno; nic nebylo zapsáno.':'Host už v aktuálním turnaji není. Žádný nový zápis se neprovedl; obnov přehled.';})
+      .catch(error=>{if(current()){$('guestAssignStatus').textContent=guestAssignmentError(error);context.blocked=['unknown','acknowledged'].includes(error.guestWriteState);}})
+      .finally(()=>{if(guestAssignPending===job)guestAssignPending=null;if(current()){$('guestAssignConfirm').disabled=!!context.blocked;$('guestAssignCancel').disabled=false;$('guestAssignProfile').disabled=!!context.blocked;}});
+    return job.promise;
   };
-
 
     // Shot clock
   $('clockStartStop').onclick=()=>{

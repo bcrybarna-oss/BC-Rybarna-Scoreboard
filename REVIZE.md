@@ -1,3 +1,11 @@
+## Dominik – přiřazení hosta k existujícímu profilu (v4.51.127)
+Zadavatel: Dominik
+Datum: 2. 12. 2026
+Změny: Tlačítko PŘIŘADIT PROFIL u hostů v běžném i historickém detailu pro přihlášeného oprávněného správce. Existující nahrazení ID použito na kopii čerstvého turnaje; doplněny Swiss/penalty a identity v korekcích. Kontrola duplicitního účastníka, aktivního zápasu a existujícího cílového profilu. Explicitní potvrzení jmen a rozsahu, jeden podmíněný PUT /tournaments/{id} s ETag a úplný readback. Aplikace nepíše samostatné zápasy; pokud by vyžadovaly změnu, operace je před zápisem blokovaná. Následně se přepočítá původní pořadí série podle společného ID bez změny bodovacích algoritmů.
+Testy: 7 cílených unit testů a skutečný renderer/browser s izolovanými REST mocky na 1440/390 px: model 12 hráčů, 36 dokončených her, 36 shodných skóre, dvě identity v sérii na jednu bez změny bodů, explicitní potvrzení, jediný PUT při dvojím kliknutí a reload PASS. Zahrnuty 403/412, pozdní odpověď, změna účtu, aktivní snapshot, nejasný ACK a neověřený readback. Produkční Node 484 PASS / 0 FAIL / 3 SKIP; release gate PASS.
+Nasazení: Kandidát; nic nesloučeno ani nenasazeno. Základ main 272112c, schválené vydání v4.51.126 podle zadání. Produkční Firebase ani Rules nebyly kontaktovány nebo měněny.
+Omezení: Pouze jedna atomická změna turnaje. Propojené uložené zápasy se pouze cíleně čtou; vyžadují-li opravu identity či nesouhlasí vazba, žádný zápis se neprovede. Podpora bezpečné vícecestné opravy není součástí tohoto PR. Skutečný aktuální turnaj Gala nebyl načten z produkce; modelový test není dokladem jeho aktuálního stavu. Živé Auth/Rules nejsou ověřeny mocky. Nejasný PUT nemá retry ani automatický rollback.
+
 ## Dominik – cílené obnovování spravovaného turnaje (v4.51.126)
 Zadavatel: Dominik
 Datum: 2. 12. 2026
