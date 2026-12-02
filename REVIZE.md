@@ -1,3 +1,11 @@
+## Dominik – důvod rozhodnutí a informace o pořadí (v4.51.129)
+Zadavatel: Dominik
+Datum: 2. 12. 2026
+Změny: Editor konečného pořadí nabízí standardně stylovaný výběr důvodu (Tempo, Ruční rozhodnutí pořadatele, Oprava po kontrole výsledků, Jiný důvod). Vlastní důvod používá standardní textový input jen při příslušné volbě. Do původního ukládání vstupuje stále stejný řetězec důvodu. Ikonka ⓘ otevírá vlastní modal-card s tlačítkem ROZUMÍM, Escape a návratem fokusu místo informačního alertu. Algoritmus, Firebase, datový model a Rules beze změny.
+Testy: Cílený izolovaný browser 1440/390/320 px PASS: volby důvodu, vlastní tmavý input, přepnutí důvodu bez ztráty rozepsaného textu, vlastní informační dialog, Escape, potvrzení a původní mockovaný zápis, body a reload. Finální release kontrola před PR. Celá sada a nesouvisející testy nebyly spouštěny.
+Nasazení: Kandidát v4.51.129 z main 6817213, poslední nasazená v4.51.128. Bez merge, deploymentu a produkčních Firebase operací.
+Omezení: Pouze UI úprava. Živé Auth/Rules a fyzický mobil nebyly ověřovány. Potvrzování změny pořadí zůstává dosavadní; nahrazen je pouze informační dialog.
+
 ## Dominik – pořadí turnajů Každý s každým (v4.51.128)
 Zadavatel: Dominik
 Datum: 2. 12. 2026
