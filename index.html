@@ -25403,12 +25403,16 @@ function renderTournamentDetail(){
       return value;
     };
     for(const field of ['swiss','groupPenaltyWinners'])if(t[field])t[field]=remapIdentity(t[field]);
+    for(const field of ['manualGroupSeedOrder','manualSeedOrder'])if(Array.isArray(t[field]))t[field]=t[field].map(id=>id===oldId?newId:id);
+    for(const field of ['paidPlayerIds','unpaidPlayerIds'])if(Array.isArray(t.checkin?.[field]))t.checkin[field]=t.checkin[field].map(id=>id===oldId?newId:id);
+    // playoffRevisionHistory is an immutable archive, never a source of active participant IDs.
     for(const m of allTournamentMatches(t))for(const field of ['scoreCorrection','scoreCorrectionHistory'])if(m[field])m[field]=remapIdentity(m[field]);
     t.playerIds=(t.playerIds||[]).map(id=>id===oldId?newId:id);
 
     if(tournamentHasGroups(t)){
       (t.groups||[]).forEach(g=>{
         g.players=(g.players||[]).map(id=>id===oldId?newId:id);
+        if(Array.isArray(g.seedOrder))g.seedOrder=g.seedOrder.map(id=>id===oldId?newId:id);
         (g.matches||[]).forEach(m=>{
           if(m.player1Id===oldId)m.player1Id=newId;
           if(m.player2Id===oldId)m.player2Id=newId;

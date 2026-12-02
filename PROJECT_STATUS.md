@@ -4,6 +4,8 @@ Aktuální verze: **v4.51.127**, kandidát; nenasazeno. Základ origin/main 2721
 
 Přiřazení hosta v detailu používá čerstvý serverový turnaj, ETag/If-Match a readback. Jeden zápis pouze do turnaje; potřebná oprava samostatných zápasů je blokovaná před jakýmkoli zápisem. Skóre, pořadí a bodování se nemění, série slučuje podle existující identity. [Rozsah a omezení](docs/tournament-guest-profile-v4.51.127.md).
 
+Doplnění PR #78: aktivní manualGroupSeedOrder/manualSeedOrder, skupinové seedOrder a checkin se přemapují; playoffRevisionHistory zůstává nezměněný. Upřesněný 38zápasový model s 5 skupinovými zápasy hosta PASS na 1440/390 px, včetně reloadu a přenasazení bez obnovení hosta. Existence syntetických odkazů v produkci není potvrzena.
+
 Cílené unit a browserové testy PASS; model 12 hráčů/36 výsledků a série 2 identity → 1 bez změny bodů. Produkční Node 484 PASS / 0 FAIL / 3 SKIP; release gate PASS. CI bude ověřeno po pushi. Žádné produkční Firebase připojení, migrace, Rules změna, merge ani deployment.
 
 # Kandidát v4.51.126 — cílená turnajová obnova (Dominik, 2. 12. 2026)

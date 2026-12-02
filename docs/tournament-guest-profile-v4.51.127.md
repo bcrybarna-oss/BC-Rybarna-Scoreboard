@@ -21,3 +21,9 @@ Model Gala není export aktuální produkce: skutečné generátory vytvoří 12
 Bez přístupu k aktuálním produkčním datům nelze předem slíbit provedení u konkrétního Gala turnaje: záleží na ověřených samostatných vazbách. Pokud vyžadují další zápisy, UI je musí odmítnout; jejich koordinovaná oprava potřebuje samostatný postup a schválení. Stávající automatická historická propagace hostů se nepřepisuje a tento nový manuální handler ji nepoužívá. Návrat revertem celého PR v novém vydání, bez vracení dat.
 
 Lokální produkční Node sada: 484 PASS / 0 FAIL / 3 SKIP; 7 cílených unit PASS, browser 1440/390 PASS, release gate PASS. Produkční Auth/Rules se tím neprohlašují za ověřené.
+
+## Doplnění podle skutečné struktury Gala (PR #78)
+
+Zadavatel upřesnil 38 ručně zadaných zápasů a 5 skupinových zápasů hosta ve skupině B, bez jeho účasti v play-off. Browserová regrese nyní generuje tuto strukturu (30 skupinových + 8 play-off), včetně syntetických manual_tournament_ odkazů. Nejde o nové čtení produkce: mock vrací u těchto pěti cílených GET null. Prefix ID není důkazem neexistence ani existence serverového zápasu; původní blokace skutečně existujících záznamů vyžadujících opravu je zachována.
+
+Nahrazení identity nyní aktualizuje také manualGroupSeedOrder, manualSeedOrder, skupinové seedOrder a checkin.paidPlayerIds/unpaidPlayerIds. Zachovává jejich pořadí a ostatní údaje. Archiv playoffRevisionHistory zůstává přesně stejný, včetně původních identit. Současný kód jej pouze archivuje/omezuje počet verzí; žádný editor ho neobnovuje do aktivního stavu. Regrese porovnává archiv před/po, všech 38 výsledků, přesně 5 cílených GET, reload a nové nasazení pomocí produkčního startHybridPlayoff nad aktualizovanými skupinami. Staré ID po přenasazení zůstává pouze v historickém archivu. Případná budoucí funkce obnovy archivní revize musí toto rozlišení výslovně řešit.
