@@ -1,3 +1,7 @@
+# UI vysvětlení pořadí — kandidát v4.51.129
+
+Důvod rozhodnutí se ve view skládá ze standardního selectu nebo vlastního textového inputu do původního řetězce rrOrderReason. Ukládací funkce a model se nemění. Ikonka ⓘ předává původní vysvětlení do vlastního informačního modal-card přes textContent; bez systémového alertu. Modal vlastní své lokální obsluhy zavření, Escape a návratu fokusu a při zavření se odstraní. Potvrzení zápisu a ostatní oblasti jsou beze změny.
+
 # Pořadí groups — kandidát v4.51.128
 
 Nové čisté skupinové turnaje nesou roundRobinRanking.version=1; hybridní generátor tuto značku odstraní, takže groups_sko/groups_dko používají původní logiku. Group rows obsahují place/unresolved a vysvětlení přímo z rekurzivního řešení minitabulky. RoundRobinOverallStandings a oba placement entrypoints používají stejný výsledek, série jej dále nepřetřiďuje. Nerozhodné nebo zneplatněné místo se neexportuje jako umístění a nezíská body. U více samostatných skupin je celkové pořadí pouze explicitní ruční.

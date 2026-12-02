@@ -1070,18 +1070,18 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.128"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.128"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.129"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.129"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.128"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.128"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.128"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.128"></script>
-<script src="assets/js/online-presence.js?v=4.51.128"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.128"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.128"></script>
-<script src="assets/js/match-challenges.js?v=4.51.128"></script>
-<script src="assets/js/notification-center.js?v=4.51.128"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.129"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.129"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.129"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.129"></script>
+<script src="assets/js/online-presence.js?v=4.51.129"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.129"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.129"></script>
+<script src="assets/js/match-challenges.js?v=4.51.129"></script>
+<script src="assets/js/notification-center.js?v=4.51.129"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3197,7 +3197,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.128</small>
+        <small class="modern-brand-version">v4.51.129</small>
       </div>
     </div>
     <div class="nav">
@@ -3816,7 +3816,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.128</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.129</div>
         </div>
       </div>
     </div>
@@ -6594,7 +6594,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.128</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.129</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7749,7 +7749,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.128',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.129',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -18761,8 +18761,20 @@ $('winnerText').textContent = match.solo14
     if(!roundRobinModern(t))return '';
     const g=(t.groups||[]).find(g=>g.players.includes(id)),r=g&&roundRobinGroupRows(g,t).find(r=>r.id===id);
     if(!r?.hasEqualWins)return '';
-    return `<button type="button" class="btn" style="padding:1px 5px" aria-label="Vysvětlení pořadí" data-explanation="${esc(r.tieInfo)}" onclick="alert(this.dataset.explanation)">ⓘ</button>`;
+    return `<button type="button" class="btn" style="padding:1px 5px" aria-label="Vysvětlení pořadí" data-explanation="${esc(r.tieInfo)}" onclick="openRoundRobinInfo(this)">ⓘ</button>`;
   }
+  window.openRoundRobinInfo=function(trigger){
+    $('roundRobinInfoModal')?.remove();
+    const modal=document.createElement('div');modal.id='roundRobinInfoModal';modal.className='modal show';modal.style.zIndex='170';
+    modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','roundRobinInfoTitle');
+    modal.innerHTML='<div class="modal-card"><h2 id="roundRobinInfoTitle">Vysvětlení pořadí</h2><p id="roundRobinInfoText"></p><div class="modal-actions"><button type="button" class="btn primary" id="roundRobinInfoClose">ROZUMÍM</button></div></div>';
+    modal.querySelector('#roundRobinInfoText').textContent=trigger.dataset.explanation||'';
+    const close=()=>{modal.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});};
+    modal.querySelector('#roundRobinInfoClose').onclick=close;
+    modal.onclick=e=>{if(e.target===modal)close();};
+    modal.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){e.preventDefault();modal.querySelector('button').focus();}};
+    document.body.appendChild(modal);modal.querySelector('button').focus();
+  };
   function roundRobinControls(t){
     if(t?.format!=='groups'||!groupPhaseComplete(t))return '';
     const modern=roundRobinModern(t),manual=roundRobinManualPlaces(t),stale=modern&&(manual||t.roundRobinRanking.manualActive||(t.roundRobinRanking.decisions||[]).length)&&t.roundRobinRanking.scoreKey!==roundRobinScoreKey(t);
@@ -18784,8 +18796,12 @@ $('winnerText').textContent = match.solo14
       roundRobinOrderContext={tid,mode,ids:selected.map(r=>r.id),scope,fingerprint:historicalFingerprint(t)};
       const old=$('roundRobinOrderModal');if(old)old.remove();
       const modal=document.createElement('div');modal.id='roundRobinOrderModal';modal.className='modal show';modal.style.zIndex='160';
-      modal.innerHTML=`<div class="modal-card" style="max-width:640px"><h2>${esc(t.name)} – konečné pořadí</h2><p>Automatická reference: ${automatic.map(r=>esc(tournamentPlayerName(r.id,t))+' ('+(r.place||'shoda')+')').join(', ')}.</p><p>Výsledky zápasů se nemění. Změna ovlivní také body série. Historická pravidla se změní pouze tímto potvrzením.</p>${mode==='auto'?'<p>Odstraní se ruční pořadí i rozhodnutí shod; nevyřešené shody budou čekat na rozhodnutí.</p>':selected.map((r,i)=>`<label>${['tie','tempo'].includes(mode)?'Pořadí v rámci shody: '+(i+1)+'.':(i+1)+'. místo'}<select class="rrOrderSelect">${selected.map(x=>`<option value="${esc(x.id)}" ${r.id===x.id?'selected':''}>${esc(tournamentPlayerName(x.id,t))}</option>`).join('')}</select></label>`).join('')}<label>Důvod rozhodnutí<textarea id="rrOrderReason" maxlength="500"></textarea></label><p id="rrOrderStatus" role="status"></p><button class="btn primary" id="rrOrderSave">POTVRDIT A ULOŽIT</button><button class="btn" id="rrOrderCancel">ZRUŠIT</button></div>`;
-      document.body.appendChild(modal);$('rrOrderCancel').onclick=()=>{if(roundRobinOrderPending)return;roundRobinOrderContext=null;modal.remove();};$('rrOrderSave').onclick=saveRoundRobinOrderDialog;
+      modal.innerHTML=`<div class="modal-card" style="max-width:640px"><h2>${esc(t.name)} – konečné pořadí</h2><p>Automatická reference: ${automatic.map(r=>esc(tournamentPlayerName(r.id,t))+' ('+(r.place||'shoda')+')').join(', ')}.</p><p>Výsledky zápasů se nemění. Změna ovlivní také body série. Historická pravidla se změní pouze tímto potvrzením.</p>${mode==='auto'?'<p>Odstraní se ruční pořadí i rozhodnutí shod; nevyřešené shody budou čekat na rozhodnutí.</p>':selected.map((r,i)=>`<label>${['tie','tempo'].includes(mode)?'Pořadí v rámci shody: '+(i+1)+'.':(i+1)+'. místo'}<select class="rrOrderSelect">${selected.map(x=>`<option value="${esc(x.id)}" ${r.id===x.id?'selected':''}>${esc(tournamentPlayerName(x.id,t))}</option>`).join('')}</select></label>`).join('')}<label>Důvod rozhodnutí<select id="rrOrderReasonChoice"><option value="">Vyber důvod</option><option>Tempo</option><option>Ruční rozhodnutí pořadatele</option><option>Oprava po kontrole výsledků</option><option value="other">Jiný důvod</option></select></label><div id="rrOrderReasonOther" class="hidden"><label>Jiný důvod<input id="rrOrderReasonCustom" type="text" maxlength="500" disabled></label></div><input id="rrOrderReason" type="hidden" value=""><p id="rrOrderStatus" role="status"></p><button class="btn primary" id="rrOrderSave">POTVRDIT A ULOŽIT</button><button class="btn" id="rrOrderCancel">ZRUŠIT</button></div>`;
+      document.body.appendChild(modal);
+      const reasonChoice=$('rrOrderReasonChoice'),customReason=$('rrOrderReasonCustom');
+      const syncReason=()=>{const other=reasonChoice.value==='other';$('rrOrderReasonOther').classList.toggle('hidden',!other);customReason.disabled=!other;$('rrOrderReason').value=other?customReason.value:reasonChoice.value;};
+      reasonChoice.onchange=syncReason;customReason.oninput=syncReason;syncReason();
+      $('rrOrderCancel').onclick=()=>{if(roundRobinOrderPending)return;roundRobinOrderContext=null;modal.remove();};$('rrOrderSave').onclick=saveRoundRobinOrderDialog;
     }catch{toast('Pořadí nelze otevřít. Ověř oprávnění a aktuální cloudový stav.');}
   };
   async function saveRoundRobinOrder(tid,action,expected,current){

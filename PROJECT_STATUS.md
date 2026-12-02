@@ -1,3 +1,9 @@
+# Kandidát v4.51.129 — dialogy pořadí (Dominik, 2. 12. 2026)
+
+Aktuální verze: **v4.51.129**, kandidát; nenasazeno. Základ main 6817213 po PR #79, produkce v4.51.128 ověřena předchozí read-only kontrolou.
+
+Důvod rozhodnutí má standardní select a volitelný textový input; info ⓘ vlastní modal-card místo alertu. Vyhodnocení, ukládání a datový formát jsou zachované. Cílený browser 1440/390/320 px PASS, bez celé testovací sady. Žádné produkční Firebase operace, merge ani deployment.
+
 # Kandidát v4.51.128 — pořadí Každý s každým (Dominik, 2. 12. 2026)
 
 Aktuální verze: **v4.51.128**, připravený kandidát, nenasazeno. Základ origin/main 4e09029, poslední vydání v4.51.127 podle zadání.
