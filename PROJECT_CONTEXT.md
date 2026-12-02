@@ -1,3 +1,11 @@
+# Přiřazení hosta — kandidát v4.51.127
+
+Aktivní ruční seed pořadí, skupinové seedOrder a checkin používají po přiřazení nové ID. playoffRevisionHistory je archiv a nepřepisuje se; současné editory z něj aktivní stav neobnovují. Ověřeno pozdější přenasazení nad přemapovanými skupinami, bez návratu hosta. Syntetický prefix manual_tournament_ nezastupuje ověření cíleným GET.
+
+Existující openGuestAssign/guestAssignConfirm zpřístupňuje detail turnaje pouze oprávněnému přihlášenému správci. linkTournamentGuest znovu ověří oprávnění na čerstvém cíleném serverovém modelu, existenci cílového profilu a nepřítomnost duplicitního/aktivního účastníka. Použije původní replaceTournamentParticipantId na úplné kopii čerstvého turnaje a saveSecureTournament s If-Match, následně ověří celý výsledek readbackem. Vlastní datový formát, Rules ani bodovací algoritmy nezměněny.
+
+Vazby scoreboardMatchId a známé lokální odkazy se kontrolují výhradně cílenými GET. Chybějící samostatný záznam se nevytváří; existující záznam s původní identitou nebo konfliktní vazbou blokuje celou operaci před PUT. Žádná transakce přes turnaj/zápasy se nepředstírá. relinkHistoricalGuestMatches se použije pouze na místní pohled po ověřeném serverovém výsledku; neukládá se jím archiv. Nejasný ACK a potvrzený PUT s neúspěšným readbackem mají rozdílné zprávy a blokují další potvrzení v otevřeném dialogu. Již odeslaný PUT nelze odvolat zavřením UI. Identita/generace a kontext dialogu brání dokončení staré operace v novém UI; souběžná potvrzení sdílejí jednu Promise. Optimalizace PR #75 zachována, žádný GET celé /matches ani /appData writer.
+
 # Cílené turnajové obnovy — kandidát v4.51.126
 
 readSecureTournament sdílí pouze probíhající GET konkrétního ID a vrací serverový ETag. Identitu (včetně generace) kontroluje před požadavkem i po JSON; změna místního turnaje během čtení odmítne publikaci. loadSecureTournament publikuje serverový model bez načítání samostatných zápasů. WeakSet označuje tyto modely a jejich potvrzené kopie, aby je render/reconcile nezměnil podle staršího lokálního archivu. Žádná nová persistence nebo serverová metadata. Explicitní rekonstrukce načte původní úplné kolekce a používá původní sportovní algoritmy.
