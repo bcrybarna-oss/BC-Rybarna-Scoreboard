@@ -1,3 +1,9 @@
+# MatchesLoadController — kandidát v4.51.131 / 10b2
+
+Nový assets/js/matches-load-controller.js vlastní pending job a single-flight celé kolekční operace; rezervuje Promise před read/authorize a ruší pouze svůj finalizer. Identity UID/generation a authenticated jsou explicitní gettery, readCollection deleguje stávající repository. Controller řídí přesnou posloupnost raw → publikace → historický repair → normalizace → případný oprávněný repair PUT → cache → timer 80 ms → render → návrat aktuální kolekce. Timer stále kontroluje původní ticket a autentizaci. Nemá přímý přístup k DOM, storage, credentials ani datovým globálům.
+
+Aplikaci zůstávají úzké adaptéry publish/matches, repair/normalize, admin/filter/write/error, cache/schedule/confirm/render. Default status i efektivní confirmation jsou v normalizačním adaptéru, aby se nezměnila ani dosavadní práce s neobvyklým JSON při odlišné strict-mode sémantice modulu. Repository a všechny by-id/save/delete/confirmation funkce jsou stejné jako main. readSecureMatches a stará proměnná single-flight nejsou paralelně ponechány. Načítá se jediná instance bez fallbacku; chybějící modul zastaví bootstrap s explicitní chybou. Návrat revertem celého 10b2 v novém vydání bez datové migrace; 10c se nezahajuje.
+
 # MatchesReadRepository — kandidát v4.51.130 / 10b1
 
 assets/js/matches-read-repository.js se načítá před hlavním skriptem, bez fallbacku; chybějící modul zastaví bootstrap s explicitní chybou. Jedna app-owned secureMatchesReader dostává authorize/authenticated/url/now/fetch. readCollection vrací syrový JSON po původní D4 kontrole ticketu před GET a po JSON; readById zachovává stávající optional readContext, headers, cache a chyby MATCH_SECURE. Credential URL se sestaví až po autorizaci těsně před GET. Modul nevlastní DOM, storage, timer ani listener, nedělá normalizaci nebo RTDB mutace a nevytváří druhý generační mechanismus.

@@ -1,3 +1,9 @@
+# Kandidát v4.51.131 — MatchesLoadController / 10b2 (Dominik, 3. 12. 2026)
+
+Aktuální verze: **v4.51.131**, kandidát; nenasazeno. Základ main d064182 (v4.51.130). Jeden controller skutečně vlastní načítací orchestraci a generační single-flight; app ponechává jen tenký loadSecureMatches a úzké doménové/efektové adaptéry. Repository, by-id a zápisové funkce nezměněny.
+
+31 cílených Node PASS; baseline/candidate desktop/mobil včetně skutečného reloadu PASS. Produkční Node 503 PASS / 0 FAIL / 3 SKIP; release gate PASS. Bez produkční Firebase, Rules, merge a deploymentu. PR #55 samostatný; 10c ani další etapa nezahájena.
+
 # Kandidát v4.51.130 — MatchesReadRepository / 10b1 (Dominik, 3. 12. 2026)
 
 Aktuální verze: **v4.51.130**, kandidát; nenasazeno. Základ main 02a4944, výchozí vydání v4.51.129 dle zadání. PR #55 nadále otevřený, nepřebírá se.

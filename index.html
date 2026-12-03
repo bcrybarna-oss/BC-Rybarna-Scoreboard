@@ -1070,19 +1070,20 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.130"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.130"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.131"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.131"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.130"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.130"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.130"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.130"></script>
-<script src="assets/js/online-presence.js?v=4.51.130"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.130"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.130"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.130"></script>
-<script src="assets/js/match-challenges.js?v=4.51.130"></script>
-<script src="assets/js/notification-center.js?v=4.51.130"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.131"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.131"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.131"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.131"></script>
+<script src="assets/js/online-presence.js?v=4.51.131"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.131"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.131"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.131"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.131"></script>
+<script src="assets/js/match-challenges.js?v=4.51.131"></script>
+<script src="assets/js/notification-center.js?v=4.51.131"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3198,7 +3199,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.130</small>
+        <small class="modern-brand-version">v4.51.131</small>
       </div>
     </div>
     <div class="nav">
@@ -3817,7 +3818,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.130</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.131</div>
         </div>
       </div>
     </div>
@@ -6595,7 +6596,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.130</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.131</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7750,7 +7751,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.130',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.131',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8552,41 +8553,18 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return changed;
   }
 
-  let secureMatchesLoad=null;
-  function loadSecureMatches(){
-    if(secureMatchesLoad?.current())return secureMatchesLoad.promise;
-
-    const generation=cloudSessionGeneration;
-    const uid=cloudUid;
-    const current=()=>cloudSessionGeneration===generation&&cloudUid===uid;
-    const job={current,promise:null};
-    job.promise=Promise.resolve().then(()=>readSecureMatches(current)).finally(()=>{
-      if(secureMatchesLoad===job)secureMatchesLoad=null;
-    });
-    secureMatchesLoad=job;
-    return job.promise;
-  }
-  async function readSecureMatches(current){
-    const raw=await secureMatchesReader.readCollection({current})||{};
-    if(!current()||!cloudAuthenticated)throw new Error('MATCHES_IDENTITY_CHANGED');
-    data.matches=Object.values(raw).filter(Boolean);
-    const compatibilityRepaired=applyKnownHistoricalMatchMetadataRepairs(data.matches);
-    data.matches.forEach(m=>{
-      if(m.status==null)m.status='complete';
-      applyEffectiveConfirmationStatus(m);
-    });
-    if(compatibilityRepaired && currentUserIsSystemAdmin()){
-      data.matches
-        .filter(m=>m?.metadataCompatibilityRepair==='MR_DOUBLES_2026_09_19')
-        .forEach(m=>secureMatchRequest(m.id,'PUT',m,{current}).catch(e=>console.warn('Historical metadata repair save:',e)));
-    }
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
-    setTimeout(()=>{
-      if(current()&&cloudAuthenticated)maybeShowPendingResultConfirmation();
-    },80);
-    try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
-    return data.matches;
-  }
+  if(!window.MatchesLoadController?.create)throw new Error('MATCHES_LOAD_CONTROLLER_MODULE_UNAVAILABLE');
+  const secureMatchesLoader=window.MatchesLoadController.create({
+    identity:()=>({generation:cloudSessionGeneration,uid:cloudUid}),authenticated:()=>cloudAuthenticated,
+    readCollection:context=>secureMatchesReader.readCollection(context),
+    publish:matches=>{data.matches=matches;},matches:()=>data.matches,
+    repair:matches=>applyKnownHistoricalMatchMetadataRepairs(matches),normalize:m=>{if(m.status==null)m.status='complete';applyEffectiveConfirmationStatus(m);},
+    isAdmin:()=>currentUserIsSystemAdmin(),repairCandidates:matches=>matches.filter(m=>m?.metadataCompatibilityRepair==='MR_DOUBLES_2026_09_19'),
+    repairWrite:(m,context)=>secureMatchRequest(m.id,'PUT',m,context),repairError:e=>console.warn('Historical metadata repair save:',e),
+    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),schedule:(callback,delay)=>setTimeout(callback,delay),
+    confirm:()=>maybeShowPendingResultConfirmation(),render:()=>{if(typeof window.renderModernHome==='function')window.renderModernHome();}
+  });
+  function loadSecureMatches(){return secureMatchesLoader.load();}
 
   async function saveSecureMatch(savedMatch){
     const copy=JSON.parse(JSON.stringify(savedMatch));

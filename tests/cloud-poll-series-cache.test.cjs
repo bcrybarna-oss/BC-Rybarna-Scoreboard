@@ -32,7 +32,8 @@ test('production polling: 24 -> 2 steady reads/minute; initial/manual refresh an
  assert.equal(await count(2500),24);assert.equal(await count(ms),2);
 });
 test('Livescore, active-match backup and FC archive cadence are byte-identical to baseline',()=>{
- for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow','loadSecureMatches'])assert.equal(topFunction(source,name),baseline.functions[name],name);
+ for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow'])assert.equal(topFunction(source,name),baseline.functions[name],name);
+ assert.match(topFunction(source,'loadSecureMatches'),/return secureMatchesLoader.load\(\)/);
  for(const marker of ['const livescoreReader=window.LivescoreReader.create({','const viewerRefresh=window.FederalViewer.create({']){const block=s=>s.slice(s.indexOf(marker),s.indexOf('\n  });',s.indexOf(marker)));assert.equal(block(source),baseline.blocks[marker]);}
  assert.match(source,/const SERIES_AUTHORITY_ENABLED=true;/);
 });

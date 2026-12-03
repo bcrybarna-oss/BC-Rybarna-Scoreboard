@@ -9,5 +9,12 @@ function install(context,source){
   context.window=context.window||{};
   context.window.MatchesReadRepository=require('../../assets/js/matches-read-repository.js');
   vm.runInContext(source.slice(start,end+6),context);
+  const loader=source.indexOf('  const secureMatchesLoader=window.MatchesLoadController.create({');
+  if(loader>=0){
+    const stop=source.indexOf('\n  });',loader);
+    if(stop<0)throw Error('Missing production MatchesLoadController wiring');
+    context.window.MatchesLoadController=require('../../assets/js/matches-load-controller.js');
+    vm.runInContext(source.slice(loader,stop+6),context);
+  }
 }
 module.exports={install};

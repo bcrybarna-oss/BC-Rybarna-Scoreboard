@@ -52,9 +52,9 @@ function setup(){
   };
   const a=source.indexOf('  let secureMatchesLoad=');
   const b=source.indexOf('  async function saveSecureMatch(',a);
-  assert.ok(a>=0&&b>a);
+  const loadSource=a>=0?source.slice(a,b):topFunction(source,'loadSecureMatches');
   vm.createContext(c);require('./helpers/matches-reader.cjs').install(c,source);
-  vm.runInContext(source.slice(a,b)+'\n'+[
+  vm.runInContext(loadSource+'\n'+[
     'firebaseSignIn','firebaseRefreshAuth','ensureCloudToken','clearRuntimeCloudIdentity',
     'secureMatchRequest','applyKnownHistoricalMatchMetadataRepairs','applyEffectiveConfirmationStatus',
     'matchConfirmationComplete','matchConfirmationRejected'
@@ -243,4 +243,14 @@ test('401, 403, offline and malformed JSON keep existing errors and allow a fres
   await next;
   assert.equal(h.gets.length,5);
   assert.equal(h.c.data.matches[0].id,'fresh');
+});
+
+// Preserve the existing permissive loader; extraction must not introduce strict-mode validation.
+test('null, empty and unusual JSON preserve original normalization behavior and unknown fields',async()=>{
+  for(const raw of [null,{},[],{zero:0,absent:null,text:'entry',number:3,yes:true,record:{id:'m',futureField:{keep:[0,false,null]}}}]){
+    const h=setup();h.c.currentUserRole='player';const read=h.c.loadSecureMatches();await tick();h.gets[0].resolve(ok(raw));const result=await read;
+    if(raw==null||Object.keys(raw).length===0)assert.equal(result.length,0);
+    else{assert.equal(result[0],'entry');assert.equal(result[1],3);assert.equal(result[2],true);assert.equal(result[3].status,'complete');assert.deepEqual(result[3].futureField,{keep:[0,false,null]});}
+    assert.equal(h.puts.length,0);
+  }
 });

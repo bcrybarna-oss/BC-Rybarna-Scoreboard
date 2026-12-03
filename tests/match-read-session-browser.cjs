@@ -36,6 +36,7 @@ window.matchReadProbe={
   },
   promises:{},results:{},screen:showScreen,
   readOne:id=>secureMatchRequest(id,'GET'),
+  prepareReload(){localStorage.removeItem(CLOUD_REFRESH_KEY);localStorage.removeItem(CLOUD_EMAIL_KEY);sessionStorage.removeItem(CLOUD_ADMIN_SESSION_REFRESH_KEY);sessionStorage.removeItem(CLOUD_ADMIN_SESSION_EMAIL_KEY);},
   save:saveSecureMatch,
   confirm:()=>secureMatchConfirmationRequest('fresh','A','confirmed'),
   snapshot(){return {matches:data.matches,cache:localStorage.getItem(DB_KEY),home:$('screen-home').innerText};}
@@ -135,7 +136,7 @@ async function exercise(browser,before,mobile){
       assert.equal(repairs.length,1);
     }
     assert.deepEqual((await page.evaluate(()=>matchReadProbe.readOne('fresh'))).futureField,fresh.futureField);
-    if(!before)assert.equal(await page.evaluate(()=>typeof window.MatchesReadRepository?.create),'function');
+    if(!before){assert.equal(await page.evaluate(()=>typeof window.MatchesReadRepository?.create),'function');assert.equal(await page.evaluate(()=>typeof window.MatchesLoadController?.create),'function');}
     const beforeSave=repairs.length;
     await page.evaluate(match=>matchReadProbe.save({...match,status:'complete'}),fresh);
     assert.deepEqual(await page.evaluate(()=>matchReadProbe.confirm()),{ok:true,uid:'A'});
@@ -144,8 +145,14 @@ async function exercise(browser,before,mobile){
     assert.deepEqual(repairs[beforeSave].body.scores,[5,3]);
     assert.deepEqual(repairs[beforeSave].body.futureField,fresh.futureField);
     assert.deepEqual(repairs[beforeSave+1],{path:'/matches/fresh/confirmations/A.json',body:'confirmed'});
+    await page.evaluate(()=>matchReadProbe.prepareReload());
+    await page.reload();await page.locator('#cloudLoginModal.show').waitFor();
+    await page.evaluate(async()=>{await matchReadProbe.login('A');matchReadProbe.start('reloaded');});
+    await page.waitForFunction(()=>matchReadProbe.results.reloaded==='fulfilled');
+    const reloaded=await page.evaluate(()=>matchReadProbe.snapshot());
+    assert.deepEqual(reloaded.matches[0].scores,fresh.scores);assert.deepEqual(reloaded.matches[0].futureField,fresh.futureField);assert.ok(reloaded.cache.includes('fresh'));
     assert.deepEqual(errors,[]);
-    console.log((unprotected?'AUDIT reproduced historical stale publish/repair':before?'BASELINE PASS protected matches/cache/dashboard/by-id':'CANDIDATE PASS protected matches/cache/dashboard/by-id')+' '+(mobile?'mobile':'desktop'));
+    console.log((unprotected?'AUDIT reproduced historical stale publish/repair':before?'BASELINE PASS protected matches/cache/dashboard/by-id/reload':'CANDIDATE PASS protected matches/cache/dashboard/by-id/reload')+' '+(mobile?'mobile':'desktop'));
   }finally{
     releaseOld();
     await context.close();
