@@ -1,3 +1,7 @@
+# Aktuální doplnění 3. 12. 2026 — 10c1, kandidát v4.51.132
+
+Z main 56fc2df připraven pouze TournamentReadRepository: raw GET kolekce a konkrétního turnaje s přesnými chybami/ETag. App nadále vlastní obě orchestrace, historii, Map/WeakSet, repair PUT a veškeré writes. Cílené Node a history browser/reload PASS. D3 se zachovává a reprodukuje při vypnuté autoritě; před 10c2 je nutná její oddělená oprava. Doporučené 10c2: teprve poté oddělit aplikační load/publish/repair/coverage při zachování doménových callbacků. Teď nezahájeno; bez migrace či deploymentu, návrat revertem bez dat.
+
 # Aktuální doplnění 3. 12. 2026 — 10b2, kandidát v4.51.131
 
 Z main d064182 (v4.51.130) připraven jediný MatchesLoadController pro původní load/read orchestrace. App vlastní data a doménové/efektové adaptéry, controller generační single-flight a pořadí celé operace, repository stále pouze transport. Stará těla odstraněna bez fallbacku. Cílené D4, přesná baseline posloupnost a desktop/mobil/reload PASS; Auth/Rules pouze mockované. Návrat revertem celého PR v dalším vydání bez změny dat. PR #55 nedotčený, 10c a další práce nezahájeny. Starší záznamy níže jsou historické.

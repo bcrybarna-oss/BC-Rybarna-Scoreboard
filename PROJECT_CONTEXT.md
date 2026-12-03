@@ -1,3 +1,9 @@
+# TournamentReadRepository — kandidát v4.51.132 / 10c1
+
+Jedna app-owned secureTournamentReader se načítá produkčním script tagem, bez fallbacku. Explicitní authorize/url/now/fetch; readCollection zachovává no-store a &t=timestamp, syrový JSON a optional context. readById zachovává GET headers včetně volitelného X-Firebase-ETag/if-match, návrat value nebo {value,etag}, HTTP text do 160 znaků a původní NO_AUTH/session chyby. Credential URL vzniká až po autorizaci. Repository nemá DOM/storage/timery/polling/retry ani mutace.
+
+secureTournamentRequest má pouze GET delegaci; všechny jeho ostatní řádky zůstávají stejné. readSecureTournament, loadSecureTournament, tournamentReads/WeakSet, secureSeriesIdentity, managerUids, save/delete a historie/coverage nezměněny. Kolekční loader pouze nahradil inline GET jedinou delegací; původní orchestrace je nezávisle hashově porovnána s baseline. D3 zůstává explicitní v kompatibilním režimu vypnuté autority: bez contextu není stale kolekční odpověď blokována. Zapnutý režim zachovává evidence/latest guard, cílené čtení scope/generaci a superseded kontrolu. Nová repository tuto starou vadu neopravuje; samostatně rozhodnout/opravit před 10c2. Návrat revertem celého 10c1 v dalším vydání bez datové migrace.
+
 # MatchesLoadController — kandidát v4.51.131 / 10b2
 
 Nový assets/js/matches-load-controller.js vlastní pending job a single-flight celé kolekční operace; rezervuje Promise před read/authorize a ruší pouze svůj finalizer. Identity UID/generation a authenticated jsou explicitní gettery, readCollection deleguje stávající repository. Controller řídí přesnou posloupnost raw → publikace → historický repair → normalizace → případný oprávněný repair PUT → cache → timer 80 ms → render → návrat aktuální kolekce. Timer stále kontroluje původní ticket a autentizaci. Nemá přímý přístup k DOM, storage, credentials ani datovým globálům.
