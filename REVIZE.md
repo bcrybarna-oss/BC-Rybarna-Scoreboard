@@ -1,3 +1,11 @@
+## Dominik – TournamentReadRepository, etapa 10c1 (v4.51.132)
+Zadavatel: Dominik
+Datum: 3. 12. 2026
+Změny: Jediná app-owned TournamentReadRepository přebírá autorizaci a syrové collection/by-id GET. secureTournamentRequest deleguje jen GET; kolekční loader používá jeden transportní adaptér. URL/timestamp, cache, headers/ETag, JSON, HTTP text a requestContext beze změny. Cílená Map/WeakSet, lokální superseded guard, evidence historie, normalizace, opravy/PUT a writers zůstávají v aplikaci. Žádné nové cache/polling/retry ani změny Rules/modelu/sportovních algoritmů.
+Testy: 20 cílených Node PASS (5 nových transportních/hranice/D3 testů); související players hash kontrola zachovává původní hash orchestrace a povoluje pouze přesnou delegaci transportu. Existující series-history browser 1440/390/320 px PASS: pending/error/overlap/identity, body, editor, quota/denied a skutečný reload; vypnutá autorita také ověřena. Release gate PASS. Celá browserová/experimentální sada lokálně nebyla spouštěna.
+Nasazení: Kandidát v4.51.132 z main 56fc2df / v4.51.131. Bez produkční Firebase, merge a deploymentu.
+Omezení: D3 není opravená: při vypnuté SERIES_AUTHORITY_ENABLED zůstává kolekční čtení bez generační ochrany a stará odpověď může nahradit stav nového účtu; reprodukováno stejně na baseline/kandidátu. Zapnutá větev a cílené čtení zachovávají stávající ochrany. D3 řešit samostatně před přesunem orchestrace 10c2. Živé Auth/Rules a fyzické zařízení nejsou ověřeny mocky.
+
 ## Dominik – MatchesLoadController, etapa 10b2 (v4.51.131)
 Zadavatel: Dominik
 Datum: 3. 12. 2026

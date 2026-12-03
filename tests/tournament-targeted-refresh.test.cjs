@@ -19,7 +19,7 @@ function harness(){
  removeDeviceActiveMatch(){},saveDeviceActiveMatch(){},stopLiveHeartbeat(){},removeLiveMatch:async()=>{},saveData(){},
  fetch:async(path,o)=>{calls.push({path,method:o.method,headers:clone(o.headers)});if(hold)await hold;if(o.method==='PUT'){if(deny) return {ok:false,status:403,text:async()=>''};if(o.headers['if-match']!=='"v'+revision+'"')return {ok:false,status:412,text:async()=>''};server=JSON.parse(o.body);revision++;}const value=clone(server);return {ok:true,headers:{get:()=> '"v'+revision+'"'},json:async()=>clone(value)};}
  };
- vm.createContext(c);const functions=['secureTournamentRequest','readSecureTournament','loadSecureTournament','saveSecureTournament','refreshTournamentScreenData','reconcileTournamentResultsFromMatches','refreshTournamentFromCloud','persistFinishedMatch'];
+ vm.createContext(c);require('./helpers/tournament-reader.cjs').install(c,source);const functions=['secureTournamentRequest','readSecureTournament','loadSecureTournament','saveSecureTournament','refreshTournamentScreenData','reconcileTournamentResultsFromMatches','refreshTournamentFromCloud','persistFinishedMatch'];
  vm.runInContext('const tournamentReads=new Map();const tournamentCloudModels=new WeakSet();\n'+functions.map(n=>topFunction(source,n)).join('\n'),c);
  return {c,calls,messages,get server(){return server},set deny(x){deny=x},set hold(x){hold=x},change(fn){fn(server);revision++}};
 }

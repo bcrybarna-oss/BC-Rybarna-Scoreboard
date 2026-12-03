@@ -1,3 +1,9 @@
+# Kandidát v4.51.132 — TournamentReadRepository / 10c1 (Dominik, 3. 12. 2026)
+
+Aktuální verze: **v4.51.132**, kandidát; nenasazeno. Základ main 56fc2df (v4.51.131). Pouze raw GET transport turnajů v jednom modulu; orchestrace, cílená Map/WeakSet/ETag, historie, repair PUT a writers zůstávají v index.html. Moduly zápasů beze změny.
+
+20 cílených Node PASS, series-history browser 1440/390/320 včetně reloadu a obou nastavení autority PASS; release gate PASS. D3 reprodukována shodně: vypnutá autorita stále dovolí starou kolekční odpověď do nového účtu. Není prohlášena za opravenou; samostatná oprava před 10c2. Bez produkčních operací, merge a deploymentu. 10c2 ani další etapa nezahájena.
+
 # Kandidát v4.51.131 — MatchesLoadController / 10b2 (Dominik, 3. 12. 2026)
 
 Aktuální verze: **v4.51.131**, kandidát; nenasazeno. Základ main d064182 (v4.51.130). Jeden controller skutečně vlastní načítací orchestraci a generační single-flight; app ponechává jen tenký loadSecureMatches a úzké doménové/efektové adaptéry. Repository, by-id a zápisové funkce nezměněny.
