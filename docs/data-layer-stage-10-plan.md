@@ -1,3 +1,7 @@
+# Aktuální doplnění 3. 12. 2026 — 10b1, kandidát v4.51.130
+
+Z main 02a4944 (v4.51.129) je připraven pouze MatchesReadRepository: surový collection/by-id GET a autorizace. Aplikaci zůstávají single-flight celé operace, D4 generační ticket, normalizace, historický repair/PUT, confirmation/UI/cache a writers. Jedna instance bez fallbacku a nových prostředků. Baseline/candidate data a chyby shodné, D4 i izolovaný desktop/mobil a FC reload PASS; živé Auth/Rules neověřeny. PR #55 nadále otevřený a nedotčený. 10b2 se nezahajuje. Návrat revertem celého PR v dalším vydání bez změny dat. Následující dřívější návrhy a provozní záznamy jsou historické; tento úzký přesun je nenahrazuje novým auditem.
+
 # Etapa 10 — mapa a návrh datové vrstvy
 
 ## Dokončeno 10b0 — nasazeno v4.51.114 RC
