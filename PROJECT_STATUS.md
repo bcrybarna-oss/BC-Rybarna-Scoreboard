@@ -1,3 +1,9 @@
+# Kandidát v4.51.130 — MatchesReadRepository / 10b1 (Dominik, 3. 12. 2026)
+
+Aktuální verze: **v4.51.130**, kandidát; nenasazeno. Základ main 02a4944, výchozí vydání v4.51.129 dle zadání. PR #55 nadále otevřený, nepřebírá se.
+
+Pouze surový čtecí transport zápasů v novém produkčním modulu. Jedna app-owned instance, původní loadSecureMatches/single-flight a D4 generace zachovány. Normalizace, opravy a PUT, potvrzení, cache, render i ostatní logika zůstávají v index.html. 27 cílených Node PASS, baseline/candidate desktop/mobil PASS, FC cloud/reload PASS. Produkční Node 499 PASS / 0 FAIL / 3 SKIP; release gate PASS. Bez produkční Firebase, změn Rules, merge a deploymentu. 10b2 nezahájena.
+
 # Kandidát v4.51.129 — dialogy pořadí (Dominik, 2. 12. 2026)
 
 Aktuální verze: **v4.51.129**, kandidát; nenasazeno. Základ main 6817213 po PR #79, produkce v4.51.128 ověřena předchozí read-only kontrolou.

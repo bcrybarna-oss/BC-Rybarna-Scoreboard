@@ -6,7 +6,9 @@ const {execFileSync}=require('node:child_process');
 const {chromium}=require('playwright');
 
 const root=path.resolve(__dirname,'..');
-const baseline='f68098c7212425907e33699b577c530685093b77';
+// Default compares protected current main before/after extraction. Historical D4 defect is an explicit audit only.
+const historicalAudit=process.env.D4_HISTORICAL_AUDIT==='1';
+const baseline=historicalAudit?'f68098c7212425907e33699b577c530685093b77':'origin/main';
 const oldSource=execFileSync('git',['show',baseline+':index.html'],{cwd:root,encoding:'utf8',maxBuffer:10e6});
 const source=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const anchor='  cacheLoad();renderHome();renderNotificationCenter();';
@@ -33,13 +35,14 @@ window.matchReadProbe={
     promise.then(()=>{this.results[name]='fulfilled';},e=>{this.results[name]=e.message;});
   },
   promises:{},results:{},screen:showScreen,
+  readOne:id=>secureMatchRequest(id,'GET'),
   save:saveSecureMatch,
   confirm:()=>secureMatchConfirmationRequest('fresh','A','confirmed'),
   snapshot(){return {matches:data.matches,cache:localStorage.getItem(DB_KEY),home:$('screen-home').innerText};}
 };`;
 
 async function exercise(browser,before,mobile){
-  const html=before?oldSource:source;
+  const html=before?oldSource:source,unprotected=before&&historicalAudit;
   assert.ok(html.includes(anchor));
   const context=await browser.newContext({serviceWorkers:'block',viewport:mobile?{width:390,height:844}:{width:1280,height:900}});
   const gets=[],repairs=[],errors=[];
@@ -79,6 +82,7 @@ async function exercise(browser,before,mobile){
         }
         return json(route,{fresh});
       }
+      if(u.pathname==='/matches/fresh.json'&&request.method()==='GET')return json(route,fresh);
       if(u.pathname.startsWith('/matches/')&&request.method()==='PUT'){
         repairs.push({path:u.pathname,body:request.postDataJSON()});
       }
@@ -102,8 +106,8 @@ async function exercise(browser,before,mobile){
       current:matchReadProbe.promises.fresh===matchReadProbe.promises.coalesced
     }));
     assert.equal(shared.current,true);
-    assert.equal(shared.old,before);
-    if(!before){
+    assert.equal(shared.old,unprotected);
+    if(!unprotected){
       await page.waitForFunction(()=>matchReadProbe.results.fresh==='fulfilled');
       const published=await page.evaluate(()=>matchReadProbe.snapshot());
       assert.deepEqual(published.matches[0].futureField,fresh.futureField);
@@ -130,6 +134,8 @@ async function exercise(browser,before,mobile){
       assert.deepEqual(gets,['mock-A']);
       assert.equal(repairs.length,1);
     }
+    assert.deepEqual((await page.evaluate(()=>matchReadProbe.readOne('fresh'))).futureField,fresh.futureField);
+    if(!before)assert.equal(await page.evaluate(()=>typeof window.MatchesReadRepository?.create),'function');
     const beforeSave=repairs.length;
     await page.evaluate(match=>matchReadProbe.save({...match,status:'complete'}),fresh);
     assert.deepEqual(await page.evaluate(()=>matchReadProbe.confirm()),{ok:true,uid:'A'});
@@ -139,7 +145,7 @@ async function exercise(browser,before,mobile){
     assert.deepEqual(repairs[beforeSave].body.futureField,fresh.futureField);
     assert.deepEqual(repairs[beforeSave+1],{path:'/matches/fresh/confirmations/A.json',body:'confirmed'});
     assert.deepEqual(errors,[]);
-    console.log((before?'REPRODUCED stale publish/repair':'PASS protected matches/cache/dashboard')+' '+(mobile?'mobile':'desktop'));
+    console.log((unprotected?'AUDIT reproduced historical stale publish/repair':before?'BASELINE PASS protected matches/cache/dashboard/by-id':'CANDIDATE PASS protected matches/cache/dashboard/by-id')+' '+(mobile?'mobile':'desktop'));
   }finally{
     releaseOld();
     await context.close();

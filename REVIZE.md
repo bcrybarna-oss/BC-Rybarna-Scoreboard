@@ -1,3 +1,11 @@
+## Dominik – MatchesReadRepository, etapa 10b1 (v4.51.130)
+Zadavatel: Dominik
+Datum: 3. 12. 2026
+Změny: Jediná app-owned MatchesReadRepository přebírá autorizaci, endpointy, GET a syrové JSON pro /matches a /matches/{id}. loadSecureMatches a jeho generační single-flight zůstávají beze změny v aplikaci, stejně jako normalizace, historický Doubles repair a oprávněný PUT, potvrzení, cache, render a všechny zápisy. GET větev secureMatchRequest je pouze adaptér nového modulu. Bez fallbacku, nového pollingu/cache/retry a změny datových formátů nebo Rules. PR #55 zůstává samostatný a otevřený.
+Testy: 27 cílených Node PASS (včetně 4 nových testů produkčního modulu), 12 D4 baseline PASS a stejné D4 scénáře na kandidátu PASS. Izolovaný browser main/kandidát desktop/mobil PASS: A→B→A, sdílená čtení, historie/statistiky, GET konkrétního zápasu, původní save a potvrzení. Existující FC zero/cloud/reload browser PASS. Produkční Node 499 PASS / 0 FAIL / 3 SKIP; release gate PASS.
+Nasazení: Kandidát v4.51.130, základ origin/main 02a4944 (v4.51.129). Nic nesloučeno ani nenasazeno; bez produkčních Firebase operací.
+Omezení: Jde o přesun transportu, nikoli výkonnostní optimalizaci nebo nové záruky zapisování. Kolekce zachovává D4 ticket před GET/po JSON; by-id zachovává dosavadní nepovinný readContext a chybové výsledky, nezískává nový single-flight či nový protokol. Živé Auth/Rules a fyzická zařízení nejsou ověřeny mocky. Etapa 10b2 nezahájena.
+
 ## Dominik – důvod rozhodnutí a informace o pořadí (v4.51.129)
 Zadavatel: Dominik
 Datum: 2. 12. 2026

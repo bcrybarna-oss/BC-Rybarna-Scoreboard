@@ -1,3 +1,9 @@
+# MatchesReadRepository — kandidát v4.51.130 / 10b1
+
+assets/js/matches-read-repository.js se načítá před hlavním skriptem, bez fallbacku; chybějící modul zastaví bootstrap s explicitní chybou. Jedna app-owned secureMatchesReader dostává authorize/authenticated/url/now/fetch. readCollection vrací syrový JSON po původní D4 kontrole ticketu před GET a po JSON; readById zachovává stávající optional readContext, headers, cache a chyby MATCH_SECURE. Credential URL se sestaví až po autorizaci těsně před GET. Modul nevlastní DOM, storage, timer ani listener, nedělá normalizaci nebo RTDB mutace a nevytváří druhý generační mechanismus.
+
+loadSecureMatches má nadále původní jediný single-flight celé aplikační operace včetně normalizace a publikace; identitu vlastní cloudSessionGeneration/UID. readSecureMatches deleguje pouze transport a ponechává kontrolu před publikací, metadata repair a oprávněný PUT, confirmation, cache a render. secureMatchRequest deleguje GET; všechny mutační větve jsou původní. Životnost bfcache/pagehide a předchozí moduly se nemění, repository nemá vlastní prostředky k úklidu. Testové VM adaptéry instalují stejnou produkční instanci; historický hashovaný baseline fixture slouží pouze testům. Další 10b2 (orchestrace) zůstává nezahájena. Návrat revertem celého 10b1 v novém vydání bez migrace či vracení dat.
+
 # UI vysvětlení pořadí — kandidát v4.51.129
 
 Důvod rozhodnutí se ve view skládá ze standardního selectu nebo vlastního textového inputu do původního řetězce rrOrderReason. Ukládací funkce a model se nemění. Ikonka ⓘ předává původní vysvětlení do vlastního informačního modal-card přes textContent; bez systémového alertu. Modal vlastní své lokální obsluhy zavření, Escape a návratu fokusu a při zavření se odstraní. Potvrzení zápisu a ostatní oblasti jsou beze změny.

@@ -53,7 +53,7 @@ function setup(){
   const a=source.indexOf('  let secureMatchesLoad=');
   const b=source.indexOf('  async function saveSecureMatch(',a);
   assert.ok(a>=0&&b>a);
-  vm.createContext(c);
+  vm.createContext(c);require('./helpers/matches-reader.cjs').install(c,source);
   vm.runInContext(source.slice(a,b)+'\n'+[
     'firebaseSignIn','firebaseRefreshAuth','ensureCloudToken','clearRuntimeCloudIdentity',
     'secureMatchRequest','applyKnownHistoricalMatchMetadataRepairs','applyEffectiveConfirmationStatus',

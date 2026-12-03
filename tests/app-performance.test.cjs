@@ -43,7 +43,7 @@ test('successful cache and newer cloud revisions still apply, transient network 
 });
 test('concurrent match refreshes share one read, retry after failure and never apply another session response',async()=>{
  let calls=0,resolve;const c={cloudUid:'A',cloudAuthenticated:true,cloudSessionGeneration:0,ensureCloudToken:async()=>true,cloudUrl:()=>'',fetch:()=>{calls++;return new Promise(r=>resolve=r)},data:{matches:[]},applyKnownHistoricalMatchMetadataRepairs:()=>false,currentUserIsSystemAdmin:()=>false,applyEffectiveConfirmationStatus(){},localStorage:{setItem(){}},DB_KEY:'db',setTimeout(){},maybeShowPendingResultConfirmation(){},window:{}};
- vm.createContext(c);const a=h.indexOf('  let secureMatchesLoad='),b=h.indexOf('  async function saveSecureMatch(',a);vm.runInContext(h.slice(a,b),c);
+ vm.createContext(c);require('./helpers/matches-reader.cjs').install(c,h);const a=h.indexOf('  let secureMatchesLoad='),b=h.indexOf('  async function saveSecureMatch(',a);vm.runInContext(h.slice(a,b),c);
  const reads=[c.loadSecureMatches(),c.loadSecureMatches(),c.loadSecureMatches()];await new Promise(r=>setImmediate(r));assert.equal(calls,1);resolve({ok:true,json:async()=>({m:{id:'m',status:'complete'}})});await Promise.all(reads);assert.equal(c.data.matches[0].id,'m');
  const failed=c.loadSecureMatches();await new Promise(r=>setImmediate(r));resolve({ok:false,status:503});await assert.rejects(failed,/MATCHES_READ_503/);
  const changed=c.loadSecureMatches();await new Promise(r=>setImmediate(r));c.cloudUid='B';resolve({ok:true,json:async()=>({old:{id:'old'}})});await assert.rejects(changed,/MATCHES_IDENTITY_CHANGED/);assert.equal(c.data.matches[0].id,'m');
