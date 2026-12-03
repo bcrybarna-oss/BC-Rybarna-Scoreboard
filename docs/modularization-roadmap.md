@@ -1,3 +1,7 @@
+# Aktuální doplnění 3. 12. 2026 — 10b2, kandidát v4.51.131
+
+Z main d064182 (v4.51.130) připraven jediný MatchesLoadController pro původní load/read orchestrace. App vlastní data a doménové/efektové adaptéry, controller generační single-flight a pořadí celé operace, repository stále pouze transport. Stará těla odstraněna bez fallbacku. Cílené D4, přesná baseline posloupnost a desktop/mobil/reload PASS; Auth/Rules pouze mockované. Návrat revertem celého PR v dalším vydání bez změny dat. PR #55 nedotčený, 10c a další práce nezahájeny. Starší záznamy níže jsou historické.
+
 # Aktuální doplnění 3. 12. 2026 — 10b1, kandidát v4.51.130
 
 Z main 02a4944 (v4.51.129) je připraven pouze MatchesReadRepository: surový collection/by-id GET a autorizace. Aplikaci zůstávají single-flight celé operace, D4 generační ticket, normalizace, historický repair/PUT, confirmation/UI/cache a writers. Jedna instance bez fallbacku a nových prostředků. Baseline/candidate data a chyby shodné, D4 i izolovaný desktop/mobil a FC reload PASS; živé Auth/Rules neověřeny. PR #55 nadále otevřený a nedotčený. 10b2 se nezahajuje. Návrat revertem celého PR v dalším vydání bez změny dat. Následující dřívější návrhy a provozní záznamy jsou historické; tento úzký přesun je nenahrazuje novým auditem.

@@ -1,3 +1,11 @@
+## Dominik – MatchesLoadController, etapa 10b2 (v4.51.131)
+Zadavatel: Dominik
+Datum: 3. 12. 2026
+Změny: Jediný produkční MatchesLoadController vlastní celou operaci načtení zápasů: rezervaci Promise, generační ticket, single-flight/finalizer, readCollection, převod syrových dat, pořadí oprav/normalizace/publikace/cache a odložené potvrzení/UI. loadSecureMatches je tenký adaptér. Doménové opravy, default status/confirmation, oprávněný PUT, cache a render zůstávají úzkými adaptéry aplikace. Původní readSecureMatches a secureMatchesLoad odstraněny, bez fallbacku. MatchesReadRepository, by-id a zápisové funkce beze změny. Bez nového pollingu/retry, Rules či datového protokolu.
+Testy: 31 cílených Node PASS, včetně původních D4 scénářů a 3 nových testů produkčního controlleru (přesná baseline posloupnost, quota/render chyba, timer a hranice modulu). Existující izolovaný browser aktuální main/kandidát desktop/mobil PASS včetně A→B→A, historie/statistik, by-id, save/confirmation a skutečného reloadu. Produkční Node 503 PASS / 0 FAIL / 3 SKIP; release gate PASS.
+Nasazení: Kandidát v4.51.131 z main d064182 / v4.51.130. Nic nesloučeno ani nenasazeno, bez produkčních Firebase operací.
+Omezení: Pouze přesun orchestrace. Živé Auth/Rules a fyzický mobil nejsou ověřeny mocky. Opravný PUT zůstává původní vedlejší operací, na jejíž dokončení se nečeká; zachovává kontext před odesláním. Časovač dialogu má původních 80 ms a guard, nikoli novou lifetime politiku. PR #55 nedotčený, 10c ani další etapa nezahájena.
+
 ## Dominik – MatchesReadRepository, etapa 10b1 (v4.51.130)
 Zadavatel: Dominik
 Datum: 3. 12. 2026
