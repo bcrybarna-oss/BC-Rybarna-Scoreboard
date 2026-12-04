@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — 10d1 připravena, v4.51.135
+
+10c2 sloučena v main 8b85ca2 / v4.51.134. Samostatná 10d1 centralizuje pět raw GET /appData v jedné AppDataReadRepository; jediná raw-read závislost CloudRefresh nahrazuje jeho transport. Lifecycle/polling, autorizace, projekce, merge, runtimeRev/cache a conditional writers beze změny. 36 cílených Node a cloud lifecycle + desktop/mobil cache/reload browser PASS; bez živých Auth/Rules a produkčních operací. Připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez migrace. 10d2, 10e ani další etapa nezahájena.
+
 ## Aktualizace 4. 12. 2026 — 10c2 připravena, v4.51.134
 
 D3 byla sloučena v main 075e5f4 / v4.51.133. Následující samostatná 10c2 odděluje kolekční orchestraci do jediného TournamentLoadController; původní tělo odstraněno. Explicitní app adaptéry, původní coverage getter/identity reset a nezměněné cílené čtení/writers. Bez nového single-flight či změny politiky souběhu. 52 cílených Node + 7 guest-profile/ETag regresí, release gate a historie browser active 1440/390/320 + disabled 1440/390 PASS; bez živých Auth/Rules a produkčních operací. Připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez datové změny. 10d ani další etapa nezahájena.

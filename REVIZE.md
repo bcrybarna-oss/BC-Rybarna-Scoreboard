@@ -1,3 +1,11 @@
+## Dominik – AppDataReadRepository, etapa 10d1 (v4.51.135)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: Jediná app-owned AppDataReadRepository centralizuje pět syrových GET /appData (upload, CloudRefresh, initialCloudMerge, legacy saveFederalConfig a fc26Refresh). API create({url,now,fetch})/read({timestamp,withEtag,signal,url,httpError,current,beforeFetch}) vrací {value,etag}; žádná normalizace, autorizace, mutace, cache, retry či polling v repository. CloudRefresh deleguje jedinému raw-read callbacku bez transportního fallbacku; zachovává vlastní lifecycle, autorizaci/single-flight a kontrolu relace před dekódováním i publikací. Vedlejší FC/series refresh proběhne před skutečným poll GET až po konstrukci původní credential URL. Legacy FC používá stejné zachycené URL pro GET/PUT. Projekce, merge, revize, oprávnění a všechny zápisy zůstávají původní.
+Testy: 36 cílených Node PASS / 0 FAIL: raw URL/options/ETag/JSON/HTTP/offline/decode parita; skutečné upload/initial/FC/refresh adaptéry proti hashované baseline main v obou režimech; chybějící ETag bez PUT, oprávněná inicializace, konflikt/412, unknown fields, quota/denied. CloudRefresh A→B→A při Auth/JSON, single-flight a prostředky zachovány. Browser cloud-refresh lifecycle/navigation/logout/token/recovery/shared reads PASS; cloud-poll-series-cache 1440/390/320 PASS včetně skutečného reloadu podporovaných dat, quota/denied, bez RTDB mutací. Nový reload assert byl opraven z předpokladu zachování libovolného pole na původním merge podporované pole; aplikační projekce nezměněny. Release gate PASS. Experimentální sada neopakována.
+Nasazení: Kandidát v4.51.135 z origin/main 8b85ca2 / v4.51.134. Bez produkčních Firebase operací, merge a deploymentu. 10d2 ani 10e nezahájena.
+Omezení: Mocky nejsou živé Auth/Rules ani fyzická zařízení. Legacy inicializační/upload/FC identitní a zápisové kontrakty se tímto přesunem neposilují. Návrat revertem celé 10d1 v novém vydání bez datové migrace.
+
 ## Dominik – TournamentLoadController, etapa 10c2 (v4.51.134)
 Zadavatel: Dominik
 Datum: 4. 12. 2026

@@ -1,3 +1,9 @@
+# Kandidát v4.51.135 — AppDataReadRepository / 10d1 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.135**, kandidát; nenasazeno. Základ origin/main 8b85ca2 (v4.51.134). Jedna repository přebírá pět raw GET /appData bez normalizace a bez zápisů. CloudRefresh vlastní lifecycle a jediný single-flight; app vlastní projekce, merge, cache a zápisy. 30 s / 700 ms a původní vedlejší series/FC refresh zachovány.
+
+36 cílených Node PASS; release gate PASS; baseline/candidate skutečných adaptérů v obou režimech, HTTP/ETag/chybové výsledky, FC konflikty, identity a skip pollů ověřeny. Browser cloud lifecycle PASS; cache/reload 1440/390/320 PASS, nula testovacích produkčních zápisů. Živé Auth/Rules a fyzická zařízení neověřeny; experimentální sada neopakována. Bez merge/deploymentu. 10d2/10e nezahájeny.
+
 # Kandidát v4.51.134 — TournamentLoadController / 10c2 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.134**, kandidát; nenasazeno. Základ origin/main 075e5f4 (v4.51.133). Jediný produkční controller vlastní kolekční orchestraci a životní cyklus evidence; app vlastní modely, normalizaci, repair/write/cache/render adaptéry a kompatibilní coverage getter. Původní loader odstraněn, bez fallbacku a nového single-flight.
