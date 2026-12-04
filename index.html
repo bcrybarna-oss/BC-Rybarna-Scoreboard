@@ -1070,23 +1070,24 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.135"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.135"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.136"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.136"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.135"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.135"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.135"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.135"></script>
-<script src="assets/js/online-presence.js?v=4.51.135"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.135"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.135"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.135"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.135"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.135"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.135"></script>
-<script src="assets/js/match-challenges.js?v=4.51.135"></script>
-<script src="assets/js/notification-center.js?v=4.51.135"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.135"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.136"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.136"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.136"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.136"></script>
+<script src="assets/js/online-presence.js?v=4.51.136"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.136"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.136"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.136"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.136"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.136"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.136"></script>
+<script src="assets/js/match-challenges.js?v=4.51.136"></script>
+<script src="assets/js/notification-center.js?v=4.51.136"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.136"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.136"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3202,7 +3203,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.135</small>
+        <small class="modern-brand-version">v4.51.136</small>
       </div>
     </div>
     <div class="nav">
@@ -3821,7 +3822,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.135</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.136</div>
         </div>
       </div>
     </div>
@@ -6599,7 +6600,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.135</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.136</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7754,7 +7755,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.135',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.136',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -9379,70 +9380,38 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     url:()=>cloudUrl('appData'),now:()=>Date.now(),fetch:(...args)=>fetch(...args)
   });
 
-  async function uploadCloudData(){
-    if(SERIES_AUTHORITY_ENABLED)return false; // Domain writers alone can confirm their own saves.
-    if(cloudSyncInProgress) return;
-    if(!await ensureCloudToken()) return;
-    // Globální /appData smí měnit pouze systémový administrátor.
-    // Tím běžný registrovaný uživatel nemůže přepsat společnou konfiguraci aplikace.
-    if(!canWriteGlobalAppData()) return;
-    cloudSyncInProgress=true;
-    try{
-      // Nejdřív vždy přečteme cloud a sloučíme ho s lokálními daty.
-      // Tím zařízení nemůže vymazat zápasy/hráče, které samo lokálně nezná.
-      const {value:remote,etag}=await secureAppDataReader.read({timestamp:true,withEtag:true});
-      if(!etag)throw Error('CLOUD_ETAG_MISSING');
-      const remoteTs=Number(remote?.updatedAt||0);
-      // FC writes have their own expected-config check. Generic sync never publishes a stale FC copy.
-      data.federalCup2026=normalizeFederalConfig(remote?.data?.federalCup2026,data.players);
-
-      if(remote && remote.data){
-        saveSafetyBackup('before cloud upload merge');
-        cloudApplyingRemote=true;
-        try{
-          // Hráči už žijí pouze v zabezpečené větvi /players.
-          const remoteAppData=JSON.parse(JSON.stringify(remote.data));
-          delete remoteAppData.players;
-          delete remoteAppData.matches;
-          delete remoteAppData.deletedMatchIds;
-          delete remoteAppData.tournaments;
-          delete remoteAppData.leagues;
-
-          // Lokální změna je právě ta, kterou uploadujeme, proto při shodném ID preferujeme lokální verzi.
-          data=mergeDataObjects(data,remoteAppData,false);
-          try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
-        }finally{
-          cloudApplyingRemote=false;
-        }
-      }
-
-      const updatedAt=Math.max(Date.now(),remoteTs+1);
-      const cloudData=JSON.parse(JSON.stringify(data));
-      cloudData.federalCup2026=remote?.data?.federalCup2026||defaultFederalCup2026();
-      delete cloudData.players;
-      delete cloudData.matches;
-      delete cloudData.deletedMatchIds;
-      delete cloudData.tournaments;
-      delete cloudData.leagues;
-      cloudData.currentMatch=null;
-      const payload={updatedAt,data:cloudData};
+  const appDataSync=window.AppDataSyncController.create({
+    authorityEnabled:()=>SERIES_AUTHORITY_ENABLED,
+    syncBusy:()=>cloudSyncInProgress,setSyncBusy:value=>{cloudSyncInProgress=value;},
+    setApplying:value=>{cloudApplyingRemote=value;},
+    authorize:()=>ensureCloudToken(),canWrite:()=>canWriteGlobalAppData(),
+    read:request=>secureAppDataReader.read(request),
+    model:()=>data,publish:value=>{data=value;},
+    adoptFederal:value=>{data.federalCup2026=normalizeFederalConfig(value,data.players);},
+    defaultFederal:()=>defaultFederalCup2026(),
+    backup:reason=>saveSafetyBackup(reason),
+    merge:(remote,prefer)=>mergeDataObjects(data,remote,prefer),
+    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),
+    writeLocal:(merged,revision)=>writeLocalWithoutCloudSync(merged,revision),
+    localRevision:()=>localCloudTimestamp(),
+    cacheRevision:revision=>localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(revision)),
+    now:()=>Date.now(),
+    async write(payload,etag){
       const r=await fetch(cloudUrl('appData'),{
         method:'PUT',
         headers:{'Content-Type':'application/json','if-match':etag},
-        body:JSON.stringify(payload),
-        cache:'no-store'
+        body:JSON.stringify(payload),cache:'no-store'
       });
-      if(!r.ok) throw new Error('CLOUD_WRITE_'+r.status);
-      try{localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(updatedAt));}catch(e){}
-      cloudLastError='';
-      setCloudStatus('ONLINE • AUTO',true);
-    }catch(e){
-      cloudLastError=String(e.message||e);
-      setCloudStatus('CHYBA',false);
-      console.warn('Cloud sync:',e);
-    }finally{
-      cloudSyncInProgress=false;
-    }
+      if(!r.ok)throw new Error('CLOUD_WRITE_'+r.status);
+    },
+    render:()=>refreshViewsAfterCloudLoad(),
+    status:(...args)=>setCloudStatus(...args),setError:value=>{cloudLastError=value;},
+    warn:error=>console.warn('Cloud sync:',error),
+    loadSeries:()=>loadSecureSeries(),loadFederal:()=>loadSecureFederalConfig(),
+    start:()=>startCloudAutoSync()
+  });
+  async function uploadCloudData(){
+    return appDataSync.upload();
   }
 
   function scheduleCloudDataSync(){
@@ -9462,21 +9431,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     localRevision:localCloudTimestamp,
     intervalMs:CLOUD_POLL_MS,initialDelayMs:700,
     visibilityTarget:document,pageTarget:window,
-    apply(cloud,cloudTs){
-      saveSafetyBackup('before cloud download');
-      cloudApplyingRemote=true;
-      try{
-        const remoteAppData=JSON.parse(JSON.stringify(cloud.data));
-        delete remoteAppData.players;
-        delete remoteAppData.matches;
-        delete remoteAppData.deletedMatchIds;
-        delete remoteAppData.tournaments;
-        delete remoteAppData.leagues;
-        const merged=mergeDataObjects(data,remoteAppData,true);
-        writeLocalWithoutCloudSync(merged,cloudTs);
-        refreshViewsAfterCloudLoad();
-      }finally{cloudApplyingRemote=false;}
-    },
+    apply:(cloud,cloudTs)=>appDataSync.applyPoll(cloud,cloudTs),
     success(){cloudLastError='';setCloudStatus('ONLINE • AUTO',true);},
     error(error){cloudLastError=String(error.message||error);console.warn('Cloud auto sync:',error);}
   });
@@ -9502,45 +9457,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   });
 
   async function initialCloudMerge(){
-    if(SERIES_AUTHORITY_ENABLED){await Promise.all([loadSecureSeries(),loadSecureFederalConfig()]);startCloudAutoSync();return true;}
-    if(!await ensureCloudToken()) return false;
-    setCloudStatus('SYNC…',true);
-
-    const {value:cloud}=await secureAppDataReader.read({timestamp:true});
-
-    // Prázdný globální cloud smí inicializovat pouze systémový administrátor.
-    // Běžný hráč nesmí vytvořit/přepsat společnou /appData větev.
-    if(!cloud || !cloud.data){
-      if(canWriteGlobalAppData()) await uploadCloudData();
-      return true;
-    }
-
-    const cloudTs=Number(cloud.updatedAt||0);
-    const localTs=localCloudTimestamp();
-
-    // Pokud byly na tomto zařízení po poslední cloud synchronizaci provedeny offline změny,
-    // lokální verze vyhraje. Jinak je hlavním zdrojem cloud.
-    if(localTs>cloudTs+1500){
-      await uploadCloudData();
-    }else{
-      saveSafetyBackup('before initial cloud merge');
-      cloudApplyingRemote=true;
-      try{
-        const remoteAppData=JSON.parse(JSON.stringify(cloud.data));
-        delete remoteAppData.players;
-        delete remoteAppData.matches;
-        delete remoteAppData.deletedMatchIds;
-        delete remoteAppData.tournaments;
-        const merged=mergeDataObjects(data,remoteAppData,true);
-        writeLocalWithoutCloudSync(merged,cloudTs);
-        refreshViewsAfterCloudLoad();
-      }finally{
-        cloudApplyingRemote=false;
-      }
-      setCloudStatus('ONLINE • AUTO',true);
-    }
-    startCloudAutoSync();
-    return true;
+    return appDataSync.initialMerge();
   }
 
   async function cloudRequestPasswordReset(){

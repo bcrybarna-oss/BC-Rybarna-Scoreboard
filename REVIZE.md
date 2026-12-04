@@ -1,3 +1,11 @@
+## Dominik – AppDataSyncController, etapa 10d2 (v4.51.136)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: Jediná app-owned AppDataSyncController přebírá upload, initial merge a synchronní poll apply; původní těla odstraněna, veřejné funkce jsou tenké adaptéry. Controller vybírá původní režim/projekce a řídí GET/ETag, backup, merge, cache, sekvenční conditional PUT, status a finally. Model, merge/normalizace FC, permissions/Auth, lokální persistence/revize, flags a přímý PUT adaptér zůstávají aplikaci. CloudRefresh, AppDataReadRepository a zabezpečené domény nezměněny. Žádné nové časovače, retry, revize nebo stavové kopie.
+Testy: 41 cílených Node PASS / 0 FAIL: baseline main 54a83c3 vs produkční controller v obou režimech, empty/absent/null/unusual JSON, 1500ms hranice, +500 poll, projekce leagues, oprávnění/busy/Auth, ETag/no PUT, PUT 412/403/500/offline/nejasný ACK bez retry, pořadí efektů a synchronní výjimky/finally. Recovery/model výsledky a RAM/disk revize zachovány. Browser cloud-refresh lifecycle/navigation/logout/token/recovery/shared reads PASS; cache/reload 1440/390/320 PASS, quota/denied a RTDB mutations=0. Release gate PASS. Experimentální sada neopakována.
+Nasazení: Kandidát v4.51.136 z origin/main 54a83c3 / v4.51.135. Bez produkčních Firebase operací, merge a deploymentu. 10e/10f nezahájeny.
+Omezení: Mocky nejsou živé Auth/Rules ani fyzická zařízení. Legacy upload/initial mají stále slabší session záruky než CloudRefresh; izolovaný baseline/candidate reproduktor potvrzuje, že čekající autorizace uploadu může pokračovat po změně účtu. Tato existující vada není tímto přesunem opravena. Žádná nová garance unknown root polí ani atomického zápisu. Návrat revertem celé 10d2 v novém vydání bez změny dat.
+
 ## Dominik – AppDataReadRepository, etapa 10d1 (v4.51.135)
 Zadavatel: Dominik
 Datum: 4. 12. 2026
