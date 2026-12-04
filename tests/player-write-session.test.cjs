@@ -15,6 +15,7 @@ function harness(old=false){
   securePlayersReader:require('../assets/js/players-read-repository.js').create({identity:()=>({uid:identity.uid,authenticated:identity.authenticated,scope:JSON.stringify(identity)}),ensureToken:async()=>true,fetch:async()=>({ok:true,json:async()=>({})}),url:()=>'',now:()=>0,apply:()=>{}}),
   findReusablePlaceholderPlayer:()=>null,buildPlaceholderPlayer:name=>({id:'placeholder',name}),$:id=>nodes[id],toast:s=>ui.push(s),confirm:()=>true};
  vm.createContext(h);
+ if(!old)require('./helpers/players-write.cjs').install(h,html);
  if(!old&&html.includes('  function playerOperationContext('))vm.runInContext(topFunction(html,'playerOperationContext'),h);
  for(const name of Object.keys(baseline.functions))vm.runInContext(old?baseline.functions[name]:topFunction(html,name),h);
  return {h,calls,ui,nodes,change(patch){identity={...identity,...patch};h.currentUserRole=identity.role;h.securePlayersReader.syncIdentity();},identity:()=>identity};

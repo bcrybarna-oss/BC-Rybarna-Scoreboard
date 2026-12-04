@@ -1,3 +1,9 @@
+# Kandidát v4.51.141 — PlayersWriteRepository / 10f1 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.141**, připravený kandidát, nenasazeno. Čerstvý základ origin/main **74433a5f70f5476bccb66d3f17c6dfa490afabb1** / v4.51.140, merge PR91. Jeden stateless profilový write transport, zachované D1/D2 a doménové workflow. By-id GET, /users/claims a ostatní writery mimo přesun. [Přesný inventář, testy a omezení](docs/players-write-repository-stage-10f1.md).
+
+85 cílených Node PASS; celá produkční sada627 PASS/0 FAIL/3 SKIP a release gate; finální GitHub CI viz PR. Baseline/candidate browser1440/1280/390 PASS včetně admin opravy a reloadu, reader/challenges a mock Auth regrese PASS. První readiness timeout1280 se neopakoval, bez doložené příčiny; není vydáván za odstraněnou produkční chybu. Živé Auth/Rules a fyzické telefony neověřeny. Známé experimentální vady a historický audit žurnálu odděleně. 10f2/10f3 nezahájeny; návrat revertem bez migrace. Starší kandidátní záznamy níže jsou historie.
+
 # Kandidát v4.51.140 — oprava profilových závodů D1/D2 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.140**, připravený kandidát, nenasazeno. Základ origin/main **5a256e4a7cbf6c8a996f207d90e23f856760b8bb** / v4.51.139. Oprava contextu celé profilové operace, stale ACK/catch/finally/UI, placeholder cleanup a fronty migrace. Relevantní serverové payloady/endpointy/Rules a ostatní moduly zachovány. [Rozsah a omezení](REVIZE.md) jsou uvedeny v aktuální revizi a PROJECT_CONTEXT.md; starší kandidátní záznamy níže jsou historie.
