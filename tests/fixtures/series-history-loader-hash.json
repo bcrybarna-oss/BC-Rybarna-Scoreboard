@@ -1,4 +1,6 @@
 {
   "sha256": "a226cbc768e9b45386cae520934645613c4cbd7a165053ad503757c0d8bc2554",
-  "reason": "Approved gated series-history coverage; legacy behavior compared independently"
+  "reason": "Approved gated series-history coverage; legacy behavior compared independently",
+  "d3Reason": "Approved standalone D3 fix: unconditional identity context and identity-safe finalization; baseline retains original hash.",
+  "d3Sha256": "4d018caa53b02554deaa5be9ee2cbee88020b4df727fcb4c6936b85ec7f9e955"
 }

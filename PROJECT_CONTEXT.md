@@ -1,3 +1,9 @@
+# Oprava D3 — kandidát v4.51.133
+
+loadSecureTournaments pořídí vždy JSON snapshot secureSeriesIdentity (UID, authenticated, email verification, role, profile, generation). identityCurrent kontroluje jeho shodu bez závislosti na SERIES_AUTHORITY_ENABLED; current navíc v aktivním režimu zachovává původní coverage identity/latest sequence. ReadCollection a každý repair PUT dostávají tentýž current context. Neplatný ticket se z kolekční orchestrace vrací jako TOURNAMENTS_SESSION_CHANGED; platné NO_AUTH/HTTP chyby zůstávají původní.
+
+finally vždy uvolní pending svého starého evidence objektu, ale UI obslouží jen ve stejné identitě. Nepoužívá k tomu samotný latest guard, protože starší požadavek stejné relace musí po dokončení uvolnit pending a umožnit zobrazení již potvrzené nejnovější historie. Neaktualizuje ids/failed ani UI nové relace. Platné čtení zachovává payloady, normalizaci, repair/cache/render; repository i cílená Map/WeakSet/ETag cesta jsou beze změny. D3 odstraněna v obou klientských režimech podle cílených mock testů, bez nového protokolu či další modularizace. Návrat revertem opravy v novém vydání bez vracení dat; 10c2 nyní nezačíná.
+
 # TournamentReadRepository — kandidát v4.51.132 / 10c1
 
 Jedna app-owned secureTournamentReader se načítá produkčním script tagem, bez fallbacku. Explicitní authorize/url/now/fetch; readCollection zachovává no-store a &t=timestamp, syrový JSON a optional context. readById zachovává GET headers včetně volitelného X-Firebase-ETag/if-match, návrat value nebo {value,etag}, HTTP text do 160 znaků a původní NO_AUTH/session chyby. Credential URL vzniká až po autorizaci. Repository nemá DOM/storage/timery/polling/retry ani mutace.

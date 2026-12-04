@@ -1,3 +1,9 @@
+# Kandidát v4.51.133 — oprava D3 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.133**, kandidát; nenasazeno. Základ main c6ac5d0 (v4.51.132). Kolekční čtení zachytí plnou identitu/generaci vždy; kontext čtení i repair PUT a UI finally jsou chráněny v obou režimech. Pravidlo posledního načítání a evidence aktivní historie zachovány.
+
+49 cílených Node PASS; stará D3 na baseline reprodukována, kandidát odmítá staré odpovědi/čekající opravy. Browser historie active 1440/390/320 a disabled A→B→A 1440/390 PASS. Bez produkčních operací, merge a deploymentu. 10c2 nezahájena; její samostatný návrh/přesun až po přijetí této opravy.
+
 # Kandidát v4.51.132 — TournamentReadRepository / 10c1 (Dominik, 3. 12. 2026)
 
 Aktuální verze: **v4.51.132**, kandidát; nenasazeno. Základ main 56fc2df (v4.51.131). Pouze raw GET transport turnajů v jednom modulu; orchestrace, cílená Map/WeakSet/ETag, historie, repair PUT a writers zůstávají v index.html. Moduly zápasů beze změny.
