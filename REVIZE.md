@@ -1,3 +1,11 @@
+## Dominik – generační ochrana kolekčního čtení turnajů D3 (v4.51.133)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: loadSecureTournaments zachytí secureSeriesIdentity včetně generace vždy, nezávisle na autoritě sérií. Stejný current context předává readCollection i opravám PUT v obou režimech. Před publikací a po asynchronních operacích odmítá starou relaci chybou TOURNAMENTS_SESSION_CHANGED. Pozdní finally nezmění UI jiné relace, ale ve stejné relaci zachovává uvolnění pending po nejnovějším načítání. Repository, cílený ETag loader, coverage význam, sportovní pravidla, writers a ostatní moduly beze změny. Nejde o 10c2.
+Testy: 49 cílených Node PASS. Aktuální baseline c6ac5d0 prokazuje starou D3 pro A→B a A→B→A při vypnuté autoritě; kandidát odmítá staré Auth/JSON, novou generaci stejného UID, logout, role/profil/e-mail v obou režimech bez nových cache/UI/history efektů. Odložený repair Auth neodešle PUT; platné payloady/opravy/cache/render shodné s baseline. Nejnovější aktivní načtení a pending/ids/completed/failed zachovány. Browser active 1440/390/320 a disabled 1440/390 PASS, včetně A→B→A a reloadu historie. Release gate PASS; celá experimentální/browserová sada lokálně nespouštěna.
+Nasazení: Kandidát v4.51.133 z main c6ac5d0 (v4.51.132), bez merge a deploymentu. Produkční Firebase ani Rules nezměněny.
+Omezení: Klientské mocky nejsou živé Auth/Rules ani fyzické zařízení. Již odeslaný PUT nelze odvolat; test blokuje zápis před odesláním při zneplatněné autorizaci. Stejnorelacové pořadí kompatibilních paralelních čtení a serverový zápisový protokol se nemění. 10c2 nezahájena.
+
 ## Dominik – TournamentReadRepository, etapa 10c1 (v4.51.132)
 Zadavatel: Dominik
 Datum: 3. 12. 2026

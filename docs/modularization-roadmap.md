@@ -1,3 +1,7 @@
+# Samostatná oprava D3 — kandidát v4.51.133 (4. 12. 2026)
+
+Z main c6ac5d0 připravena pouze oprava stale tournament collection read: generační kontext vždy, chráněný read/repair PUT a UI finally v obou režimech, aktivní coverage/latest beze změny. Baseline chybu reprodukuje; kandidát prochází cílenými identity/Auth/JSON/repair/history a desktop/mobil testy. Jde o předpoklad dalšího přesunu, nikoli zahájení 10c2. Opravu je nutné samostatně přijmout/nasadit; teprve další zadání může otevřít 10c2. Bez migrace, Rules a produkčních operací; návrat revertem bez dat.
+
 # Aktuální doplnění 3. 12. 2026 — 10c1, kandidát v4.51.132
 
 Z main 56fc2df připraven pouze TournamentReadRepository: raw GET kolekce a konkrétního turnaje s přesnými chybami/ETag. App nadále vlastní obě orchestrace, historii, Map/WeakSet, repair PUT a veškeré writes. Cílené Node a history browser/reload PASS. D3 se zachovává a reprodukuje při vypnuté autoritě; před 10c2 je nutná její oddělená oprava. Doporučené 10c2: teprve poté oddělit aplikační load/publish/repair/coverage při zachování doménových callbacků. Teď nezahájeno; bez migrace či deploymentu, návrat revertem bez dat.
