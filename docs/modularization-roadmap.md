@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — 10c2 připravena, v4.51.134
+
+D3 byla sloučena v main 075e5f4 / v4.51.133. Následující samostatná 10c2 odděluje kolekční orchestraci do jediného TournamentLoadController; původní tělo odstraněno. Explicitní app adaptéry, původní coverage getter/identity reset a nezměněné cílené čtení/writers. Bez nového single-flight či změny politiky souběhu. 52 cílených Node + 7 guest-profile/ETag regresí, release gate a historie browser active 1440/390/320 + disabled 1440/390 PASS; bez živých Auth/Rules a produkčních operací. Připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez datové změny. 10d ani další etapa nezahájena.
+
 # Samostatná oprava D3 — kandidát v4.51.133 (4. 12. 2026)
 
 Z main c6ac5d0 připravena pouze oprava stale tournament collection read: generační kontext vždy, chráněný read/repair PUT a UI finally v obou režimech, aktivní coverage/latest beze změny. Baseline chybu reprodukuje; kandidát prochází cílenými identity/Auth/JSON/repair/history a desktop/mobil testy. Jde o předpoklad dalšího přesunu, nikoli zahájení 10c2. Opravu je nutné samostatně přijmout/nasadit; teprve další zadání může otevřít 10c2. Bez migrace, Rules a produkčních operací; návrat revertem bez dat.

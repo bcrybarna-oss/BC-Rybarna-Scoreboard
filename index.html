@@ -1070,21 +1070,22 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.133"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.133"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.134"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.134"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.133"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.133"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.133"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.133"></script>
-<script src="assets/js/online-presence.js?v=4.51.133"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.133"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.133"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.133"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.133"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.133"></script>
-<script src="assets/js/match-challenges.js?v=4.51.133"></script>
-<script src="assets/js/notification-center.js?v=4.51.133"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.134"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.134"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.134"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.134"></script>
+<script src="assets/js/online-presence.js?v=4.51.134"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.134"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.134"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.134"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.134"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.134"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.134"></script>
+<script src="assets/js/match-challenges.js?v=4.51.134"></script>
+<script src="assets/js/notification-center.js?v=4.51.134"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3200,7 +3201,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.133</small>
+        <small class="modern-brand-version">v4.51.134</small>
       </div>
     </div>
     <div class="nav">
@@ -3819,7 +3820,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.133</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.134</div>
         </div>
       </div>
     </div>
@@ -6597,7 +6598,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.133</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.134</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7752,7 +7753,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.133',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.134',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8258,39 +8259,28 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     if(!SERIES_AUTHORITY_ENABLED)return;
     document.querySelectorAll('[data-series-history-slot]').forEach(el=>{const s=(data.tournamentSeries||[]).find(s=>s.id===el.dataset.seriesHistorySlot);el.innerHTML=s?seriesHistoryNoticeHtml(s):'';});
   }
-  async function loadSecureTournaments(){
-    const scope=JSON.stringify(secureSeriesIdentity()),identityCurrent=()=>scope===JSON.stringify(secureSeriesIdentity());
-    const evidence=SERIES_AUTHORITY_ENABLED?seriesTournamentCoverageForIdentity():null,sequence=evidence?++evidence.latest:0;
-    const current=()=>identityCurrent()&&(!evidence||(evidence===seriesTournamentCoverageForIdentity()&&sequence===evidence.latest));
-    if(evidence){evidence.pending++;evidence.failed=false;updateSeriesHistoryNotices();}
-    try{
-    const raw=await secureTournamentReader.readCollection({current})||{};
-    if(!current())throw Error('TOURNAMENTS_SESSION_CHANGED');
-    data.tournaments=Object.values(raw).filter(Boolean);
-    const repaired=[];
-    data.tournaments.forEach(t=>{
-      if(!t.managerUids||typeof t.managerUids!=='object'||Array.isArray(t.managerUids))t.managerUids={};
-      try{
-        if(repairHybridWaitingState(t))repaired.push(t);
-      }catch(e){}
-    });
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
-
-    // Opravu starého chybného stavu zapíšeme i do cloudu, pokud má uživatel oprávnění.
-    for(const t of repaired){
-      try{
-        if(current()&&canManageTournament(t))await secureTournamentRequest(t.id,'PUT',t,{current});
-      }catch(e){
-        console.warn('Hybrid waiting-state repair save:',e);
-      }
+  const secureTournamentLoader=window.TournamentLoadController.create({
+    identity:()=>secureSeriesIdentity(),
+    authorityEnabled:()=>SERIES_AUTHORITY_ENABLED,
+    coverage:()=>seriesTournamentCoverageForIdentity(),
+    readCollection:context=>secureTournamentReader.readCollection(context),
+    publish:items=>{data.tournaments=items;},
+    tournaments:()=>data.tournaments,
+    normalize:t=>{if(!t.managerUids||typeof t.managerUids!=='object'||Array.isArray(t.managerUids))t.managerUids={};},
+    repair:t=>repairHybridWaitingState(t),
+    canRepair:t=>canManageTournament(t),
+    repairWrite:(t,context)=>secureTournamentRequest(t.id,'PUT',t,context),
+    repairError:e=>console.warn('Hybrid waiting-state repair save:',e),
+    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),
+    render:()=>{if(typeof window.renderModernHome==='function')window.renderModernHome();},
+    notices:()=>updateSeriesHistoryNotices(),
+    renderHistory:()=>{
+      renderResultsSeries();
+      document.querySelectorAll('[data-series-standings-slot]').forEach(el=>{const series=(data.tournamentSeries||[]).find(s=>s.id===el.dataset.seriesStandingsSlot);if(series)el.innerHTML=seriesStandingsHtml(series);});
     }
-
-    if(!current())throw Error('TOURNAMENTS_SESSION_CHANGED');
-    try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
-    if(evidence&&current()){evidence.ids=new Set(Object.values(raw).filter(Boolean).map(t=>t.id));evidence.completed=sequence;evidence.failed=false;}
-    return data.tournaments;
-    }catch(e){if(!current())throw Error('TOURNAMENTS_SESSION_CHANGED');if(evidence)evidence.failed=true;throw e;}
-    finally{if(evidence){evidence.pending--;if(identityCurrent()){updateSeriesHistoryNotices();if(evidence===seriesTournamentCoverageForIdentity()&&!evidence.pending&&!evidence.failed&&evidence.completed===evidence.latest){renderResultsSeries();document.querySelectorAll('[data-series-standings-slot]').forEach(el=>{const series=(data.tournamentSeries||[]).find(s=>s.id===el.dataset.seriesStandingsSlot);if(series)el.innerHTML=seriesStandingsHtml(series);});}}}}
+  });
+  async function loadSecureTournaments(){
+    return secureTournamentLoader.load();
   }
 
   async function saveSecureTournament(tournament,requestContext=null){
