@@ -1,3 +1,9 @@
+# Kandidát v4.51.136 — AppDataSyncController / 10d2 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.136**, kandidát; nenasazeno. Základ origin/main 54a83c3 (v4.51.135). Jedna instance vlastní upload/initial/poll apply orchestrace; aplikace drží data, flags, merge/cache/revize a přímý conditional PUT. Read repository a CloudRefresh lifecycle/polling nezměněny.
+
+41 cílených Node PASS; release gate PASS; baseline/candidate parita obou režimů, rozdílných projekcí, hranic, busy/permissions a chyb/výjimek. Cloud lifecycle browser PASS; cache/skutečný reload 1440/390/320 PASS. Bez živých Auth/Rules a fyzických zařízení; experimentální sada neopakována. Existující slabší identita legacy upload/initial se nemění, není prohlášena za opravenou. Bez produkčních operací, merge/deploymentu; 10e/10f nezahájeny.
+
 # Kandidát v4.51.135 — AppDataReadRepository / 10d1 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.135**, kandidát; nenasazeno. Základ origin/main 8b85ca2 (v4.51.134). Jedna repository přebírá pět raw GET /appData bez normalizace a bez zápisů. CloudRefresh vlastní lifecycle a jediný single-flight; app vlastní projekce, merge, cache a zápisy. 30 s / 700 ms a původní vedlejší series/FC refresh zachovány.
