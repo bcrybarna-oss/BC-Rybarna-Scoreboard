@@ -16,7 +16,7 @@ D5 sloučena v main 7c04632 / v4.51.137 a zachována. Samostatná 10e1 odděluje
 
 ## Aktualizace 4. 12. 2026 — 10d2 připravena, v4.51.136
 
-10d1 sloučena v main 54a83c3 / v4.51.135. Samostatná 10d2 odděluje upload/initial/poll apply do jediné AppDataSyncController; původní těla odstraněna, explicitní efekty/domény a jediné flags zůstávají v app. Read repository i CloudRefresh lifecycle/30000/700/+500 zachovány. 44 cílených Node a cloud lifecycle + desktop/mobil cache/reload browser PASS. Legacy slabší session hranice uploadu reprodukována shodně na baseline a kandidátu; neřešena v přesunu. Bez živých Auth/Rules a produkčních operací; připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez migrace. 10e/10f ani další etapa nezahájena.
+10d1 sloučena v main 54a83c3 / v4.51.135. Samostatná 10d2 odděluje upload/initial/poll apply do jediné AppDataSyncController; původní těla odstraněna, explicitní efekty/domény a jediné flags zůstávají v app. Read repository i CloudRefresh lifecycle/30000/700/+500 zachovány. 41 cílených Node a cloud lifecycle + desktop/mobil cache/reload browser PASS. Legacy slabší session hranice uploadu reprodukována shodně na baseline a kandidátu; neřešena v přesunu. Bez živých Auth/Rules a produkčních operací; připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez migrace. 10e/10f ani další etapa nezahájena.
 
 ## Aktualizace 4. 12. 2026 — 10d1 připravena, v4.51.135
 

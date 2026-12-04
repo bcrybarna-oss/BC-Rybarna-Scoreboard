@@ -32,7 +32,7 @@ Baseline D5 reprodukována, kandidát opraven. 44 cílených Node PASS; release 
 
 Aktuální verze: **v4.51.136**, kandidát; nenasazeno. Základ origin/main 54a83c3 (v4.51.135). Jedna instance vlastní upload/initial/poll apply orchestrace; aplikace drží data, flags, merge/cache/revize a přímý conditional PUT. Read repository a CloudRefresh lifecycle/polling nezměněny.
 
-44 cílených Node PASS; release gate PASS; baseline/candidate parita obou režimů, rozdílných projekcí, hranic, busy/permissions a chyb/výjimek. Cloud lifecycle browser PASS; cache/skutečný reload 1440/390/320 PASS. Bez živých Auth/Rules a fyzických zařízení; experimentální sada neopakována. Existující slabší identita legacy upload/initial se nemění, není prohlášena za opravenou. Bez produkčních operací, merge/deploymentu; 10e/10f nezahájeny.
+41 cílených Node PASS; release gate PASS; baseline/candidate parita obou režimů, rozdílných projekcí, hranic, busy/permissions a chyb/výjimek. Cloud lifecycle browser PASS; cache/skutečný reload 1440/390/320 PASS. Bez živých Auth/Rules a fyzických zařízení; experimentální sada neopakována. Existující slabší identita legacy upload/initial se nemění, není prohlášena za opravenou. Bez produkčních operací, merge/deploymentu; 10e/10f nezahájeny.
 
 # Kandidát v4.51.135 — AppDataReadRepository / 10d1 (Dominik, 4. 12. 2026)
 
