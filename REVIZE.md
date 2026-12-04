@@ -1,3 +1,11 @@
+## Dominik – TournamentLoadController, etapa 10c2 (v4.51.134)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: Jediná app-owned instance TournamentLoadController řídí kolekční read, identity/generation ticket, aktivní latest/pending/completed/failed/ids evidenci, publikaci, normalizaci, sekvenční opravné PUT, cache/render a catch/finally. Aplikaci zůstávají úzké doménové a efektové adaptéry i kompatibilní coverage getter; loadSecureTournaments je tenký adaptér. Původní orchestrující tělo odstraněno, bez fallbacku nebo nového single-flight. Repository, cílený ETag loader, writers, cache protokol a sportovní pravidla nezměněny.
+Testy: 52 cílených Node PASS (baseline/candidate parita platných dat a neobvyklého JSON, D3 Auth/decode/role/profil/generace, active latest/pending, sekvenční repair, oprávnění/chyby, cache a hranice modulu). Browser historie active 1440/390/320 a disabled 1440/390 PASS včetně A→B→A, quota/denied a skutečného reloadu bodů. První browser běh odhalil chybějící obsluhu nového JS v testovacím serveru; server doplněn a scénář následně PASS. Release gate PASS; dalších 7 cílených guest-profile/ETag regresí PASS. Experimentální sada lokálně nespouštěna; historické baseline fixtures zachovány.
+Nasazení: Kandidát v4.51.134 z main 075e5f4 / v4.51.133. Bez merge/deploymentu a bez produkčních Firebase operací. 10d nezahájena.
+Omezení: Izolované mocky nejsou živé Auth/Rules ani fyzická zařízení. Již odeslaný PUT nelze odvolat. Kompatibilní režim stále dovoluje nezávislá souběžná platná čtení; nová latest-wins politika do něj nebyla přidána. Návrat revertem celé 10c2 v novém vydání bez změny dat.
+
 ## Dominik – generační ochrana kolekčního čtení turnajů D3 (v4.51.133)
 Zadavatel: Dominik
 Datum: 4. 12. 2026

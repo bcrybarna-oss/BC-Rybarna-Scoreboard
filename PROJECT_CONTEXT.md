@@ -1,3 +1,9 @@
+# TournamentLoadController — kandidát v4.51.134 / 10c2
+
+assets/js/tournament-load-controller.js se načítá před jednou app-owned secureTournamentLoader instancí. Explicitní identity/authorityEnabled/coverage/readCollection/publish/tournaments/normalize/repair/canRepair/repairWrite/repairError/cache/render/notices/renderHistory adaptéry; žádný přímý DOM/storage/credentials/datový globál v controlleru. loadSecureTournaments pouze deleguje. Coverage objekt a jeho identitní reset zůstávají kvůli ostatním konzumentům v aplikaci; controller vlastní latest/pending/completed/failed/ids životní cyklus celé operace, ne další paralelní stav.
+
+Přesná posloupnost raw → current → publish → app normalizace/repair → cache → sekvenční await repair PUT s contextem → current/render → úspěšná evidence → catch/finally je zachována. Normalizace zůstává v původním aplikačním prostředí i kvůli shodnému chování primitivních/neobvyklých JSON hodnot; chyby repair/cache/render jsou potlačeny ve stejných hranicích. D3 ticket platí v obou režimech; aktivní latest guard a identity-only UI finally umožňují staršímu stejnorelacovému požadavku uvolnit pending. Žádné nové časovače, listenery, retry nebo single-flight; právě odeslaný PUT není odvolatelný. Původní loader není fallback, pouze nezávislá hashovaná testovací baseline. Návrat revertem 10c2 v novém vydání bez migrace; 10d nezahájena.
+
 # Oprava D3 — kandidát v4.51.133
 
 loadSecureTournaments pořídí vždy JSON snapshot secureSeriesIdentity (UID, authenticated, email verification, role, profile, generation). identityCurrent kontroluje jeho shodu bez závislosti na SERIES_AUTHORITY_ENABLED; current navíc v aktivním režimu zachovává původní coverage identity/latest sequence. ReadCollection a každý repair PUT dostávají tentýž current context. Neplatný ticket se z kolekční orchestrace vrací jako TOURNAMENTS_SESSION_CHANGED; platné NO_AUTH/HTTP chyby zůstávají původní.

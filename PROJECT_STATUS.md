@@ -1,3 +1,9 @@
+# Kandidát v4.51.134 — TournamentLoadController / 10c2 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.134**, kandidát; nenasazeno. Základ origin/main 075e5f4 (v4.51.133). Jediný produkční controller vlastní kolekční orchestraci a životní cyklus evidence; app vlastní modely, normalizaci, repair/write/cache/render adaptéry a kompatibilní coverage getter. Původní loader odstraněn, bez fallbacku a nového single-flight.
+
+52 cílených Node + 7 guest-profile/ETag regresí PASS; release gate PASS; baseline/candidate parita v obou režimech, D3 zachována, active latest/pending i nezávislé disabled souběhy, chyby oprav/cache a neznámá pole ověřeny. Browser active 1440/390/320 a disabled 1440/390 PASS včetně skutečného reloadu historie/bodů. Živé Auth/Rules a fyzická zařízení neověřeny; experimentální sada neopakována. Bez produkčních operací, merge a deploymentu. 10d nezahájena.
+
 # Kandidát v4.51.133 — oprava D3 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.133**, kandidát; nenasazeno. Základ main c6ac5d0 (v4.51.132). Kolekční čtení zachytí plnou identitu/generaci vždy; kontext čtení i repair PUT a UI finally jsou chráněny v obou režimech. Pravidlo posledního načítání a evidence aktivní historie zachovány.
