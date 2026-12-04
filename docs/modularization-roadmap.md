@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — samostatná oprava D1/D2, kandidát v4.51.140
+
+Po sloučení 10e2 (main5a256e4/139) opravena platnost profilové operace i přímo navazující fronty/catch/finally/UI. Čtyři reproduktory baseline prokazují vady, kandidát chrání request/publikaci/placeholder/migraci; 44 cílených Node a izolované desktop/mobil regrese PASS. Původní payloady/Rules a moduly zachovány. Neřeší odeslané zápisy, mezizařízení ani match/tournament/league writery; ty mají samostatné riziko včetně volání z merge/promotion. 10f1/10f2/10f3 nejsou zahájeny. Návrat revertem celého PR v novém vydání bez datové migrace. Podrobnosti v aktuální REVIZE.md/PROJECT_CONTEXT.md; historická D1–D5 tabulka níže zůstává původním auditem.
+
 ## Aktualizace 4. 12. 2026 — 10e2 připravena, v4.51.139
 
 10e1 sloučena v main f233e4b / v4.51.138. Jediná existující LocalPersistenceRepository rozšířena o sedm raw metod a tři aktivní klíče; všech16 operací deleguje včetně vnějších pointer cleanupů. D5/recovery/JSON/signature/limit12 a old API beze změny. 81 cílených Node a recovery1280/390 PASS; kompletní produkční Node 542 PASS / 0 FAIL / 3 SKIP, Auth mock1280/390 a release gate PASS. Víceklíčové zápisy neatomické, žádný nový protokol či garance při plném storage. Bez produkčních operací, nesloučeno/nenasazeno. Návrat revertem bez migrace; 10f nezahájena.

@@ -1070,25 +1070,25 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.139"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.139"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.140"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.140"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.139"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.139"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.139"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.139"></script>
-<script src="assets/js/online-presence.js?v=4.51.139"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.139"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.139"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.139"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.139"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.139"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.139"></script>
-<script src="assets/js/match-challenges.js?v=4.51.139"></script>
-<script src="assets/js/notification-center.js?v=4.51.139"></script>
-<script src="assets/js/local-persistence-repository.js?v=4.51.139"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.139"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.139"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.140"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.140"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.140"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.140"></script>
+<script src="assets/js/online-presence.js?v=4.51.140"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.140"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.140"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.140"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.140"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.140"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.140"></script>
+<script src="assets/js/match-challenges.js?v=4.51.140"></script>
+<script src="assets/js/notification-center.js?v=4.51.140"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.140"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.140"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.140"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3204,7 +3204,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.139</small>
+        <small class="modern-brand-version">v4.51.140</small>
       </div>
     </div>
     <div class="nav">
@@ -3823,7 +3823,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.139</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.140</div>
         </div>
       </div>
     </div>
@@ -6601,7 +6601,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.139</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.140</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6769,6 +6769,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   let currentUserRole='player';
   let adminRegisteredUsersCache={};
   let adminRegisteredUsersLoading=false;
+  let adminRegisteredUsersIdentity='';
   let adminRegisteredUsersGlobalReadDenied=false;
   let adminCreatePlayerTargetUid=null;
   let cloudUserEmail='';
@@ -7759,7 +7760,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.139',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.140',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8179,13 +8180,47 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
 
 
-  async function securePlayerRequest(playerId,method,body=null){
-    if(!await ensureCloudToken()) throw new Error('NO_AUTH');
+  function playerOperationContext(){
+    let identity=JSON.stringify(secureSeriesIdentity()),valid=true;
+    const current=()=>valid&&(valid=identity===JSON.stringify(secureSeriesIdentity()));
+    const check=(serverWriteConfirmed=false)=>{
+      if(!current()){
+        const error=new Error('PLAYER_SESSION_CHANGED');
+        // An acknowledged request is not undone by losing the local session.
+        error.serverWriteConfirmed=serverWriteConfirmed;
+        throw error;
+      }
+    };
+    const operation={current,check,adopt:()=>{identity=JSON.stringify(secureSeriesIdentity());},busy:button=>{
+      check();button.profileOperation=operation;button.disabled=true;
+      return ()=>{if(button.profileOperation===operation&&current()){delete button.profileOperation;button.disabled=false;}};
+    }};
+    return operation;
+  }
+
+  function syncProfileOperationUI(){
+    for(const id of ['migratePlayersBtn','mergePlayersBtn','adminCreatePlayerForUserConfirm']){
+      const button=$(id),owner=button?.profileOperation;
+      if(owner&&!owner.current()){delete button.profileOperation;button.disabled=false;}
+    }
+  }
+
+  async function securePlayerRequest(playerId,method,body=null,operation=playerOperationContext()){
+    operation.check();
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
     if(body!==null) opts.body=JSON.stringify(body);
-    const r=await fetch(cloudUrl('players/'+playerId),opts);
-    if(!r.ok) throw new Error('PLAYER_SECURE_'+r.status);
-    return await r.json();
+    const release=method==='GET'?()=>{}:securePlayersReader.beginWrite();
+    try{
+      const authorized=await ensureCloudToken(operation);
+      operation.check();
+      if(!authorized)throw new Error('NO_AUTH');
+      const r=await fetch(cloudUrl('players/'+playerId),opts);
+      if(!r.ok)throw new Error('PLAYER_SECURE_'+r.status);
+      operation.check(method!=='GET');
+      const value=await r.json();
+      operation.check(method!=='GET');
+      return value;
+    }finally{release();}
   }
 
 
@@ -8714,38 +8749,47 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   if(SERIES_AUTHORITY_ENABLED)window.addEventListener('pagehide',e=>{if(!e.persisted){secureSeriesActions.dispose();secureFederalConfig.dispose();}});
   function loadSecurePlayers(){return securePlayersReader.read();}
 
-  async function saveSecurePlayer(player){
+  async function saveSecurePlayer(player,operation=playerOperationContext()){
     if(!player||!player.id) throw new Error('PLAYER_INVALID');
-    await securePlayerRequest(player.id,'PUT',player);
+    await securePlayerRequest(player.id,'PUT',player,operation);
+    operation.check(true);
     data.players[player.id]=player;
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
   }
 
-  async function clearUserPlayerLink(uid,playerId){
+  async function clearUserPlayerLink(uid,playerId,operation=playerOperationContext()){
+    operation.check();
     if(!uid || !playerId)return;
 
     // /users/{uid}/playerId is only an auxiliary account mapping.
     // Removing it lets that account stop pointing at the released profile.
-    const token=await currentIdToken();
+    const authorized=await ensureCloudToken(operation);
+    operation.check();
+    const token=authorized?cloudIdToken:'';
+    operation.check();
     if(!token)throw new Error('Chybí přihlášení.');
 
     const url=`${FIREBASE_DB_URL}/users/${encodeURIComponent(uid)}/playerId.json?auth=${encodeURIComponent(token)}`;
     const res=await fetch(url,{method:'DELETE'});
+    operation.check();
     if(!res.ok){
       const body=await res.text().catch(()=> '');
+      operation.check();
       throw new Error(body||('HTTP '+res.status));
     }
   }
 
 
-  async function deleteSecurePlayer(playerId){
+  async function deleteSecurePlayer(playerId,operation=playerOperationContext()){
     if(!playerId) return;
-    await securePlayerRequest(playerId,'DELETE');
+    await securePlayerRequest(playerId,'DELETE',null,operation);
+    operation.check(true);
     delete data.players[playerId];
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
   }
 
   async function migratePlayersToSecureBranch(){
+    const operation=playerOperationContext();
     if(currentUserRole!=='system_admin'){
       toast('Migraci může spustit pouze SYSTEM ADMIN.');
       return;
@@ -8765,20 +8809,23 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       'Původní /appData zůstane beze změny.'
     )) return;
 
-    btn.disabled=true;
+    const releaseBusy=operation.busy(btn);
     let ok=0,failed=0;
 
     try{
       for(let i=0;i<players.length;i++){
+        operation.check();
         const p=players[i];
         status.textContent='Migruji hráče '+(i+1)+' / '+players.length+'…';
         try{
           const copy=JSON.parse(JSON.stringify(p));
           copy.id=p.id;
           if(copy.active===undefined) copy.active=true;
-          await securePlayerRequest(p.id,'PUT',copy);
+          await securePlayerRequest(p.id,'PUT',copy,operation);
+          operation.check(true);
           ok++;
         }catch(e){
+          operation.check();
           console.error('Player migration',p&&p.id,e);
           failed++;
         }
@@ -8787,20 +8834,26 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       status.textContent='Hotovo: '+ok+' profilů migrováno'+(failed?' • '+failed+' chyb':'')+'.';
       toast(failed?'Migrace dokončena s chybami.':'Hráči byli úspěšně migrováni.');
     }finally{
-      btn.disabled=false;
+      releaseBusy();
     }
   }
 
-  async function profileClaimRequest(uid,method,body=null){
-    if(!await ensureCloudToken()) throw new Error('NO_AUTH');
+  async function profileClaimRequest(uid,method,body=null,operation=playerOperationContext()){
+    operation?.check();
+    if(!await ensureCloudToken(operation)) throw new Error('NO_AUTH');
+    operation?.check();
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
     if(body!==null) opts.body=JSON.stringify(body);
     const r=await fetch(cloudUrl('profileClaims/'+uid),opts);
+    operation?.check();
     if(!r.ok) throw new Error('PROFILE_CLAIM_'+r.status);
-    return await r.json();
+    const value=await r.json();
+    operation?.check();
+    return value;
   }
 
-  async function createProfileClaim(playerId){
+  async function createProfileClaim(playerId,operation=playerOperationContext()){
+    operation.check();
     const p=data.players[playerId];
     if(!p) throw new Error('PLAYER_NOT_FOUND');
     const claim={
@@ -8811,33 +8864,37 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       status:'pending',
       requestedAt:new Date().toISOString()
     };
-    await profileClaimRequest(cloudUid,'PUT',claim);
+    await profileClaimRequest(cloudUid,'PUT',claim,operation);
+    operation.check();
     currentUserProfileClaimId=p.id;
     refreshAccountUI();
   }
 
-  async function loadOwnProfileClaim(){
+  async function loadOwnProfileClaim(operation=playerOperationContext()){
+    operation.check();
     if(!cloudAuthenticated||!cloudUid)return null;
     try{
-      const c=await profileClaimRequest(cloudUid,'GET');
+      const c=await profileClaimRequest(cloudUid,'GET',null,operation);operation.check();
       currentUserProfileClaimId=(c&&c.status==='pending')?c.playerId:null;
       refreshAccountUI();
       return c;
-    }catch(e){
+    }catch(e){if(!operation.current())throw e;
       console.warn('profile claim',e);
       return null;
     }
   }
 
-  async function loadAllProfileClaims(){
+  async function loadAllProfileClaims(operation=playerOperationContext()){
+    operation.check();
     if(currentUserRole!=='system_admin')return {};
-    if(!await ensureCloudToken())throw new Error('NO_AUTH');
-    const r=await fetch(cloudUrl('profileClaims'),{cache:'no-store'});
+    if(!await ensureCloudToken(operation))throw new Error('NO_AUTH');operation.check();
+    const r=await fetch(cloudUrl('profileClaims'),{cache:'no-store'});operation.check();
     if(!r.ok)throw new Error('CLAIMS_'+r.status);
-    return await r.json()||{};
+    const value=await r.json()||{};operation.check();return value;
   }
 
-  async function renderProfileClaimsAdmin(){
+  async function renderProfileClaimsAdmin(operation=playerOperationContext()){
+    operation.check();
     const wrap=$('profileClaimsAdminList');
     if(!wrap)return;
     if(currentUserRole!=='system_admin'){
@@ -8846,7 +8903,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     }
     wrap.innerHTML='<div class="muted">Načítám žádosti…</div>';
     try{
-      const claims=await loadAllProfileClaims();
+      const claims=await loadAllProfileClaims(operation);operation.check();
       const rows=Object.values(claims).filter(c=>c&&c.status==='pending')
         .sort((a,b)=>new Date(a.requestedAt||0)-new Date(b.requestedAt||0));
       if(!rows.length){
@@ -8866,15 +8923,17 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           </div>
         </div>`;
       }).join('');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       wrap.innerHTML='<div class="muted">Načtení selhalo: '+esc(String(e.message||e))+'</div>';
     }
   }
 
   window.approveProfileClaim=async function(uid){
+    const operation=playerOperationContext();
+    try{
     if(currentUserRole!=='system_admin')return toast('Nemáš oprávnění.');
     try{
-      const c=await profileClaimRequest(uid,'GET');
+      const c=await profileClaimRequest(uid,'GET',null,operation);operation.check();
       if(!c||c.status!=='pending')return toast('Žádost už není aktivní.');
       const p=data.players[c.playerId];
       if(!p)return toast('Profil hráče nebyl nalezen.');
@@ -8885,62 +8944,70 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       p.placeholderProfile=false;
       p.profileSource=p.profileSource||'claimed_existing';
       p.claimedAt=new Date().toISOString();
-      await saveSecurePlayer(p);
+      await saveSecurePlayer(p,operation);operation.check();
 
-      if(!await ensureCloudToken())throw new Error('NO_AUTH');
+      if(!await ensureCloudToken(operation))throw new Error('NO_AUTH');operation.check();
       const url=cloudUrl('users/'+uid);
-      const gr=await fetch(url,{cache:'no-store'});
+      const gr=await fetch(url,{cache:'no-store'});operation.check();
       if(!gr.ok)throw new Error('USER_GET_'+gr.status);
-      const u=await gr.json()||{};
+      const u=await gr.json()||{};operation.check();
       u.uid=uid;
       u.email=c.email||u.email||'';
       u.role=u.role||'player';
       u.playerId=p.id;
       u.clubId=p.clubId||u.clubId||'';
-      const wr=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)});
+      const wr=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)});operation.check();
       if(!wr.ok)throw new Error('USER_WRITE_'+wr.status);
 
       c.status='approved';
       c.decidedAt=new Date().toISOString();
       c.decidedBy=cloudUid;
-      await profileClaimRequest(uid,'PUT',c);
+      await profileClaimRequest(uid,'PUT',c,operation);operation.check();
 
       saveData();
-      await renderProfileClaimsAdmin();
+      await renderProfileClaimsAdmin(operation);operation.check();
       renderPlayers();
       toast('Profil byl přiřazen.');
-    }catch(e){
+    }catch(e){if(!operation.current())throw e;
       console.error(e);
       toast('Schválení selhalo: '+String(e.message||e));
     }
+      }catch(error){if(operation.current())throw error;}
   };
 
   window.rejectProfileClaim=async function(uid){
+    const operation=playerOperationContext();
     if(currentUserRole!=='system_admin')return toast('Nemáš oprávnění.');
     try{
-      const c=await profileClaimRequest(uid,'GET');
+      const c=await profileClaimRequest(uid,'GET',null,operation);operation.check();
       if(!c)return;
       if(!confirm('Zamítnout žádost účtu '+(c.email||uid)+'?'))return;
       c.status='rejected';
       c.decidedAt=new Date().toISOString();
       c.decidedBy=cloudUid;
-      await profileClaimRequest(uid,'PUT',c);
-      await renderProfileClaimsAdmin();
+      await profileClaimRequest(uid,'PUT',c,operation);operation.check();
+      await renderProfileClaimsAdmin(operation);operation.check();
       toast('Žádost zamítnuta.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       toast('Zamítnutí selhalo: '+String(e.message||e));
     }
   };
 
-  async function loadAllRegisteredUsers(force=false){
+  async function loadAllRegisteredUsers(force=false,operation=playerOperationContext()){
+    operation.check();
     if(!currentUserIsSystemAdmin())return {};
+    const identity=JSON.stringify(secureSeriesIdentity());
+    if(identity!==adminRegisteredUsersIdentity){
+      adminRegisteredUsersIdentity=identity;
+      adminRegisteredUsersCache={};adminRegisteredUsersLoading=false;adminRegisteredUsersGlobalReadDenied=false;
+    }
     if(adminRegisteredUsersGlobalReadDenied && !force)return adminRegisteredUsersCache||{};
-    if(adminRegisteredUsersLoading && !force)return adminRegisteredUsersCache||{};
-    if(!await ensureCloudToken())throw new Error('NO_AUTH');
+    if(adminRegisteredUsersLoading&&adminRegisteredUsersLoading.current()&&!force)return adminRegisteredUsersCache||{};
+    if(!await ensureCloudToken(operation))throw new Error('NO_AUTH');operation.check();
 
-    adminRegisteredUsersLoading=true;
+    adminRegisteredUsersLoading=operation;
     try{
-      const r=await fetch(cloudUrl('users')+'&t='+Date.now(),{cache:'no-store'});
+      const r=await fetch(cloudUrl('users')+'&t='+Date.now(),{cache:'no-store'});operation.check();
 
       if(r.status===401 || r.status===403){
         adminRegisteredUsersGlobalReadDenied=true;
@@ -8977,12 +9044,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
       if(!r.ok)throw new Error('USERS_'+r.status);
 
-      const users=await r.json()||{};
+      const users=await r.json()||{};operation.check();
       adminRegisteredUsersGlobalReadDenied=false;
       adminRegisteredUsersCache=users && typeof users==='object' ? users : {};
       return adminRegisteredUsersCache;
     }finally{
-      adminRegisteredUsersLoading=false;
+      if(adminRegisteredUsersLoading===operation)adminRegisteredUsersLoading=false;
     }
   }
   function registeredUserLinkedPlayer(uid,rec=null){
@@ -8995,7 +9062,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const p=registeredUserLinkedPlayer(uid,r);
     return p?playerSelectionLabel(p):(r.email||uid);
   }
-  async function renderRegisteredUsersAdmin(force=false){
+  async function renderRegisteredUsersAdmin(force=false,operation=playerOperationContext()){
+    operation.check();
     const wrap=$('registeredUsersAdminList');
     if(!wrap)return;
     if(!currentUserIsSystemAdmin()){
@@ -9005,7 +9073,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
     wrap.innerHTML='<div class="muted">Načítám registrované účty…</div>';
     try{
-      const users=await loadAllRegisteredUsers(force);
+      const users=await loadAllRegisteredUsers(force,operation);operation.check();
       const rows=Object.entries(users||{})
         .filter(([,u])=>u&&typeof u==='object')
         .sort((a,b)=>registeredUserLabel(a[0],a[1]).localeCompare(registeredUserLabel(b[0],b[1]),'cs'));
@@ -9054,20 +9122,26 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       }).join('');
 
       try{renderLeagueCaptainAdmin();}catch(e){}
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       wrap.innerHTML='<div class="muted">Seznam účtů se nepodařilo načíst. Ostatní administrace zůstává funkční.</div>';
     }
   }
 
 
-  async function adminUserRecordRequest(targetUid,method,body=null){
+  async function adminUserRecordRequest(targetUid,method,body=null,operation=null){
+    operation?.check();
     if(!currentUserIsSystemAdmin())throw new Error('NO_ADMIN');
-    if(!targetUid || !await ensureCloudToken())throw new Error('NO_AUTH');
+    if(!targetUid || !await ensureCloudToken(operation))throw new Error('NO_AUTH');
+    operation?.check();
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
     if(body!==null)opts.body=JSON.stringify(body);
     const r=await fetch(cloudUrl('users/'+targetUid),opts);
+    operation?.check();
     if(!r.ok)throw new Error('ADMIN_USER_RECORD_'+r.status);
-    try{return await r.json();}catch(e){return null;}
+    let value;
+    try{value=await r.json();}catch(e){operation?.check();return null;}
+    operation?.check();
+    return value;
   }
 
   window.openAdminCreatePlayerForUser=function(targetUid){
@@ -9103,6 +9177,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   if($('adminCreatePlayerForUserConfirm')){
     $('adminCreatePlayerForUserConfirm').onclick=async()=>{
+    const operation=playerOperationContext();
+    try{
       if(!currentUserIsSystemAdmin() || !adminCreatePlayerTargetUid)return;
 
       const targetUid=adminCreatePlayerTargetUid;
@@ -9137,7 +9213,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         if(!ok)return;
       }
 
-      btn.disabled=true;
+      const releaseBusy=operation.busy(btn);
       if(msg)msg.textContent='Vytvářím profil…';
 
       try{
@@ -9161,9 +9237,9 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           createdByAdminUid:cloudUid||''
         };
 
-        await securePlayerRequest(p.id,'PUT',p);
+        await securePlayerRequest(p.id,'PUT',p,operation);operation.check();
 
-        const freshUser=await adminUserRecordRequest(targetUid,'GET')||{};
+        const freshUser=await adminUserRecordRequest(targetUid,'GET',null,operation)||{};operation.check();
         const updatedUser={
           ...freshUser,
           uid:targetUid,
@@ -9173,45 +9249,50 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           clubId:p.clubId||freshUser.clubId||'',
           updatedAt:new Date().toISOString()
         };
-        await adminUserRecordRequest(targetUid,'PUT',updatedUser);
+        await adminUserRecordRequest(targetUid,'PUT',updatedUser,operation);operation.check();
 
         data.players[p.id]=p;
         adminRegisteredUsersCache[targetUid]=updatedUser;
-        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
 
         closeAdminCreatePlayerForUser();
         renderPlayers();
         refreshPlayerList();
-        try{renderTournamentPlayerPicker();}catch(e){}
-        try{renderLeagueCaptainAdmin();}catch(e){}
-        await renderRegisteredUsersAdmin(false);
+        try{renderTournamentPlayerPicker();}catch(e){if(!operation.current())throw e;}
+        try{renderLeagueCaptainAdmin();}catch(e){if(!operation.current())throw e;}
+        await renderRegisteredUsersAdmin(false,operation);operation.check();
 
         toast('Hráčský profil byl vytvořen a propojen s účtem.');
-      }catch(e){
+      }catch(e){if(!operation.current())throw e;
         console.error(e);
         if(msg){
           msg.textContent='Vytvoření profilu selhalo: '+String(e.message||e)+
             '. Pokud chyba obsahuje 401/403, zkontroluj Firebase Rules pro /players a /users.';
         }
-      }finally{
-        btn.disabled=false;
-      }
-    };
+      }finally{releaseBusy();}
+      }catch(error){if(operation.current())throw error;}
+  };
   }
 
-  async function userRecordRequest(method,body=null){
-    if(!cloudUid || !await ensureCloudToken()) throw new Error('NO_AUTH');
+  async function userRecordRequest(method,body=null,operation=null){
+    operation?.check();
+    if(!cloudUid || !await ensureCloudToken(operation)) throw new Error('NO_AUTH');
+    operation?.check();
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
     if(body!==null) opts.body=JSON.stringify(body);
     const r=await fetch(cloudUrl('users/'+cloudUid),opts);
+    operation?.check();
     if(!r.ok) throw new Error('USER_RECORD_'+r.status);
-    return await r.json();
+    const value=await r.json();
+    operation?.check();
+    return value;
   }
 
-  async function ensureUserAccessRecord(createIfMissing=false){
+  async function ensureUserAccessRecord(createIfMissing=false,operation=null){
+    operation?.check();
     if(!cloudUid) return null;
     try{
-      let rec=await userRecordRequest('GET');
+      let rec=await userRecordRequest('GET',null,operation);operation?.check();
       if(!rec && createIfMissing){
         rec={
           uid:cloudUid,
@@ -9221,15 +9302,16 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           clubId:null,
           createdAt:new Date().toISOString()
         };
-        await userRecordRequest('PUT',rec);
+        await userRecordRequest('PUT',rec,operation);
       }
 
       // Hlavní účet BC Rybárna je bootstrap SYSTEM ADMIN.
       if(rec && String(cloudUserEmail||rec.email||'').toLowerCase()===MAIN_ADMIN_EMAIL && rec.role!=='system_admin'){
         rec.role='system_admin';
-        await userRecordRequest('PUT',rec);
+        await userRecordRequest('PUT',rec,operation);
       }
 
+      operation?.check();
       if(rec){
         if(currentUserRole!==(rec.role||'player'))invalidateFederalReport();currentUserRole=rec.role||'player';
         currentUserPlayerId=rec.playerId||null;
@@ -9238,17 +9320,20 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         // Jakmile se potvrdí role SYSTEM ADMIN, token se smí držet jen v sessionStorage.
         enforceAdminSessionPersistence();
       }
+      operation?.adopt();
       refreshAccountUI();
       return rec;
     }catch(e){
+      operation?.check();
       console.warn('User access record:',e);
       refreshAccountUI();
       return null;
     }
   }
 
-  async function updateUserAccessRecord(patch){
-    let rec=await ensureUserAccessRecord(true) || {};
+  async function updateUserAccessRecord(patch,operation=null){
+    operation?.check();
+    let rec=await ensureUserAccessRecord(true,operation) || {};operation?.check();
 
     // Běžný klient nesmí měnit vlastní roli. Role se spravují odděleně administrátorem.
     const safePatch={...patch};
@@ -9260,10 +9345,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       rec.role='system_admin';
     }
 
-    await userRecordRequest('PUT',rec);
+    await userRecordRequest('PUT',rec,operation);
+    operation?.check();
     if(currentUserRole!==(rec.role||'player'))invalidateFederalReport();currentUserRole=rec.role||'player';
     currentUserPlayerId=rec.playerId||null;
     currentUserClubId=rec.clubId||null;
+    operation?.adopt();
     refreshAccountUI();
     return true;
   }
@@ -9278,6 +9365,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function refreshAccountUI(){
     window.syncNotificationIdentity?.();
+    syncProfileOperationUI();
     window.syncOnlinePresence?.();
     securePlayersReader.syncIdentity();
     syncSecureSeriesIdentity();
@@ -9508,6 +9596,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
   async function cloudLoginFromModal(){
+    let profileOperation=null;
     const email=$('cloudEmail').value.trim();
     const password=$('cloudPassword').value;
     if(!email || !password){
@@ -9526,19 +9615,20 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       }
 
       await ensureUserAccessRecord(true);
-      await loadOwnProfileClaim();
+      profileOperation=playerOperationContext();
+      await loadOwnProfileClaim(profileOperation);profileOperation.check();
       $('cloudLoginMessage').textContent='Přihlášeno. Synchronizuji data…';
-      await initialCloudMerge();
-      await loadSecurePlayers();
-      await loadSecureMatches();
-      await loadSecureTournaments();
-      await promoteLegacyTournamentGuestsToProfiles();
+      await initialCloudMerge();profileOperation.check();
+      await loadSecurePlayers();profileOperation.check();
+      await loadSecureMatches();profileOperation.check();
+      await loadSecureTournaments();profileOperation.check();
+      await promoteLegacyTournamentGuestsToProfiles();profileOperation.check();
       $('cloudLoginModal').classList.remove('show');
       $('cloudPassword').value='';
       refreshAccountUI();
       renderPlayers();
       toast('Cloud synchronizace aktivní.');
-    }catch(e){
+    }catch(e){if(profileOperation&&!profileOperation.current())return;
       console.warn('Firebase login error:',e);
       const code=String(e && e.message ? e.message : e || 'UNKNOWN_ERROR');
       let msg='Přihlášení se nepodařilo.';
@@ -9568,11 +9658,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       clearRuntimeCloudIdentity();
       setCloudStatus('OFFLINE',false);
     }finally{
-      $('cloudLoginBtn').disabled=false;
+      if(!profileOperation||profileOperation.current())$('cloudLoginBtn').disabled=false;
     }
   }
 
   async function autoCloudInit(){
+    let profileOperation=null;
     setCloudStatus('PŘIPOJUJI…',false);
 
     const persisted=persistedCloudSession();
@@ -9596,14 +9687,15 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         }
 
         await ensureUserAccessRecord(true);
-        await loadOwnProfileClaim();
-        await initialCloudMerge();
-      await loadSecurePlayers();
-      await loadSecureMatches();
-      await loadSecureTournaments();
-      await promoteLegacyTournamentGuestsToProfiles();
+        profileOperation=playerOperationContext();
+      await loadOwnProfileClaim(profileOperation);profileOperation.check();
+        await initialCloudMerge();profileOperation.check();
+      await loadSecurePlayers();profileOperation.check();
+      await loadSecureMatches();profileOperation.check();
+      await loadSecureTournaments();profileOperation.check();
+      await promoteLegacyTournamentGuestsToProfiles();profileOperation.check();
         return;
-      }catch(e){
+      }catch(e){if(profileOperation&&!profileOperation.current())return;
         console.warn('Cloud auto login:',e);
         clearRuntimeCloudIdentity();
       }
@@ -9634,7 +9726,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     }
   };
 
-  $('emailVerifyCheckBtn').onclick=async()=>{
+  $('emailVerifyCheckBtn').onclick=async ()=>{
+    let profileOperation=null;
     $('emailVerifyCheckBtn').disabled=true;
     $('emailVerifyMessage').textContent='Kontroluji ověření…';
 
@@ -9645,12 +9738,13 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       }
 
       await ensureUserAccessRecord(true);
-      await loadOwnProfileClaim();
-      await initialCloudMerge();
-      await loadSecurePlayers();
-      await loadSecureMatches();
-      await loadSecureTournaments();
-      await promoteLegacyTournamentGuestsToProfiles();
+      profileOperation=playerOperationContext();
+      await loadOwnProfileClaim(profileOperation);profileOperation.check();
+      await initialCloudMerge();profileOperation.check();
+      await loadSecurePlayers();profileOperation.check();
+      await loadSecureMatches();profileOperation.check();
+      await loadSecureTournaments();profileOperation.check();
+      await promoteLegacyTournamentGuestsToProfiles();profileOperation.check();
 
       $('emailVerifyModal').classList.remove('show');
       setCloudStatus('ONLINE • AUTO',true);
@@ -9658,10 +9752,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       refreshAccountUI();
       renderPlayers();
       toast('E-mail je ověřen. Vítej v Poolčítadle.');
-    }catch(e){
+    }catch(e){if(profileOperation&&!profileOperation.current())return;
       $('emailVerifyMessage').textContent='Kontrola se nepodařila: '+String(e.message||e);
     }finally{
-      $('emailVerifyCheckBtn').disabled=false;
+      if(!profileOperation||profileOperation.current())$('emailVerifyCheckBtn').disabled=false;
     }
   };
 
@@ -15956,7 +16050,8 @@ $('winnerText').textContent = match.solo14
     };
   }
 
-  async function ensurePlaceholderPlayer(name){
+  async function ensurePlaceholderPlayer(name,operation=playerOperationContext()){
+    operation.check();
     const existing=findReusablePlaceholderPlayer(name);
     if(existing)return existing;
 
@@ -15964,9 +16059,10 @@ $('winnerText').textContent = match.solo14
     data.players[p.id]=p;
 
     try{
-      await saveSecurePlayer(p);
+      await saveSecurePlayer(p,operation);
+      operation.check(true);
     }catch(e){
-      delete data.players[p.id];
+      if(operation.current()&&data.players[p.id]===p)delete data.players[p.id];
       throw e;
     }
 
@@ -15975,13 +16071,14 @@ $('winnerText').textContent = match.solo14
 
   let legacyGuestPromotionInProgress=false;
   async function promoteLegacyTournamentGuestsToProfiles(){
-    if(legacyGuestPromotionInProgress)return 0;
+    if(legacyGuestPromotionInProgress&&legacyGuestPromotionInProgress.current())return 0;
+    const operation=playerOperationContext();
     if(!cloudAuthenticated || !currentUserIsSystemAdmin())return 0;
 
     const tournaments=(data.tournaments||[]).filter(t=>t && t.guests && Object.keys(t.guests).length);
     if(!tournaments.length)return 0;
 
-    legacyGuestPromotionInProgress=true;
+    legacyGuestPromotionInProgress=operation;
     let converted=0;
 
     try{
@@ -16002,8 +16099,8 @@ $('winnerText').textContent = match.solo14
             p=buildPlaceholderPlayer(guestName);
             data.players[p.id]=p;
             try{
-              await saveSecurePlayer(p);
-            }catch(e){
+              await saveSecurePlayer(p,operation);operation.check();
+            }catch(e){if(!operation.current())throw e;
               console.warn('Legacy guest profile save:',guestName,e);
               delete data.players[p.id];
               continue;
@@ -16024,8 +16121,8 @@ $('winnerText').textContent = match.solo14
 
           for(const m of affectedMatches){
             try{
-              await saveSecureMatch(m);
-            }catch(e){
+              await saveSecureMatch(m);operation.check();
+            }catch(e){if(!operation.current())throw e;
               console.warn('Legacy guest historical match save:',m?.id,e);
             }
           }
@@ -16034,15 +16131,15 @@ $('winnerText').textContent = match.solo14
         if(tournamentChanged){
           t.updatedAt=new Date().toISOString();
           try{
-            await saveSecureTournament(t);
-          }catch(e){
+            await saveSecureTournament(t);operation.check();
+          }catch(e){if(!operation.current())throw e;
             console.warn('Legacy guest tournament save:',t.id,e);
           }
         }
       }
 
       if(converted){
-        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
         renderPlayers();
         renderTournament();
         renderResultsTournaments();
@@ -16052,7 +16149,7 @@ $('winnerText').textContent = match.solo14
 
       return converted;
     }finally{
-      legacyGuestPromotionInProgress=false;
+      if(legacyGuestPromotionInProgress===operation)legacyGuestPromotionInProgress=false;
     }
   }
 
@@ -24008,6 +24105,7 @@ function renderTournamentDetail(){
   }
 
   async function mergePlayerProfiles(sourceId,targetId){
+    const operation=playerOperationContext();
     if(!currentUserIsSystemAdmin())throw new Error('NO_ADMIN');
     if(!sourceId||!targetId||sourceId===targetId)throw new Error('INVALID_PLAYER_MERGE');
     const source=data.players?.[sourceId],target=data.players?.[targetId];
@@ -24025,14 +24123,14 @@ function renderTournamentDetail(){
       if(changed){
         if(Array.isArray(m.playerNames)&&Array.isArray(m.playerIds))m.playerNames=m.playerNames.map((n,i)=>m.playerIds[i]===targetId?targetName:n);
         if(Array.isArray(m.teamPlayerNames)&&Array.isArray(m.teamPlayerIds))m.teamPlayerNames=m.teamPlayerNames.map((side,si)=>Array.isArray(side)?side.map((n,pi)=>m.teamPlayerIds?.[si]?.[pi]===targetId?targetName:n):side);
-        try{await saveSecureMatch(m);}catch(e){console.warn('merge match',m.id,e);}
+        try{await saveSecureMatch(m);operation.check();}catch(e){if(!operation.current())throw e;console.warn('merge match',m.id,e);}
       }
     }
 
     for(const t of (data.tournaments||[])){
       const copy=JSON.parse(JSON.stringify(t));
       if(replacePlayerIdDeep(copy,sourceId,targetId,targetName)){
-        try{await saveSecureTournament(copy);}catch(e){console.warn('merge tournament',t.id,e);}
+        try{await saveSecureTournament(copy);operation.check();}catch(e){if(!operation.current())throw e;console.warn('merge tournament',t.id,e);}
       }
     }
 
@@ -24047,27 +24145,29 @@ function renderTournamentDetail(){
           }
         });
       });
-      if(changed){Object.assign(f,copy);try{await saveLeagueFixtureCloud(f);}catch(e){console.warn('merge league',f.id,e);}}
+      if(changed){Object.assign(f,copy);try{await saveLeagueFixtureCloud(f);operation.check();}catch(e){if(!operation.current())throw e;console.warn('merge league',f.id,e);}}
     }
 
     if(source.ownerUid){
-      try{const rec=await adminUserRecordRequest(source.ownerUid,'GET')||{};rec.playerId=targetId;await adminUserRecordRequest(source.ownerUid,'PUT',rec);}catch(e){console.warn('merge user',e);}
+      try{const rec=await adminUserRecordRequest(source.ownerUid,'GET',null,operation)||{};operation.check();rec.playerId=targetId;await adminUserRecordRequest(source.ownerUid,'PUT',rec,operation);operation.check();}catch(e){if(!operation.current())throw e;console.warn('merge user',e);}
     }
     if(!target.ownerUid&&source.ownerUid)target.ownerUid=source.ownerUid;
     target.active=true;
-    await saveSecurePlayer(target);
+    await saveSecurePlayer(target,operation);operation.check();
 
     source.active=false;
     source.hiddenFromPlayers=true;
     source.mergedIntoPlayerId=targetId;
     source.mergedAt=new Date().toISOString();
     source.mergedByUid=cloudUid||'';
-    await saveSecurePlayer(source);
+    await saveSecurePlayer(source,operation);operation.check();
     data.players[targetId]=target;data.players[sourceId]=source;
-    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
   }
 
   if($('mergePlayersBtn'))$('mergePlayersBtn').onclick=async()=>{
+    const operation=playerOperationContext();
+    try{
     const sourceId=$('mergePlayerSource')?.value||'';
     const targetId=$('mergePlayerTarget')?.value||'';
     const info=$('mergePlayersInfo');
@@ -24076,15 +24176,16 @@ function renderTournamentDetail(){
     const s=data.players?.[sourceId],t=data.players?.[targetId];
     if(!s||!t)return;
     if(!confirm('Sloučit „'+playerSelectionLabel(s)+'“ do „'+playerSelectionLabel(t)+'“?'))return;
-    $('mergePlayersBtn').disabled=true;if(info)info.textContent='Slučuji…';
+    const releaseBusy=operation.busy($('mergePlayersBtn'));if(info)info.textContent='Slučuji…';
     try{
-      await mergePlayerProfiles(sourceId,targetId);
-      await Promise.allSettled([loadSecurePlayers(),loadSecureMatches(),loadSecureTournaments(),loadLeagueCloud(true)]);
+      await mergePlayerProfiles(sourceId,targetId);operation.check();
+      await Promise.allSettled([loadSecurePlayers(),loadSecureMatches(),loadSecureTournaments(),loadLeagueCloud(true)]);operation.check();
       renderPlayers();renderStats();renderLeague();populateMergePlayerSelectors();
       if(info)info.textContent='Profily byly sloučeny.';
       toast('Duplicitní hráč byl sloučen.');
-    }catch(e){console.error(e);if(info)info.textContent='Sloučení selhalo: '+String(e.message||e);}
-    finally{$('mergePlayersBtn').disabled=false;}
+    }catch(e){if(!operation.current())throw e;console.error(e);if(info)info.textContent='Sloučení selhalo: '+String(e.message||e);}
+    finally{releaseBusy();}
+      }catch(error){if(operation.current())throw error;}
   };
 
   function populateAdminProfileOwnerSelect(){
@@ -24130,6 +24231,8 @@ function renderTournamentDetail(){
   }
 
   async function saveAdminProfileRepair(){
+    const operation=playerOperationContext();
+    try{
     if(!currentUserIsSystemAdmin()){
       toast('Tuto akci může provést pouze systémový administrátor.');
       return;
@@ -24163,9 +24266,9 @@ function renderTournamentDetail(){
     };
 
     try{
-      await saveSecurePlayer(updated);
+      await saveSecurePlayer(updated,operation);operation.check();
       data.players[playerId]=updated;
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
 
       populateAdminProfileOwnerSelect();
       renderPlayers();
@@ -24173,15 +24276,18 @@ function renderTournamentDetail(){
       updateLoggedInUserBadge();
 
       toast('Profil byl opraven.');
-    }catch(e){
+    }catch(e){if(!operation.current())throw e;
       console.error('Admin profile repair:',e);
       toast('Profil se nepodařilo uložit: '+String(e.message||e));
     }
+      }catch(error){if(operation.current())throw error;}
   }
 
 
 
   async function toggleSelectedProfileHidden(){
+    const operation=playerOperationContext();
+    try{
     if(!currentUserIsSystemAdmin()){
       toast('Tuto akci může provést pouze systémový administrátor.');
       return;
@@ -24203,9 +24309,9 @@ function renderTournamentDetail(){
     };
 
     try{
-      await saveSecurePlayer(updated);
+      await saveSecurePlayer(updated,operation);operation.check();
       data.players[playerId]=updated;
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
 
       populateAdminProfileOwnerSelect();
       refreshPlayerList();
@@ -24215,13 +24321,16 @@ function renderTournamentDetail(){
       renderLive();
 
       toast(hide ? 'Profil je skrytý z běžných seznamů hráčů.' : 'Profil je znovu viditelný mezi hráči.');
-    }catch(e){
+    }catch(e){if(!operation.current())throw e;
       console.error('Toggle hidden profile:',e);
       toast('Změnu se nepodařilo uložit: '+String(e.message||e));
     }
+      }catch(error){if(operation.current())throw error;}
   }
 
   async function releaseSelectedProfileOwner(){
+    const operation=playerOperationContext();
+    try{
     if(!currentUserIsSystemAdmin()){
       toast('Tuto akci může provést pouze systémový administrátor.');
       return;
@@ -24250,27 +24359,28 @@ function renderTournamentDetail(){
       delete updated.ownerUid;
       updated.updatedAt=new Date().toISOString();
 
-      await saveSecurePlayer(updated);
+      await saveSecurePlayer(updated,operation);operation.check();
 
       data.players[playerId]=updated;
 
       // Pokud je v uživatelském mapování nějaký účet navázaný na tento profil,
       // zkusíme vazbu odstranit pouze pokud to dovolí stávající backend.
       try{
-        await clearUserPlayerLink(oldOwnerUid, playerId);
-      }catch(e){
+        await clearUserPlayerLink(oldOwnerUid, playerId,operation);operation.check();
+      }catch(e){if(!operation.current())throw e;
         console.warn('User/player link cleanup skipped:',e);
       }
 
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())throw e;}
 
       populateAdminProfileOwnerSelect();
       renderPlayers();
       toast('Profil byl uvolněn. Správný uživatel si ho nyní může nárokovat svým účtem.');
-    }catch(e){
+    }catch(e){if(!operation.current())throw e;
       console.error('Release profile owner:',e);
       toast('Profil se nepodařilo uvolnit: '+String(e.message||e));
     }
+      }catch(error){if(operation.current())throw error;}
   }
 
 
@@ -28149,6 +28259,7 @@ function renderHistory(){
   }
 
   window.requestClaimFromOnboarding=async function(playerId){
+    const operation=playerOperationContext();
     const p=data.players[playerId];
     if(!p)return;
 
@@ -28160,15 +28271,17 @@ function renderHistory(){
     if(!confirm('Odeslat správci žádost o převzetí profilu „'+p.name+'“?'))return;
 
     try{
-      await createProfileClaim(playerId);
+      await createProfileClaim(playerId,operation);operation.check();
       $('onboardingModal').classList.remove('show');
       toast('Žádost byla odeslána hlavnímu správci.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       toast('Žádost se nepodařilo odeslat: '+String(e.message||e));
     }
   };
 
   async function createNewPlayerFromOnboarding(){
+    const operation=playerOperationContext();
+    try{
     const first=$('onboardingFirstName').value.trim();
     const last=$('onboardingLastName').value.trim();
     const identifier=$('onboardingIdentifier').value.trim();
@@ -28253,11 +28366,12 @@ function renderHistory(){
 
     data.players[p.id]=p;
     currentUserPlayerId=p.id;
-    await saveSecurePlayer(p);
+    operation.adopt();
+    await saveSecurePlayer(p,operation);operation.check();
 
     try{
-      await updateUserAccessRecord({playerId:p.id});
-    }catch(e){
+      await updateUserAccessRecord({playerId:p.id},operation);operation.check();
+    }catch(e){if(!operation.current())throw e;
       console.warn(e);
       toast('Profil vznikl, ale vazbu účtu se nepodařilo uložit do Firebase.');
     }
@@ -28267,6 +28381,7 @@ function renderHistory(){
     refreshAccountUI();
     openPlayerProfile(p.id);
     toast('Profil byl vytvořen.');
+      }catch(error){if(operation.current())throw error;}
   }
 
   $('onboardingFirstName').addEventListener('input',renderOnboardingDuplicates);
@@ -28276,21 +28391,22 @@ function renderHistory(){
   $('onboardingCreateBtn').onclick=createNewPlayerFromOnboarding;
 
   $('myPlayerProfileBtn').onclick=async()=>{
+    const operation=playerOperationContext();
     if(!cloudAuthenticated || !cloudUid){
       $('cloudLoginModal').classList.add('show');
       return;
     }
 
     try{
-      await ensureUserAccessRecord(true);
+      await ensureUserAccessRecord(true,operation);operation.check();
 
       // Pokud je účet už propojený s profilem, ale profil ještě není v lokálních datech,
       // nejdřív znovu natáhneme cloud.
       if(currentUserPlayerId && !data.players[currentUserPlayerId]){
-        await loadSecurePlayers();
-      await loadSecureMatches();
-      await loadSecureTournaments();
-      await promoteLegacyTournamentGuestsToProfiles();
+        await loadSecurePlayers();operation.check();
+      await loadSecureMatches();operation.check();
+      await loadSecureTournaments();operation.check();
+      await promoteLegacyTournamentGuestsToProfiles();operation.check();
       }
 
       if(currentUserPlayerId && data.players[currentUserPlayerId]){
@@ -28298,7 +28414,7 @@ function renderHistory(){
         return;
       }
 
-      const claim=await loadOwnProfileClaim();
+      const claim=await loadOwnProfileClaim(operation);operation.check();
 
       if(claim&&claim.status==='pending'){
         toast('Žádost o profil '+(claim.playerName||'')+' čeká na schválení.');
@@ -28306,13 +28422,13 @@ function renderHistory(){
       }
 
       if(claim&&claim.status==='approved'){
-        await ensureUserAccessRecord(true);
+        await ensureUserAccessRecord(true,operation);operation.check();
 
         if(currentUserPlayerId && !data.players[currentUserPlayerId]){
-          await loadSecurePlayers();
-      await loadSecureMatches();
-      await loadSecureTournaments();
-      await promoteLegacyTournamentGuestsToProfiles();
+          await loadSecurePlayers();operation.check();
+      await loadSecureMatches();operation.check();
+      await loadSecureTournaments();operation.check();
+      await promoteLegacyTournamentGuestsToProfiles();operation.check();
         }
 
         if(currentUserPlayerId&&data.players[currentUserPlayerId]){
@@ -28326,7 +28442,7 @@ function renderHistory(){
 
       openOnboarding();
     return;
-    }catch(e){
+    }catch(e){if(!operation.current()||e?.message==='PLAYER_SESSION_CHANGED')return;
       console.error(e);
       toast('Profil se nepodařilo otevřít: '+String(e.message||e));
     }
@@ -28365,6 +28481,8 @@ function renderHistory(){
   }
 
   window.deactivatePlayerProfile=async function(playerId){
+    const operation=playerOperationContext();
+    try{
     const p=data.players[playerId];
     if(!p)return;
 
@@ -28377,13 +28495,16 @@ function renderHistory(){
 
     p.active=false;
     p.deactivatedAt=new Date().toISOString();
-    await saveSecurePlayer(p);
+    await saveSecurePlayer(p,operation);operation.check();
     renderPlayers();
     refreshAccountUI();
     toast('Profil byl deaktivován.');
+      }catch(error){if(operation.current())throw error;}
   };
 
   window.reactivatePlayerProfile=async function(playerId){
+    const operation=playerOperationContext();
+    try{
     const p=data.players[playerId];
     if(!p)return;
 
@@ -28394,10 +28515,11 @@ function renderHistory(){
 
     p.active=true;
     delete p.deactivatedAt;
-    await saveSecurePlayer(p);
+    await saveSecurePlayer(p,operation);operation.check();
     renderPlayers();
     refreshAccountUI();
     toast('Profil byl znovu aktivován.');
+      }catch(error){if(operation.current())throw error;}
   };
 
 
@@ -28943,6 +29065,8 @@ function renderHistory(){
   }
 
   $('saveProfile').onclick=async()=>{
+    const operation=playerOperationContext();
+    try{
     if(editingPlayerId && data.players[editingPlayerId] && !canEditPlayer(data.players[editingPlayerId])){ toast('Tento profil je pouze pro čtení.'); return; }
     const p=data.players[editingPlayerId]; if(!p) return;
     const newName=$('profileName').value.trim();
@@ -28986,15 +29110,18 @@ function renderHistory(){
       }
     }
 
-    await saveSecurePlayer(p);
+    await saveSecurePlayer(p,operation);operation.check();
     $('profileModal').classList.remove('show');
     editingPlayerId=null;
     renderPlayers();
     if(match) renderMatch();
     toast('Profil hráče uložen.');
+      }catch(error){if(operation.current())throw error;}
   };
 
   $('deletePlayer').onclick=async()=>{
+    const operation=playerOperationContext();
+    try{
     if(editingPlayerId && data.players[editingPlayerId] && !canEditPlayer(data.players[editingPlayerId])){
       toast('Tento profil nelze upravovat ani mazat.');
       return;
@@ -29011,11 +29138,12 @@ function renderHistory(){
 
     if(!confirm('Profil „'+p.name+'“ nemá žádnou historii. Opravdu ho úplně smazat?'))return;
 
-    await deleteSecurePlayer(editingPlayerId);
+    await deleteSecurePlayer(editingPlayerId,operation);operation.check();
 
     if(currentUserPlayerId===editingPlayerId){
       currentUserPlayerId=null;
-      try{ updateUserAccessRecord({playerId:''}); }catch(e){}
+      operation.adopt();
+      try{await updateUserAccessRecord({playerId:''},operation);operation.check();}catch(e){if(!operation.current())throw e;}
     }
 
     editingPlayerId=null;
@@ -29023,6 +29151,7 @@ function renderHistory(){
     renderPlayers();
     refreshAccountUI();
     toast('Profil byl smazán.');
+      }catch(error){if(operation.current())throw error;}
   };
 
   function ghostAggregate(pid){

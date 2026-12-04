@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — samostatná oprava D1/D2, kandidát v4.51.140
+
+Po sloučení 10e2 (main5a256e4/139) opravena platnost profilové operace i přímo navazující fronty/catch/finally/UI. Čtyři reproduktory baseline prokazují vady, kandidát chrání request/publikaci/placeholder/migraci; 44 cílených Node a izolované desktop/mobil regrese PASS. Původní payloady/Rules a moduly zachovány. Neřeší odeslané zápisy, mezizařízení ani match/tournament/league writery; ty mají samostatné riziko včetně volání z merge/promotion. 10f1/10f2/10f3 nejsou zahájeny. Návrat revertem celého PR v novém vydání bez datové migrace. Podrobnosti v aktuální REVIZE.md/PROJECT_CONTEXT.md; historická D1–D5 tabulka níže zůstává původním auditem.
+
 # Aktuální doplnění 3. 12. 2026 — 10b2, kandidát v4.51.131
 
 Z main d064182 (v4.51.130) připraven jediný MatchesLoadController pro původní load/read orchestrace. App vlastní data a doménové/efektové adaptéry, controller generační single-flight a pořadí celé operace, repository stále pouze transport. Stará těla odstraněna bez fallbacku. Cílené D4, přesná baseline posloupnost a desktop/mobil/reload PASS; Auth/Rules pouze mockované. Návrat revertem celého PR v dalším vydání bez změny dat. PR #55 nedotčený, 10c a další práce nezahájeny. Starší záznamy níže jsou historické.

@@ -1,3 +1,9 @@
+# Kandidát v4.51.140 — oprava profilových závodů D1/D2 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.140**, připravený kandidát, nenasazeno. Základ origin/main **5a256e4a7cbf6c8a996f207d90e23f856760b8bb** / v4.51.139. Oprava contextu celé profilové operace, stale ACK/catch/finally/UI, placeholder cleanup a fronty migrace. Relevantní serverové payloady/endpointy/Rules a ostatní moduly zachovány. [Rozsah a omezení](REVIZE.md) jsou uvedeny v aktuální revizi a PROJECT_CONTEXT.md; starší kandidátní záznamy níže jsou historie.
+
+Ověření: 44 cílených Node PASS; reprodukce 4 původních vad na baseline a kandidát PASS. Profilový browser1440/390, Players reader baseline/kandidát, challenges reader/actions desktop/mobil a mock Auth recovery manuálně/automaticky PASS. Celá produkční Node sada 586 PASS / 0 FAIL / 3 SKIP; release gate PASS. Experimentální 28 PASS / 2 nezměněné FAIL (chybné odpojení během neznámé identity; zbytkové UID opravňuje v experimentálním core). Živé Auth/Rules a fyzické telefony neověřeny. Historický audit žurnálu není aktuální akceptační sada. Match/tournament/league writery mají samostatné neopravené riziko; žádná záruka atomického profilového merge přes tyto větve. 10f nezahájena, návrat revertem bez migrace.
+
 # Kandidát v4.51.139 — Active Match Persistence / 10e2 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.139**, kandidát; nenasazeno. Základ origin/main f233e4b (v4.51.138). Jediná LocalPersistenceRepository nově obsluhuje všech šest klíčů; 16 přepojených aktivních operací. D5, pořadí zápisů, recovery/limit12, JSON a starých šest metod beze změny. Explicitní sedm raw metod, lazy lookup a synchronní propagace chyb.
