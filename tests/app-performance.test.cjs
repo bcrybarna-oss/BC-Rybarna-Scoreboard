@@ -27,7 +27,8 @@ function cloudContext(quota=true,domainMode=false){
  if(cloudSource.includes('window.CloudRefresh.create')){
    c.cloudAuthenticated=true;c.cloudUid='unit-session';c.CLOUD_POLL_MS=2500;c.cloudAutoSync=null;c.ownReportsSync=null;c.adminReportsSync=null;
    c.document.addEventListener=()=>{};c.document.removeEventListener=()=>{};
-   c.window={addEventListener(){},removeEventListener(){},CloudRefresh:{create:options=>require('../assets/js/cloud-refresh.js').create({...options,clock:{setInterval:()=>1,clearInterval(){},setTimeout:()=>2,clearTimeout(){}}})}};
+   require('./helpers/app-data-reader.cjs').install(c,cloudSource);
+   c.window={...c.window,addEventListener(){},removeEventListener(){},CloudRefresh:{create:options=>require('../assets/js/cloud-refresh.js').create({...options,clock:{setInterval:()=>1,clearInterval(){},setTimeout:()=>2,clearTimeout(){}}})}};
    const a=cloudSource.indexOf('  // Session-owned /appData auto-refresh.'),b=cloudSource.indexOf('  // Secure-list refresh',a);vm.runInContext(cloudSource.slice(a,b),c);c.startCloudAutoSync();
  }else{const a=cloudSource.indexOf('  async function pollCloudData('),b=cloudSource.indexOf('  function startCloudAutoSync()',a);vm.runInContext(cloudSource.slice(a,b),c);}
  return {c,saved,counts:()=>({writes,backups,renders,fcReads,seriesReads})};
@@ -50,4 +51,4 @@ test('concurrent match refreshes share one read, retry after failure and never a
  const retry=c.loadSecureMatches();await new Promise(r=>setImmediate(r));resolve({ok:true,json:async()=>({fresh:{id:'fresh'}})});await retry;assert.equal(c.data.matches[0].id,'fresh');assert.equal(calls,4);
 });
 
-test('domain refresh adapters run even when the legacy root is absent or unchanged',async()=>{const {c,counts}=cloudContext(false,true);c.fetch=async()=>({ok:true,json:async()=>null});await c.pollCloudData();await c.pollCloudData();assert.equal(counts().fcReads,2);assert.equal(counts().seriesReads,2);assert.equal(counts().renders,0);assert.equal(c.cloudAutoSync.snapshot().pending,false);});
+test('domain refresh adapters run even when the legacy root is absent or unchanged',async()=>{const {c,counts}=cloudContext(false,true);c.fetch=async()=>({ok:true,json:async()=>null});await c.pollCloudData();await c.pollCloudData();assert.equal(counts().fcReads,2);assert.equal(counts().seriesReads,2);c.document.hidden=true;await c.pollCloudData();c.document.hidden=false;c.cloudSyncInProgress=true;await c.pollCloudData();c.cloudSyncInProgress=false;c.ensureCloudToken=async()=>false;await c.pollCloudData();assert.equal(counts().seriesReads,2);assert.equal(counts().fcReads,2);assert.equal(counts().renders,0);assert.equal(c.cloudAutoSync.snapshot().pending,false);});

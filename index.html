@@ -1070,22 +1070,23 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.134"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.134"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.135"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.135"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.134"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.134"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.134"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.134"></script>
-<script src="assets/js/online-presence.js?v=4.51.134"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.134"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.134"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.134"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.134"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.134"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.134"></script>
-<script src="assets/js/match-challenges.js?v=4.51.134"></script>
-<script src="assets/js/notification-center.js?v=4.51.134"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.135"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.135"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.135"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.135"></script>
+<script src="assets/js/online-presence.js?v=4.51.135"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.135"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.135"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.135"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.135"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.135"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.135"></script>
+<script src="assets/js/match-challenges.js?v=4.51.135"></script>
+<script src="assets/js/notification-center.js?v=4.51.135"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.135"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3201,7 +3202,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.134</small>
+        <small class="modern-brand-version">v4.51.135</small>
       </div>
     </div>
     <div class="nav">
@@ -3820,7 +3821,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.134</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.135</div>
         </div>
       </div>
     </div>
@@ -6598,7 +6599,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.134</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.135</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7753,7 +7754,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.134',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.135',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -9374,6 +9375,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return FIREBASE_DB+'/'+path+'.json?auth='+encodeURIComponent(cloudIdToken);
   }
 
+  const secureAppDataReader=window.AppDataReadRepository.create({
+    url:()=>cloudUrl('appData'),now:()=>Date.now(),fetch:(...args)=>fetch(...args)
+  });
+
   async function uploadCloudData(){
     if(SERIES_AUTHORITY_ENABLED)return false; // Domain writers alone can confirm their own saves.
     if(cloudSyncInProgress) return;
@@ -9385,9 +9390,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     try{
       // Nejdřív vždy přečteme cloud a sloučíme ho s lokálními daty.
       // Tím zařízení nemůže vymazat zápasy/hráče, které samo lokálně nezná.
-      const gr=await fetch(cloudUrl('appData')+'&t='+Date.now(),{cache:'no-store',headers:{'X-Firebase-ETag':'true'}});
-      if(!gr.ok)throw Error('CLOUD_READ_'+gr.status);
-      const remote=await gr.json(),etag=gr.headers.get('ETag');
+      const {value:remote,etag}=await secureAppDataReader.read({timestamp:true,withEtag:true});
       if(!etag)throw Error('CLOUD_ETAG_MISSING');
       const remoteTs=Number(remote?.updatedAt||0);
       // FC writes have their own expected-config check. Generic sync never publishes a stale FC copy.
@@ -9455,8 +9458,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     authorize:request=>ensureCloudToken(request),
     hidden:()=>document.hidden,
     blocked:()=>cloudSyncInProgress||cloudApplyingRemote,
-    fetch:(...args)=>{if(SERIES_AUTHORITY_ENABLED){refreshSecureSeriesView();refreshSecureFederalConfig();}return fetch(...args);},
-    url:()=>cloudUrl('appData')+'&t='+Date.now(),
+    read:request=>secureAppDataReader.read({timestamp:true,...request,beforeFetch:()=>{if(SERIES_AUTHORITY_ENABLED){refreshSecureSeriesView();refreshSecureFederalConfig();}}}),
     localRevision:localCloudTimestamp,
     intervalMs:CLOUD_POLL_MS,initialDelayMs:700,
     visibilityTarget:document,pageTarget:window,
@@ -9504,9 +9506,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     if(!await ensureCloudToken()) return false;
     setCloudStatus('SYNC…',true);
 
-    const r=await fetch(cloudUrl('appData')+'&t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('CLOUD_READ_'+r.status);
-    const cloud=await r.json();
+    const {value:cloud}=await secureAppDataReader.read({timestamp:true});
 
     // Prázdný globální cloud smí inicializovat pouze systémový administrátor.
     // Běžný hráč nesmí vytvořit/přepsat společnou /appData větev.
@@ -10618,9 +10618,8 @@ $('useClock').addEventListener('change',e=>$('clockSettings').classList.toggle('
     if(!currentUserIsSystemAdmin()||!await ensureCloudToken())throw Error('Nemáš oprávnění uložit Federal Cup.');
     if(federalConfigFingerprint(next)===federalConfigFingerprint(expected))return normalizeFederalConfig(expected,data.players);
     if(federalConfigFingerprint(data.federalCup2026)!==federalConfigFingerprint(expected))throw Error('Konflikt Federal Cupu: konfigurace se změnila. Obnov soupisku a zadej úpravu znovu.');
-    const url=cloudUrl('appData'),read=await fetch(url,{cache:'no-store',headers:{'X-Firebase-ETag':'true'}});
-    if(!read.ok)throw Error('Konfiguraci nelze načíst; nic nebylo přepsáno.');
-    const remote=await read.json(),etag=read.headers.get('ETag');
+    const url=cloudUrl('appData');
+    const {value:remote,etag}=await secureAppDataReader.read({url,withEtag:true,httpError:()=>Error('Konfiguraci nelze načíst; nic nebylo přepsáno.')});
     if(!etag)throw Error('Chybí ETag konfigurace; nic nebylo přepsáno.');
     if(federalConfigFingerprint(remote?.data?.federalCup2026)!==federalConfigFingerprint(expected))throw Error('Konflikt Federal Cupu: server obsahuje jinou konfiguraci. Obnov soupisku a zadej úpravu znovu.');
     const saved=normalizeFederalConfig(next,data.players);saved.updatedAt=Date.now();
@@ -30983,7 +30982,7 @@ function renderStats(){
   $('fc26Refresh')?.addEventListener('click',async function(){
     const scope=JSON.stringify(secureSeriesIdentity()),current=()=>!SERIES_AUTHORITY_ENABLED||scope===JSON.stringify(secureSeriesIdentity());
     try{
-      if(SERIES_AUTHORITY_ENABLED){await loadSecureFederalConfig();await loadSecureMatches();}else if(cloudAuthenticated){const r=await fetch(cloudUrl('appData'),{cache:'no-store'});if(!r.ok)throw Error('Obnovení konfigurace selhalo.');const remote=await r.json();data.federalCup2026=normalizeFederalConfig(remote?.data?.federalCup2026,data.players);await loadSecureMatches();}
+      if(SERIES_AUTHORITY_ENABLED){await loadSecureFederalConfig();await loadSecureMatches();}else if(cloudAuthenticated){const {value:remote}=await secureAppDataReader.read({httpError:()=>Error('Obnovení konfigurace selhalo.')});data.federalCup2026=normalizeFederalConfig(remote?.data?.federalCup2026,data.players);await loadSecureMatches();}
       if(!current())return;document.querySelectorAll('.fc26-roster-player').forEach(input=>{delete input.dataset.dirty;delete input.dataset.newParticipant;});federalRosterDraftBase=null;render();toast('Federal Cup obnoven.');
     }catch(e){if(current())toast(e.message);}
   });

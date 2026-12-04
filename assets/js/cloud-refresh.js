@@ -46,10 +46,9 @@
       pending=job;
       job.promise=Promise.resolve().then(async()=>{
         if(!current(job)||!await options.authorize({signal:job.controller.signal,current:()=>current(job)})||!current(job))return;
-        const response=await options.fetch(options.url(),{cache:'no-store',signal:job.controller.signal});
+        const result=await options.read({signal:job.controller.signal,current:()=>current(job)});
         if(!current(job))return;
-        if(!response.ok)throw new Error('CLOUD_READ_'+response.status);
-        const cloud=await response.json();
+        const cloud=result.value;
         if(!current(job)||!cloud||!cloud.data)return;
         const revision=Number(cloud.updatedAt||0);
         if(revision>options.localRevision()+500)options.apply(cloud,revision);
