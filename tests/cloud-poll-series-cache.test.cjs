@@ -12,7 +12,7 @@ function harness(html=source){
   syncSecureSeriesIdentity(){},secureSeriesIdentity:()=>({uid:'A'}),secureSeriesRepository:{readAll:async()=>list},
   window:{TournamentSeriesRepository:{canonical:x=>x}},renderSeriesList(){},renderTournamentSeriesSelect(){},renderResultsSeries(){},
   localStorage:{setItem(key,value){writes.push({key,value});if(failure)throw failure;}}};
- vm.createContext(c);vm.runInContext((html.includes('function persistSecureSeriesCache')?'let seriesCacheUnavailable=false;\n'+topFunction(html,'persistSecureSeriesCache')+'\n':'')+topFunction(html,'loadSecureSeries'),c);
+ vm.createContext(c);require('./helpers/local-persistence.cjs').install(c,source);vm.runInContext((html.includes('function persistSecureSeriesCache')?'let seriesCacheUnavailable=false;\n'+topFunction(html,'persistSecureSeriesCache')+'\n':'')+topFunction(html,'loadSecureSeries'),c);
  return {c,nodes,messages,writes,set failure(x){failure=x},set list(x){list=x}};
 }
 test('unchanged series: baseline repeats 24 cache writes; candidate writes once and preserves full data',async()=>{
@@ -31,8 +31,8 @@ test('production polling: 24 -> 2 steady reads/minute; initial/manual refresh an
  async function count(interval){let callback,initial,reads=0;const c=create(require('./helpers/app-data-reader.cjs').pollOptions({clock:{setInterval(fn){callback=fn;return 1},setTimeout(fn){initial=fn;return 2},clearInterval(){},clearTimeout(){}},identity:()=> 'A',authorize:async()=>true,hidden:()=>false,blocked:()=>false,fetch:async()=>{reads++;return {ok:true,json:async()=>null}},url:()=>'/appData',intervalMs:interval,initialDelayMs:700,error(e){throw e}}));c.start();initial();await c.refresh();assert.equal(reads,1);for(let t=interval;t<=60000;t+=interval){callback();await c.refresh();}const steady=reads-1;await c.refresh();assert.equal(reads,steady+2);c.dispose();assert.equal(c.snapshot().intervals,0);return steady;}
  assert.equal(await count(2500),24);assert.equal(await count(ms),2);
 });
-test('Livescore, active-match backup and FC archive cadence are byte-identical to baseline',()=>{
- for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow'])assert.equal(topFunction(source,name),baseline.functions[name],name);
+test('Livescore, active-match backup and FC cadence retain baseline apart from approved raw storage delegation',()=>{
+ for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow'])assert.equal(topFunction(source,name),require('./helpers/local-persistence.cjs').expectedTransport(baseline.functions[name]),name);
  assert.match(topFunction(source,'loadSecureMatches'),/return secureMatchesLoader.load\(\)/);
  for(const marker of ['const livescoreReader=window.LivescoreReader.create({','const viewerRefresh=window.FederalViewer.create({']){const block=s=>s.slice(s.indexOf(marker),s.indexOf('\n  });',s.indexOf(marker)));assert.equal(block(source),baseline.blocks[marker]);}
  assert.match(source,/const SERIES_AUTHORITY_ENABLED=true;/);

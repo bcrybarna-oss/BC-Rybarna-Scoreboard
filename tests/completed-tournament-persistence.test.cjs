@@ -56,6 +56,9 @@ function createHarness(options={}){
     },
     Date, JSON, Number, String, Array, Error, Object,
   };
+  context.localPersistence=require('../assets/js/local-persistence-repository.js').create({
+    storage:()=>context.localStorage,keys:{data:context.DB_KEY}
+  });
   const functions=vm.runInNewContext(
     html.slice(start,end)+'\n({persistCompletedTournamentScoreCorrection,completedTournamentMatchCloudPath,tournamentScoreCorrectionError})',
     context

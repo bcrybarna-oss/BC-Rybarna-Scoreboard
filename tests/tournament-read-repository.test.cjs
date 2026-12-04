@@ -47,7 +47,7 @@ test('valid requests in both modes retain original data, unknown fields, repair 
  for(const enabled of [true,false]){const h=loader(false,enabled);h.controls.authorized=false;await assert.rejects(h.c.loadSecureTournaments(),e=>e.message==='NO_AUTH');assert.equal(h.calls.gets.length,0);assert.equal(h.calls.cache.length,0);if(enabled)assert.equal(h.c.coverage().failed,true);}
 });
 test('targeted maps/identity/normalization, coverage, writers and matches modules remain app-owned and unchanged',()=>{
- for(const name of ['readSecureTournament','loadSecureTournament','saveSecureTournament','deleteSecureTournament','seriesTournamentCoverageForIdentity','seriesHistoryNoticeHtml'])assert.equal(topFunction(source,name),fixture.functions[name],name);
+ for(const name of ['readSecureTournament','loadSecureTournament','saveSecureTournament','deleteSecureTournament','seriesTournamentCoverageForIdentity','seriesHistoryNoticeHtml'])assert.equal(topFunction(source,name),require('./helpers/local-persistence.cjs').expectedTransport(fixture.functions[name]),name);
  const request=topFunction(source,'secureTournamentRequest').replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",'');assert.equal(request,fixture.functions.secureTournamentRequest);
  assert.equal((source.match(/TournamentReadRepository.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/tournament-read-repository.js')<source.indexOf('const secureTournamentReader='));
  const repo=fs.readFileSync('assets/js/tournament-read-repository.js','utf8');assert.doesNotMatch(repo,/localStorage|setTimeout|setInterval|\bPUT\b|\bPATCH\b|\bDELETE\b|data\.|render/);
