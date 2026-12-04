@@ -4,6 +4,9 @@ Aktuální verze: **v4.51.138**, kandidát; nenasazeno. Základ origin/main 7c04
 
 154 cílených Node PASS; release gate PASS; baseline/candidate přesná transportní a efektová parita, data→revision pořadí a rozdílné saveData/cloud failure chování ověřeno. Cache browser 1440/390/320 a recovery 1280/390 PASS včetně skutečného reloadu 14.1 opening flag. Živé Auth/Rules a fyzická zařízení neověřeny, experimentální sada neopakována. Bez produkčních operací, merge/deploymentu. 10e2/10f nezahájeny.
 
+
+Doplnění PR #89: třířádková instalace skutečné repository do completed-tournament-persistence harnessu. Samostatný test 6 PASS; produkční Node 537 PASS / 0 FAIL / 3 SKIP na izolované LF kopii totožné s Git HEAD. Windows CRLF password-reset extractor má samostatné lokální omezení. Produkční kód nezměněn, release gate PASS.
+
 # Kandidát v4.51.137 — samostatná oprava D5 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.137**, kandidát; nenasazeno. Základ origin/main 10ce2ed (v4.51.136). Jedna lokální funkce loadDeviceActiveMatches zachovává načtenou v2 mapu při chybě volitelného legacy čtení nebo následného zápisu. Žádné nové storage/recovery/cloud chování mimo tuto opravu, formát a klíče beze změny.
