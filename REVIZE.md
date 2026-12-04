@@ -1,3 +1,11 @@
+## Dominik – oprava D5: zachování načtené mapy při chybě storage (v4.51.137)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: Pouze loadDeviceActiveMatches odděluje chyby volitelného legacy get/parse a následného read-time setItem od úspěšně načtené v2 mapy. Při quota/denied vrací celou mapu v paměti, pokus o persistenci migrace zachován. Selhání hlavního get/parse nadále vrací původní fallback. Formát/klíče, legacy podmínka/přednost v2, get/save/remove/recovery/12 kopií, identity a sportovní pravidla nezměněny. Nejde o 10e.
+Testy: Baseline aktuálního main 10ce2ed izolovaně reprodukuje D5 (0 vrácených / 1 stále na disku); kandidát zachovává kompletní mapu při QuotaExceededError/SecurityError i volitelném legacy read selhání. 44 cílených Node PASS (6 D5, 6 produkční recovery, 32 players/hash regresí). Platný zápis a JSON/migrace shodné s baseline; invalid main fallback zachován; skutečné getDeviceActiveMatch/activeLiveMatches vrací uložené důkazy i při quota. Browser production-recovery desktop 1280 a mobil 390 PASS včetně v2-only quota/denied, seznamu POKRAČOVAT, reloadu, owner A/B, skóre/UNDO a pozastavených hodin. production-recovery-auth-browser 390 PASS manual/automatic Auth flow s mock endpointy, zachování settings/evidence, bez automatického vstupu do zápasu, offline kontrakt. Release gate PASS. Celý historický audit D1–D5 a experimentální sada nespouštěny.
+Nasazení: Kandidát v4.51.137 z origin/main 10ce2ed / v4.51.136. Bez produkční Firebase a změn skutečného localStorage uživatelů; browserové save/heartbeat běží pouze proti mockům. Bez merge/deploymentu; 10e1/10e2 nezahájeny.
+Omezení: D5 neřeší kapacitu storage ani nepotvrzuje trvalé uložení nových změn, pokud setItem selže. Použitelná načtená/migrovaná data v RAM nejsou nová disková záloha. Hlavní get/parse fallback a vlastní legacy pointer getter zůstávají původní. Živé Auth/Rules ani fyzická zařízení neověřeny. Návrat revertem opravy v novém vydání bez datové migrace.
+
 ## Dominik – AppDataSyncController, etapa 10d2 (v4.51.136)
 Zadavatel: Dominik
 Datum: 4. 12. 2026

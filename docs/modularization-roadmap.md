@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — D5 připravena samostatně před 10e, v4.51.137
+
+10d2 sloučena v main 10ce2ed / v4.51.136. D5 izolovaně reprodukována na aktuálním main a opravena odděleným zachycením legacy read a read-time write; úspěšně načtená v2 mapa se neztratí při quota/denied. 44 cílených Node a recovery desktop/mobil + Auth mock mobile PASS. Bez změny klíčů/recovery, bez nového modulu nebo cloudových operací; trvalé uložení nových změn při plném storage se neslibuje. Připraveno k PR, nesloučeno/nenasazeno. 10e1/10e2 nezahájeny.
+
 ## Aktualizace 4. 12. 2026 — 10d2 připravena, v4.51.136
 
 10d1 sloučena v main 54a83c3 / v4.51.135. Samostatná 10d2 odděluje upload/initial/poll apply do jediné AppDataSyncController; původní těla odstraněna, explicitní efekty/domény a jediné flags zůstávají v app. Read repository i CloudRefresh lifecycle/30000/700/+500 zachovány. 41 cílených Node a cloud lifecycle + desktop/mobil cache/reload browser PASS. Legacy slabší session hranice uploadu reprodukována shodně na baseline a kandidátu; neřešena v přesunu. Bez živých Auth/Rules a produkčních operací; připraveno k PR, nesloučeno/nenasazeno. Návrat revertem bez migrace. 10e/10f ani další etapa nezahájena.
