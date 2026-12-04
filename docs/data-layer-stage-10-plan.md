@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — 10f1 připravena, kandidát v4.51.141
+
+Z main74433a5/140 oddělen jediný stateless PlayersWriteRepository: běžný profilový write a raw připravený PUT výzev, jedna instance a jeden HTTP sender. D1/D2 context, workflow, publikace a jinodoménové transporty beze změny. 85 cílených Node a baseline/candidate browser1440/1280/390 PASS; kompletní produkční sada627/0/3 a release gate, finální CI v PR. [Inventář, hranice, první neopakovaný timeout a návrat](players-write-repository-stage-10f1.md). 10f2/10f3 nezahájeny; jejich samostatné identity/protokolové riziko neuzavřeno. Bez merge/deploymentu/produkce, návrat revertem bez migrace.
+
 ## Aktualizace 4. 12. 2026 — samostatná oprava D1/D2, kandidát v4.51.140
 
 Po sloučení 10e2 (main5a256e4/139) opravena platnost profilové operace i přímo navazující fronty/catch/finally/UI. Čtyři reproduktory baseline prokazují vady, kandidát chrání request/publikaci/placeholder/migraci; 44 cílených Node a izolované desktop/mobil regrese PASS. Původní payloady/Rules a moduly zachovány. Neřeší odeslané zápisy, mezizařízení ani match/tournament/league writery; ty mají samostatné riziko včetně volání z merge/promotion. 10f1/10f2/10f3 nejsou zahájeny. Návrat revertem celého PR v novém vydání bez datové migrace. Podrobnosti v aktuální REVIZE.md/PROJECT_CONTEXT.md; historická D1–D5 tabulka níže zůstává původním auditem.

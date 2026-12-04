@@ -30,6 +30,7 @@ function serve(route,transform,cloudTransform){
   if(url.pathname==='/assets/js/tournament-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/tournament-read-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/matches-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/matches-read-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/players-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/players-read-repository.js'),'utf8')});
+  if(url.pathname==='/assets/js/players-write-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/players-write-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/match-challenges.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/match-challenges.js'),'utf8')});
   if(url.pathname==='/assets/js/notification-center.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/notification-center.js'),'utf8')});
   if(url.pathname==='/assets/js/livescore-renderer.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/livescore-renderer.js'),'utf8')});

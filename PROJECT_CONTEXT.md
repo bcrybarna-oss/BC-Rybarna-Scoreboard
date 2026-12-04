@@ -1,3 +1,9 @@
+# PlayersWriteRepository — kandidát v4.51.141 / 10f1
+
+Jedna app-owned stateless instance securePlayersWriter za securePlayersReader, oba před bootstrapem. Explicitní authorize/url/fetch/beginWrite; modul nemá vlastní identity stav, data.players, DOM ani storage. securePlayerRequest u mutací deleguje write: původní serializace před Auth, generační check před credential URL a po ACK/JSON, původní chyby a finally/release. Pouze by-id GET zůstává v index.html. save/delete, playerOperationContext, placeholder/migrace/admin/onboarding a D1/D2 pokračování jsou zdrojově beze změny.
+
+Druhá existující cesta je PUT profilu z výzev. Jeho doménový controller stále autorizuje a vlastní bariéru, serializaci i ACK/unknown; aplikační adaptér provede původní current check a serializaci z dat, writePrepared přesune pouze markSent a raw fetch. Neprovádí nové await/Auth/decode/bariéru ani zpětné odvozování výsledku. Jediný HTTP sender sdílený dvěma přesně odlišenými kontrakty. /users, /profileClaims a další datové domény nepřesunuty. [Inventář a důkazy](docs/players-write-repository-stage-10f1.md). Dřívější bezpečnostní omezení140 nadále platí; nejde o další bezpečnostní opravu nebo 10f2.
+
 # Profilové operace D1/D2 — kandidát v4.51.140
 
 Nejde o přesun writerů do 10f. V index.html je jeden explicitně předávaný playerOperationContext: úplná secureSeriesIdentity včetně cloudSessionGeneration, sticky current/check. securePlayerRequest zachytí JSON před autorizací, předá context ensureCloudToken, sestaví credential URL až po kontrole, znovu ověří ACK/JSON a u mutací vlastní existující PlayersReadRepository.beginWrite/release. Chybový kód nové zneplatněné operace PLAYER_SESSION_CHANGED; serverWriteConfirmed=true označuje přímo přijatý úspěšný write response, nikoli rollback. NO_AUTH, PLAYER_SECURE_status a decode/network chyby platné relace zachovány.
