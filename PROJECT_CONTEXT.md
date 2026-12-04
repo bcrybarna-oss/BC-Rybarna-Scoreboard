@@ -1,3 +1,7 @@
+# D5 — kandidát v4.51.137, samostatná oprava před 10e
+
+loadDeviceActiveMatches zachovává původní hlavní read/parse fallback. Uvnitř úspěšné větve zachytí samostatně volitelný legacy get/parse a samostatně read-time setItem; selhání těchto kroků nemůže zahodit už načtenou v2 mapu. Původní pokus o persistenci se provede i pro nezměněnou mapu. Legacy id/!endedAt a v2 přednost shodného ID, struktura mapy a všechny klíče se nemění. Žádné mazání, normalizace, cloudový fallback ani nový engine; get/save/remove/recovery a ochrany vlastníka zůstávají původní. Úspěšný návrat mapy neznamená úspěch její persistence a D5 není opravou nedostatku kapacity. Historická baseline funkce/hash zůstává samostatnou fixture, kandidátní hash je výslovně schválenou výjimkou v existujícím 10a guardu. 10e se tímto nezahajuje. Návrat revertem v novém vydání bez změny dat.
+
 # AppDataSyncController — kandidát v4.51.136 / 10d2
 
 assets/js/app-data-sync-controller.js se načítá před jedinou appDataSync instancí. create(explicitní adaptéry) → upload(), initialMerge(), synchronní applyPoll(cloud,cloudTs). Controller vlastní rozhodování, původní clone/projekce, pořadí GET/ETag→FC adopt→backup→merge/cache→conditional write→timestamp/status a catch/finally. Aplikace vlastní model/publish, FC normalizaci, mergeDataObjects, local persistence/runtimeRev, permissions/Auth, status/render a write(payload,etag) s původním fetch PUT a chybou CLOUD_WRITE_status. syncBusy/setSyncBusy a setApplying odkazují na jediné původní cloudSyncInProgress/cloudApplyingRemote, žádné kopie v controlleru.

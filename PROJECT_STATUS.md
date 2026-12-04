@@ -1,3 +1,9 @@
+# Kandidát v4.51.137 — samostatná oprava D5 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.137**, kandidát; nenasazeno. Základ origin/main 10ce2ed (v4.51.136). Jedna lokální funkce loadDeviceActiveMatches zachovává načtenou v2 mapu při chybě volitelného legacy čtení nebo následného zápisu. Žádné nové storage/recovery/cloud chování mimo tuto opravu, formát a klíče beze změny.
+
+Baseline D5 reprodukována, kandidát opraven. 44 cílených Node PASS; release gate PASS; recovery browser 1280/390 a Auth mock manual/automatic 390 PASS, včetně explicitního obnovení, seznamu POKRAČOVAT a quota/denied. Živé Auth/Rules a fyzická zařízení neověřeny. Nedostupné storage nadále nezaručuje uložení nových změn. Bez produkčních operací, merge/deploymentu. 10e1/10e2 nezahájeny.
+
 # Kandidát v4.51.136 — AppDataSyncController / 10d2 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.136**, kandidát; nenasazeno. Základ origin/main 54a83c3 (v4.51.135). Jedna instance vlastní upload/initial/poll apply orchestrace; aplikace drží data, flags, merge/cache/revize a přímý conditional PUT. Read repository a CloudRefresh lifecycle/polling nezměněny.

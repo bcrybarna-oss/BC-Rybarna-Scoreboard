@@ -1,0 +1,6 @@
+{
+  "ref": "10ce2ed1af66597d193526dc139a767eeca55999",
+  "sha256": "308ed16080fcb016cd93fd5b3fae55b0e536e378b0eda18d095c4832ea8dea99",
+  "source": "  function loadDeviceActiveMatches(){\n    try{\n      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCHES_KEY);\n      const parsed=raw ? JSON.parse(raw) : {};\n      const map=(parsed && typeof parsed==='object' && !Array.isArray(parsed)) ? parsed : {};\n\n      // Migrace starší verze, která uměla držet jen jeden rozehraný zápas.\n      const legacyRaw=localStorage.getItem(LOCAL_ACTIVE_MATCH_KEY);\n      if(legacyRaw){\n        try{\n          const legacy=JSON.parse(legacyRaw);\n          if(legacy?.id && !legacy.endedAt && !map[legacy.id])map[legacy.id]=legacy;\n        }catch(e){}\n      }\n\n      localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));\n      return map;\n    }catch(e){return {};}\n  }",
+  "d5Sha256": "155ca022120e003590f1f593b0bb31bb638e14b00bd27bb4bd5f1093ae7486b4"
+}

@@ -1070,24 +1070,24 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.136"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.136"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.137"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.137"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.136"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.136"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.136"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.136"></script>
-<script src="assets/js/online-presence.js?v=4.51.136"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.136"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.136"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.136"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.136"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.136"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.136"></script>
-<script src="assets/js/match-challenges.js?v=4.51.136"></script>
-<script src="assets/js/notification-center.js?v=4.51.136"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.136"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.136"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.137"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.137"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.137"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.137"></script>
+<script src="assets/js/online-presence.js?v=4.51.137"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.137"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.137"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.137"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.137"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.137"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.137"></script>
+<script src="assets/js/match-challenges.js?v=4.51.137"></script>
+<script src="assets/js/notification-center.js?v=4.51.137"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.137"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.137"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3203,7 +3203,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.136</small>
+        <small class="modern-brand-version">v4.51.137</small>
       </div>
     </div>
     <div class="nav">
@@ -3822,7 +3822,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.136</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.137</div>
         </div>
       </div>
     </div>
@@ -6600,7 +6600,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.136</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.137</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6827,15 +6827,15 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       const map=(parsed && typeof parsed==='object' && !Array.isArray(parsed)) ? parsed : {};
 
       // Migrace starší verze, která uměla držet jen jeden rozehraný zápas.
-      const legacyRaw=localStorage.getItem(LOCAL_ACTIVE_MATCH_KEY);
-      if(legacyRaw){
-        try{
+      try{
+        const legacyRaw=localStorage.getItem(LOCAL_ACTIVE_MATCH_KEY);
+        if(legacyRaw){
           const legacy=JSON.parse(legacyRaw);
           if(legacy?.id && !legacy.endedAt && !map[legacy.id])map[legacy.id]=legacy;
-        }catch(e){}
-      }
+        }
+      }catch(e){}
 
-      localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));
+      try{localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));}catch(e){}
       return map;
     }catch(e){return {};}
   }
@@ -7755,7 +7755,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.136',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.137',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
