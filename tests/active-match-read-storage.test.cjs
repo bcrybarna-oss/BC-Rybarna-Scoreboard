@@ -5,7 +5,7 @@ assert.equal(crypto.createHash('sha256').update(baseline.source).digest('hex'),b
 const a=fixture({id:'a'}),b=fixture({id:'b',localUpdatedAt:'2026-10-20T11:00:00Z'}),map={a,b};
 function read(old=false,{raw=JSON.stringify(map),legacy=null,setError=null,legacyError=false,mainError=false}={}){
  const disk=new Map([['map',raw],['legacy',legacy]]),writes=[],gets=[],c={LOCAL_ACTIVE_MATCHES_KEY:'map',LOCAL_ACTIVE_MATCH_KEY:'legacy',localStorage:{getItem:key=>{gets.push(key);if(key==='map'&&mainError||key==='legacy'&&legacyError)throw Error('SecurityError');return disk.get(key)||null;},setItem:(key,value)=>{writes.push({key,value});if(setError)throw Object.assign(Error(setError),{name:setError});disk.set(key,value);},removeItem(){throw Error('No automatic deletion');}},fetch(){throw Error('No network allowed');}};
- vm.createContext(c);vm.runInContext(old?baseline.source:topFunction(source,'loadDeviceActiveMatches'),c);return {result:clone(c.loadDeviceActiveMatches()),disk,writes,gets};
+ vm.createContext(c);require('./helpers/local-persistence.cjs').install(c,source);vm.runInContext(old?baseline.source:topFunction(source,'loadDeviceActiveMatches'),c);return {result:clone(c.loadDeviceActiveMatches()),disk,writes,gets};
 }
 test('isolated D5 on merged main returns empty despite readable disk; candidate preserves complete v2 for quota/denied',()=>{
  for(const name of ['QuotaExceededError','SecurityError']){const before=read(true,{setError:name}),after=read(false,{setError:name});assert.deepEqual(before.result,{});assert.deepEqual(after.result,map);assert.deepEqual([...after.disk],[...before.disk]);assert.deepEqual(after.writes,before.writes);assert.deepEqual(after.gets,before.gets);}

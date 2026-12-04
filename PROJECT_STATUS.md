@@ -1,3 +1,9 @@
+# Kandidát v4.51.139 — Active Match Persistence / 10e2 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.139**, kandidát; nenasazeno. Základ origin/main f233e4b (v4.51.138). Jediná LocalPersistenceRepository nově obsluhuje všech šest klíčů; 16 přepojených aktivních operací. D5, pořadí zápisů, recovery/limit12, JSON a starých šest metod beze změny. Explicitní sedm raw metod, lazy lookup a synchronní propagace chyb.
+
+81 cílených Node PASS; baseline/candidate parita a partial-write případy ověřeny, recovery browser1280/390 PASS včetně nedohraného seznamu, dvou zápasů a 14.1. Kompletní produkční Node 542 PASS / 0 FAIL / 3 SKIP; Auth mock desktop/mobil a release gate PASS. Neatomické multi-key zápisy a quota/denied rizika zůstávají. Bez živých Auth/Rules a fyzických zařízení. Bez produkčních operací, merge/deploymentu; 10f nezahájena.
+
 # Kandidát v4.51.138 — LocalPersistenceRepository / 10e1 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.138**, kandidát; nenasazeno. Základ origin/main 7c04632 (v4.51.137). Jedna lazy repository a šest synchronních raw metod obsluhují všech 44 přímých operací hlavní DB/revize/safety backup. Serializace, normalizace, error policy, RAM revize a recovery zůstávají aplikaci. D5, aktivní match klíče a historicalDraftKey beze změny.
