@@ -1,3 +1,14 @@
+## Dominik – Active Match Persistence, etapa 10e2 (v4.51.139)
+Zadavatel: Dominik
+Datum: 4. 12. 2026
+Změny: Existující jediná LocalPersistenceRepository rozšířena o read/write ActivePointerRaw, removeActivePointer, read/write ActiveMatchesRaw a read/write ActiveRecoveryRaw. Všech 16 raw operací tří aktivních klíčů včetně dvou vnějších pointer cleanupů přepojeno; konstanty před instancí, instance před bootstrapem. Šest metod 10e1 nezměněno. D5, legacy JSON/migrace, pořadí save/remove a recovery podpis/limit12 zůstávají přesně v aplikaci. Žádné nové klíče, kopie stavu, engine, retry, rollback či síť.
+Testy: 81 cílených Node PASS (5 nových kontrakt/parita/partial-write testů proti main f233e4b, plus D5/recovery/10e1/identity/cloud/14.1 regrese). Původní návraty, pořadí/počty get/set/remove, mutace m a diskové JSON shodné včetně jednotlivých selhání. Dedupe všech čtyř částí podpisu, limit12, izolace dvou zápasů, deep copies a unknown fields ověřeny. Browser recovery desktop1280/mobil390 PASS: start/save/reload, quota/denied, explicitní Continue, nedohraný přes historii, selektivní lokální odstranění, score/UNDO/paused clock a 14.1 opening flag. Manual/automatic mock Auth desktop/mobil PASS. Kompletní produkční Node 542 PASS / 0 FAIL / 3 SKIP; release gate PASS. První běh před doplněním dokumentace odhalil pouze smoke kontrolu dosud staré verze ve statusu; po doplnění PASS. Historické fixtures zachovány, hash guard povoluje jen přesnou transportní substituci. Dvě známé experimentální vady evidovány odděleně, experimentální sada neopakována a core nezměněn.
+
+Doplnění Stream CI 4. 12. 2026: historický závod sdíleného statusu, nikoli nová regrese 10e2. Při řízeném pořadí pozdní běžný PUT přepíše skutečně zobrazený konflikt; main f233e4b i kandidát mají verify GET200/another-match, disabled=false a pageErrors=[] a původní DOM wait selže. Harness nově sleduje skutečný DOM výstup konkrétního kliknutí, novou verify odpověď a dokončení tlačítka; konflikt/403/success assertions posíleny, timeouty nezměněny. Nový řízený scénář PASS na mainu + 3× kandidát; celý stream-controls simple/full/overlay/viewports/reload PASS. Produkční Node 542 PASS / 0 FAIL / 3 SKIP a release gate PASS. Produkční zdroje, verze a protokoly beze změny.
+
+Nasazení: Kandidát v4.51.139 z origin/main f233e4b / v4.51.138. Bez produkční Firebase a skutečného localStorage uživatelů; browserové save/heartbeat jen přes mocky. Bez merge/deploymentu; 10f nezahájena.
+Omezení: Víceklíčové zápisy jsou nadále neatomické. Částečně úspěšný zápis se nevrací a neopakuje; quota/denied nezaručuje nové trvalé uložení. Lokální odstranění snapshotu nemaže samostatný archivní výsledek. Živé Auth/Rules ani fyzická zařízení neověřeny. Návrat revertem celé 10e2 v novém vydání bez datové migrace.
+
 ## Dominik – LocalPersistenceRepository, etapa 10e1 (v4.51.138)
 Zadavatel: Dominik
 Datum: 4. 12. 2026

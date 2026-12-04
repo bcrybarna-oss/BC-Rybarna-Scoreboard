@@ -1070,25 +1070,25 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.138"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.138"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.139"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.139"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.138"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.138"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.138"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.138"></script>
-<script src="assets/js/online-presence.js?v=4.51.138"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.138"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.138"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.138"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.138"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.138"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.138"></script>
-<script src="assets/js/match-challenges.js?v=4.51.138"></script>
-<script src="assets/js/notification-center.js?v=4.51.138"></script>
-<script src="assets/js/local-persistence-repository.js?v=4.51.138"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.138"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.138"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.139"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.139"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.139"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.139"></script>
+<script src="assets/js/online-presence.js?v=4.51.139"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.139"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.139"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.139"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.139"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.139"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.139"></script>
+<script src="assets/js/match-challenges.js?v=4.51.139"></script>
+<script src="assets/js/notification-center.js?v=4.51.139"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.139"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.139"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.139"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3204,7 +3204,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.138</small>
+        <small class="modern-brand-version">v4.51.139</small>
       </div>
     </div>
     <div class="nav">
@@ -3823,7 +3823,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.138</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.139</div>
         </div>
       </div>
     </div>
@@ -6601,7 +6601,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.138</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.139</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6742,12 +6742,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const CLOUD_ADMIN_SESSION_REFRESH_KEY = 'bc_rybarna_admin_session_refresh_token';
   const CLOUD_ADMIN_SESSION_EMAIL_KEY = 'bc_rybarna_admin_session_email';
   const CLOUD_BACKUP_KEY = 'bc_rybarna_local_backup_v1';
-  const localPersistence=window.LocalPersistenceRepository.create({
-    storage:()=>localStorage,keys:{data:DB_KEY,revision:CLOUD_LOCAL_TS_KEY,backup:CLOUD_BACKUP_KEY}
-  });
   const LOCAL_ACTIVE_MATCH_KEY = 'bc_rybarna_device_active_match_v1';
   const LOCAL_ACTIVE_MATCHES_KEY = 'bc_rybarna_device_active_matches_v2';
   const LOCAL_ACTIVE_MATCH_RECOVERY_KEY = 'bc_rybarna_device_active_match_recovery_v1';
+  const localPersistence=window.LocalPersistenceRepository.create({
+    storage:()=>localStorage,keys:{data:DB_KEY,revision:CLOUD_LOCAL_TS_KEY,backup:CLOUD_BACKUP_KEY,activePointer:LOCAL_ACTIVE_MATCH_KEY,activeMatches:LOCAL_ACTIVE_MATCHES_KEY,activeRecovery:LOCAL_ACTIVE_MATCH_RECOVERY_KEY}
+  });
   // Pouze lokální UI filtr Livescore. Nezasahuje do cloudu, zápasů ani identity.
   const LOCAL_HIDDEN_LIVE_IDS_KEY = 'bc_rybarna_hidden_live_ids_v1';
 
@@ -6826,27 +6826,27 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function loadDeviceActiveMatches(){
     try{
-      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCHES_KEY);
+      const raw=localPersistence.readActiveMatchesRaw();
       const parsed=raw ? JSON.parse(raw) : {};
       const map=(parsed && typeof parsed==='object' && !Array.isArray(parsed)) ? parsed : {};
 
       // Migrace starší verze, která uměla držet jen jeden rozehraný zápas.
       try{
-        const legacyRaw=localStorage.getItem(LOCAL_ACTIVE_MATCH_KEY);
+        const legacyRaw=localPersistence.readActivePointerRaw();
         if(legacyRaw){
           const legacy=JSON.parse(legacyRaw);
           if(legacy?.id && !legacy.endedAt && !map[legacy.id])map[legacy.id]=legacy;
         }
       }catch(e){}
 
-      try{localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));}catch(e){}
+      try{localPersistence.writeActiveMatchesRaw(JSON.stringify(map));}catch(e){}
       return map;
     }catch(e){return {};}
   }
 
   function loadDeviceActiveMatch(){
     try{
-      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCH_KEY);
+      const raw=localPersistence.readActivePointerRaw();
       if(raw)return JSON.parse(raw);
 
       // Pokud není určen právě otevřený zápas, vezmeme naposledy upravený.
@@ -6884,7 +6884,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function loadActiveMatchRecovery(matchId){
     try{
-      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCH_RECOVERY_KEY);
+      const raw=localPersistence.readActiveRecoveryRaw();
       const all=raw?JSON.parse(raw):{};
       const arr=Array.isArray(all?.[matchId])?all[matchId]:[];
       return arr.filter(x=>x&&x.id===matchId).map(x=>JSON.parse(JSON.stringify(x)));
@@ -6894,7 +6894,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function recordActiveMatchRecoverySnapshot(m){
     if(!m||!m.id)return;
     try{
-      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCH_RECOVERY_KEY);
+      const raw=localPersistence.readActiveRecoveryRaw();
       const all=raw?JSON.parse(raw):{};
       const arr=Array.isArray(all[m.id])?all[m.id]:[];
       const copy=JSON.parse(JSON.stringify(m));
@@ -6904,18 +6904,18 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       const lastSig=last?JSON.stringify({s:last.scores,e:(last.events||[]).length,r:last.rackNumber,t:last.turn}):'';
       if(sig!==lastSig)arr.push(copy);
       all[m.id]=arr.slice(-12);
-      localStorage.setItem(LOCAL_ACTIVE_MATCH_RECOVERY_KEY,JSON.stringify(all));
+      localPersistence.writeActiveRecoveryRaw(JSON.stringify(all));
     }catch(e){}
   }
 
   function removeActiveMatchRecovery(matchId){
     if(!matchId)return;
     try{
-      const raw=localStorage.getItem(LOCAL_ACTIVE_MATCH_RECOVERY_KEY);
+      const raw=localPersistence.readActiveRecoveryRaw();
       const all=raw?JSON.parse(raw):{};
       if(all && typeof all==='object'){
         delete all[matchId];
-        localStorage.setItem(LOCAL_ACTIVE_MATCH_RECOVERY_KEY,JSON.stringify(all));
+        localPersistence.writeActiveRecoveryRaw(JSON.stringify(all));
       }
     }catch(e){}
   }
@@ -6933,7 +6933,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function saveDeviceActiveMatch(m){
     try{
       if(!m){
-        localStorage.removeItem(LOCAL_ACTIVE_MATCH_KEY);
+        localPersistence.removeActivePointer();
         return;
       }
 
@@ -6943,9 +6943,9 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
       m.localUpdatedAt=new Date().toISOString();
       recordActiveMatchRecoverySnapshot(m);
-      localStorage.setItem(LOCAL_ACTIVE_MATCH_KEY,JSON.stringify(m));
+      localPersistence.writeActivePointerRaw(JSON.stringify(m));
       map[m.id]=JSON.parse(JSON.stringify(m));
-      localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));
+      localPersistence.writeActiveMatchesRaw(JSON.stringify(map));
     }catch(e){}
   }
 
@@ -6954,10 +6954,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     try{
       const map=loadDeviceActiveMatches();
       delete map[matchId];
-      localStorage.setItem(LOCAL_ACTIVE_MATCHES_KEY,JSON.stringify(map));
+      localPersistence.writeActiveMatchesRaw(JSON.stringify(map));
 
       const current=loadDeviceActiveMatch();
-      if(current?.id===matchId)localStorage.removeItem(LOCAL_ACTIVE_MATCH_KEY);
+      if(current?.id===matchId)localPersistence.removeActivePointer();
     }catch(e){}
   }
 
@@ -7759,7 +7759,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.138',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.139',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -15221,7 +15221,7 @@ $('winnerText').textContent = match.solo14
 
       saveDeviceActiveMatch(resumable);
       // Právě otevřený ukazatel odstraníme, ale snapshot v mapě zůstane.
-      try{localStorage.removeItem(LOCAL_ACTIVE_MATCH_KEY);}catch(e){}
+      try{localPersistence.removeActivePointer();}catch(e){}
     }else{
       removeDeviceActiveMatch(finished.id);
       saveDeviceActiveMatch(null);
@@ -15687,7 +15687,7 @@ $('winnerText').textContent = match.solo14
       if(deletingCurrent){
         match=null;
         data.currentMatch=null;
-        try{localStorage.removeItem(LOCAL_ACTIVE_MATCH_KEY);}catch(e){}
+        try{localPersistence.removeActivePointer();}catch(e){}
       }
 
       try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}

@@ -44,6 +44,6 @@ test('backup strips photos only in backup; restore preserves running match, orig
 });
 test('one production instance before loadData; no direct raw operations remain for the three keys, no other persistence/resource changes',()=>{
  assert.equal((source.match(/LocalPersistenceRepository.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/local-persistence-repository.js')<source.indexOf('const localPersistence='));assert.ok(source.indexOf('const localPersistence=')<source.indexOf('let data = loadData()'));
- assert.doesNotMatch(source,/(?:window\.)?localStorage\.(?:getItem|setItem|removeItem)\((?:DB_KEY|CLOUD_LOCAL_TS_KEY|CLOUD_BACKUP_KEY)\b/);const src=fs.readFileSync('assets/js/local-persistence-repository.js','utf8');assert.doesNotMatch(src,/JSON\.|setTimeout|setInterval|addEventListener|fetch\(|localStorage|removeItem|\.catch|try\{/);
+ assert.doesNotMatch(source,/(?:window\.)?localStorage\.(?:getItem|setItem|removeItem)\((?:DB_KEY|CLOUD_LOCAL_TS_KEY|CLOUD_BACKUP_KEY)\b/);const src=fs.readFileSync('assets/js/local-persistence-repository.js','utf8');assert.doesNotMatch(src,/JSON\.|setTimeout|setInterval|addEventListener|fetch\(|localStorage|\.catch|try\{/);
  assert.match(source,/const historicalDraftKey=DB_KEY\+'_historical_structure_setup'/);
 });

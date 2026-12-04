@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — 10e2 připravena, v4.51.139
+
+10e1 sloučena v main f233e4b / v4.51.138. Jediná existující LocalPersistenceRepository rozšířena o sedm raw metod a tři aktivní klíče; všech16 operací deleguje včetně vnějších pointer cleanupů. D5/recovery/JSON/signature/limit12 a old API beze změny. 81 cílených Node a recovery1280/390 PASS; kompletní produkční Node 542 PASS / 0 FAIL / 3 SKIP, Auth mock1280/390 a release gate PASS. Víceklíčové zápisy neatomické, žádný nový protokol či garance při plném storage. Bez produkčních operací, nesloučeno/nenasazeno. Návrat revertem bez migrace; 10f nezahájena.
+
 ## Aktualizace 4. 12. 2026 — 10e1 připravena, v4.51.138
 
 D5 sloučena v main 7c04632 / v4.51.137 a zachována. Samostatná 10e1 odděluje raw DB_KEY/revision/safety backup transport do jediné lazy LocalPersistenceRepository; všech 44 přímých operací deleguje, aplikační pořadí a error/recovery politika beze změny. 154 cílených Node a cache/reload 1440/390/320 + recovery/14.1 1280/390 browser PASS. Bez živých Auth/Rules a produkčních operací; připraveno k PR, nesloučeno/nenasazeno. Kapacita storage/atomické zápisy neřešeny. Návrat revertem bez migrace. 10e2/10f ani další etapa nezahájena.
