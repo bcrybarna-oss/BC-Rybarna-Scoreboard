@@ -1070,24 +1070,25 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.137"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.137"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.138"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.138"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.137"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.137"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.137"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.137"></script>
-<script src="assets/js/online-presence.js?v=4.51.137"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.137"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.137"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.137"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.137"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.137"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.137"></script>
-<script src="assets/js/match-challenges.js?v=4.51.137"></script>
-<script src="assets/js/notification-center.js?v=4.51.137"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.137"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.137"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.138"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.138"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.138"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.138"></script>
+<script src="assets/js/online-presence.js?v=4.51.138"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.138"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.138"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.138"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.138"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.138"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.138"></script>
+<script src="assets/js/match-challenges.js?v=4.51.138"></script>
+<script src="assets/js/notification-center.js?v=4.51.138"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.138"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.138"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.138"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3203,7 +3204,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.137</small>
+        <small class="modern-brand-version">v4.51.138</small>
       </div>
     </div>
     <div class="nav">
@@ -3822,7 +3823,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.137</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.138</div>
         </div>
       </div>
     </div>
@@ -6600,7 +6601,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.137</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.138</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6741,6 +6742,9 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const CLOUD_ADMIN_SESSION_REFRESH_KEY = 'bc_rybarna_admin_session_refresh_token';
   const CLOUD_ADMIN_SESSION_EMAIL_KEY = 'bc_rybarna_admin_session_email';
   const CLOUD_BACKUP_KEY = 'bc_rybarna_local_backup_v1';
+  const localPersistence=window.LocalPersistenceRepository.create({
+    storage:()=>localStorage,keys:{data:DB_KEY,revision:CLOUD_LOCAL_TS_KEY,backup:CLOUD_BACKUP_KEY}
+  });
   const LOCAL_ACTIVE_MATCH_KEY = 'bc_rybarna_device_active_match_v1';
   const LOCAL_ACTIVE_MATCHES_KEY = 'bc_rybarna_device_active_matches_v2';
   const LOCAL_ACTIVE_MATCH_RECOVERY_KEY = 'bc_rybarna_device_active_match_recovery_v1';
@@ -7274,7 +7278,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function defaultData(){ return {players:{}, matches:[], tournaments:[], tournamentSeries:[], leagues:[], federalCup2026:defaultFederalCup2026(), deletedMatchIds:[], deletedTournamentIds:[], currentMatch:null}; }
   function loadData(){
     try{
-      const raw = window.localStorage ? window.localStorage.getItem(DB_KEY) : null;
+      const raw = window.localStorage ? localPersistence.readDataRaw() : null;
       const parsed = raw ? JSON.parse(raw) : defaultData();
       return normalizeDataObject(parsed);
     }catch(e){
@@ -7295,7 +7299,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         reason,
         data:cloneForBackup(data)
       };
-      localStorage.setItem(CLOUD_BACKUP_KEY,JSON.stringify(payload));
+      localPersistence.writeBackupRaw(JSON.stringify(payload));
     }catch(e){
       console.warn('Safety backup:',e);
     }
@@ -7525,7 +7529,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function restoreSafetyBackup(){
     if(SERIES_AUTHORITY_ENABLED){toast('Obnova celé zálohy je při nové autoritě sérií blokovaná. Vyžaduje samostatné porovnání dat.');return;}
     let raw='';
-    try{raw=localStorage.getItem(CLOUD_BACKUP_KEY)||'';}catch(e){}
+    try{raw=localPersistence.readBackupRaw()||'';}catch(e){}
     if(!raw){toast('Žádná lokální záloha zatím není k dispozici.');return;}
     let b;
     try{b=JSON.parse(raw);}catch(e){toast('Zálohu se nepodařilo načíst.');return;}
@@ -7542,8 +7546,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       data.currentMatch=null;
       match=activeBefore;
       saveDeviceActiveMatch(match);
-      localStorage.setItem(DB_KEY,JSON.stringify(data));
-      localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(Date.now()));
+      localPersistence.writeDataRaw(JSON.stringify(data));
+      localPersistence.writeRevisionRaw(String(Date.now()));
       refreshViewsAfterCloudLoad();
     }finally{
       cloudApplyingRemote=false;
@@ -7554,13 +7558,13 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function markLocalDataChanged(){
     if(cloudApplyingRemote) return;
-    try{ localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(Date.now())); }catch(e){}
+    try{ localPersistence.writeRevisionRaw(String(Date.now())); }catch(e){}
   }
 
   function saveData(){
     data.currentMatch=null;
     try{
-      if(window.localStorage) window.localStorage.setItem(DB_KEY, JSON.stringify(data));
+      if(window.localStorage) localPersistence.writeDataRaw(JSON.stringify(data));
     }catch(e){}
     markLocalDataChanged();
     scheduleCloudDataSync();
@@ -7571,7 +7575,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     data.currentMatch=null;
     saveDeviceActiveMatch(match);
     try{
-      if(window.localStorage) window.localStorage.setItem(DB_KEY, JSON.stringify(data));
+      if(window.localStorage) localPersistence.writeDataRaw(JSON.stringify(data));
     }catch(e){
       // Zápas zůstává v paměti zařízení i při omezeném localStorage.
     }
@@ -7645,7 +7649,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   // Do not persist the marker without the corresponding data: reload must retry.
   let cloudRuntimeDataTs=0;
   function localCloudTimestamp(){
-    try{return Math.max(cloudRuntimeDataTs,Number(localStorage.getItem(CLOUD_LOCAL_TS_KEY)||0));}catch(e){return cloudRuntimeDataTs;}
+    try{return Math.max(cloudRuntimeDataTs,Number(localPersistence.readRevisionRaw()||0));}catch(e){return cloudRuntimeDataTs;}
   }
 
   function writeLocalWithoutCloudSync(newData,cloudTs){
@@ -7656,8 +7660,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     saveDeviceActiveMatch(match);
     cloudRuntimeDataTs=Number(cloudTs||Date.now());
     try{
-      localStorage.setItem(DB_KEY,JSON.stringify(data));
-      localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(cloudTs||Date.now()));
+      localPersistence.writeDataRaw(JSON.stringify(data));
+      localPersistence.writeRevisionRaw(String(cloudTs||Date.now()));
     }catch(e){}
   }
 
@@ -7755,7 +7759,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.137',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.138',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8273,7 +8277,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     canRepair:t=>canManageTournament(t),
     repairWrite:(t,context)=>secureTournamentRequest(t.id,'PUT',t,context),
     repairError:e=>console.warn('Hybrid waiting-state repair save:',e),
-    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),
+    cache:()=>localPersistence.writeDataRaw(JSON.stringify(data)),
     render:()=>{if(typeof window.renderModernHome==='function')window.renderModernHome();},
     notices:()=>updateSeriesHistoryNotices(),
     renderHistory:()=>{
@@ -8301,7 +8305,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     else data.tournaments.push(copy);
     if(requestContext?.expectedEtag||tournamentCloudModels.has(tournament))tournamentCloudModels.add(copy);
 
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
     return copy;
   }
@@ -8309,7 +8313,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   async function deleteSecureTournament(tournamentId){
     await secureTournamentRequest(tournamentId,'DELETE');
     data.tournaments=(data.tournaments||[]).filter(t=>t.id!==tournamentId);
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
   }
 
@@ -8556,7 +8560,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     repair:matches=>applyKnownHistoricalMatchMetadataRepairs(matches),normalize:m=>{if(m.status==null)m.status='complete';applyEffectiveConfirmationStatus(m);},
     isAdmin:()=>currentUserIsSystemAdmin(),repairCandidates:matches=>matches.filter(m=>m?.metadataCompatibilityRepair==='MR_DOUBLES_2026_09_19'),
     repairWrite:(m,context)=>secureMatchRequest(m.id,'PUT',m,context),repairError:e=>console.warn('Historical metadata repair save:',e),
-    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),schedule:(callback,delay)=>setTimeout(callback,delay),
+    cache:()=>localPersistence.writeDataRaw(JSON.stringify(data)),schedule:(callback,delay)=>setTimeout(callback,delay),
     confirm:()=>maybeShowPendingResultConfirmation(),render:()=>{if(typeof window.renderModernHome==='function')window.renderModernHome();}
   });
   function loadSecureMatches(){return secureMatchesLoader.load();}
@@ -8569,7 +8573,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     await secureMatchRequest(copy.id,'PUT',copy);
     const i=(data.matches||[]).findIndex(m=>m.id===copy.id);
     if(i>=0)data.matches[i]=copy; else data.matches.push(copy);
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     try{renderHistory();}catch(e){}
     try{renderResultsTournaments();}catch(e){}
     try{renderResultsSeries();}catch(e){}
@@ -8584,7 +8588,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     if(!currentUserIsSystemAdmin()) throw new Error('ADMIN_ONLY');
     await secureMatchRequest(matchId,'DELETE');
     data.matches=(data.matches||[]).filter(m=>m.id!==matchId);
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
   }
 
@@ -8606,7 +8610,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     url:(path,credential)=>FIREBASE_DB+'/'+path+'.json?auth='+encodeURIComponent(credential),fetch:(...args)=>fetch(...args),
     canWrite:()=>currentUserIsSystemAdmin(),normalize:raw=>normalizeFederalConfig(raw,data.players),fingerprint:federalConfigFingerprint});
   async function loadSecureFederalConfig(){const scope=JSON.stringify(secureSeriesIdentity()),config=await secureFederalConfig.read();if(scope!==JSON.stringify(secureSeriesIdentity()))return;
-    if(federalConfigFingerprint(data.federalCup2026)!==federalConfigFingerprint(config)){data.federalCup2026=config;window.renderFederalCup2026?.();try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){toast('FC načten z cloudu; místní cache není dostupná.');}}
+    if(federalConfigFingerprint(data.federalCup2026)!==federalConfigFingerprint(config)){data.federalCup2026=config;window.renderFederalCup2026?.();try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){toast('FC načten z cloudu; místní cache není dostupná.');}}
     return config;
   }
   function refreshSecureFederalConfig(){const scope=JSON.stringify(secureSeriesIdentity());return loadSecureFederalConfig().catch(e=>{if(scope===JSON.stringify(secureSeriesIdentity())&&!['FC_BUSY','FC_SESSION_CHANGED','FC_READ_SUPERSEDED'].includes(e.code))console.warn('FC čtení:',e.code||'FC_READ_FAILED');});}
@@ -8629,7 +8633,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
   let seriesCacheUnavailable=false;
   function persistSecureSeriesCache(){
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}
     catch(error){
       let status=$('seriesCacheStatus');
       if(!status){
@@ -9173,7 +9177,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
         data.players[p.id]=p;
         adminRegisteredUsersCache[targetUid]=updatedUser;
-        try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
         closeAdminCreatePlayerForUser();
         renderPlayers();
@@ -9391,10 +9395,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     defaultFederal:()=>defaultFederalCup2026(),
     backup:reason=>saveSafetyBackup(reason),
     merge:(remote,prefer)=>mergeDataObjects(data,remote,prefer),
-    cache:()=>localStorage.setItem(DB_KEY,JSON.stringify(data)),
+    cache:()=>localPersistence.writeDataRaw(JSON.stringify(data)),
     writeLocal:(merged,revision)=>writeLocalWithoutCloudSync(merged,revision),
     localRevision:()=>localCloudTimestamp(),
-    cacheRevision:revision=>localStorage.setItem(CLOUD_LOCAL_TS_KEY,String(revision)),
+    cacheRevision:revision=>localPersistence.writeRevisionRaw(String(revision)),
     now:()=>Date.now(),
     async write(payload,etag){
       const r=await fetch(cloudUrl('appData'),{
@@ -10526,7 +10530,7 @@ $('useClock').addEventListener('change',e=>$('clockSettings').classList.toggle('
       if(federalConfigFingerprint(data.federalCup2026)!==federalConfigFingerprint(expected))throw Error('Konflikt FC: místní konfigurace se změnila.');
       try{const result=await secureFederalConfig.save(next,expected);if(scope!==JSON.stringify(secureSeriesIdentity()))throw Error('FC_SESSION_CHANGED');
         if(federalConfigFingerprint(data.federalCup2026)===federalConfigFingerprint(expected))data.federalCup2026=result.config;
-        try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){toast('FC uložen v cloudu; místní cache není dostupná.');}return result.config;
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){toast('FC uložen v cloudu; místní cache není dostupná.');}return result.config;
       }catch(e){if(scope!==JSON.stringify(secureSeriesIdentity()))throw e;
         if(['FC_WRITE_UNCERTAIN','FC_WRITE_UNCERTAIN_PENDING'].includes(e.code))federalConfigUncertainNotice();
         const messages={FC_CONFLICT:'Konflikt FC: obnov konfiguraci a rozhodni znovu.',FC_ACCESS_DENIED:'Nemáš oprávnění uložit konfiguraci FC.',FC_WRITE_UNCERTAIN:'Výsledek uložení FC není jistý. Neopakuj zápis naslepo.',FC_WRITE_UNCERTAIN_PENDING:'FC zápis je blokovaný do vlastní kontroly nejasného výsledku.'};throw Error(messages[e.code]||('Konfigurace FC nebyla potvrzena: '+(e.code||'FC_ERROR')));
@@ -10546,7 +10550,7 @@ $('useClock').addEventListener('change',e=>$('clockSettings').classList.toggle('
     // A background poll can have advanced local state while the conditional write was in flight.
     // Do not roll its newer snapshot back. No general saveData()/global upload here.
     if(federalConfigFingerprint(data.federalCup2026)===federalConfigFingerprint(expected))data.federalCup2026=saved;
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     return saved;
   }
   function ensureFederalParticipants(c){
@@ -15173,7 +15177,7 @@ $('winnerText').textContent = match.solo14
 
         // Lokální turnaj uložíme ještě před cloudem, aby výsledek nezmizel
         // ani u staršího pavouka.
-        try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
         if(!alreadyDone)await saveSecureTournament(linkedTournament,{current:fresh.current,expectedEtag:fresh.etag});
       }catch(e){
@@ -15231,7 +15235,7 @@ $('winnerText').textContent = match.solo14
     // Z obrazovky LIVE ho po ručním odchodu odstraníme; pokračovat lze z Výsledků.
     await removeLiveMatch(finished.id);
 
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     saveData();
     return true;
   }
@@ -15686,7 +15690,7 @@ $('winnerText').textContent = match.solo14
         try{localStorage.removeItem(LOCAL_ACTIVE_MATCH_KEY);}catch(e){}
       }
 
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       cloudLiveMatches=cloudLiveMatches.filter(m=>m?.id!==matchId);
 
@@ -15700,7 +15704,7 @@ $('winnerText').textContent = match.solo14
 
       // loadSecureMatches může znovu načíst starou cache jen pokud DELETE selhal.
       data.matches=(data.matches||[]).filter(m=>m?.id!==matchId);
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       renderLive();
       renderHistory();
@@ -15753,7 +15757,7 @@ $('winnerText').textContent = match.solo14
 
     // Pokud už byla plná aktivní záloha načtena v data.matches, odstraníme ji i lokálně.
     data.matches=(data.matches||[]).filter(m=>!(m?.id===matchId && ['playing','active'].includes(m.status)));
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
     try{await removeLiveMatch(matchId);}catch(e){}
     await removeActiveMatchCloudBackup(matchId);
@@ -16038,7 +16042,7 @@ $('winnerText').textContent = match.solo14
       }
 
       if(converted){
-        try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
         renderPlayers();
         renderTournament();
         renderResultsTournaments();
@@ -19133,7 +19137,7 @@ $('winnerText').textContent = match.solo14
     const index=(data.tournaments||[]).findIndex(t=>t.id===tournamentId);
     if(index>=0)data.tournaments[index]=saved;
     else data.tournaments.push(saved);
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     return saved;
   }
 
@@ -20473,7 +20477,7 @@ function renderSKOTournament(t){
     });
 
     if(changed){
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     }
     return changed;
   }
@@ -20917,7 +20921,7 @@ function renderTournamentDetail(){
     if(t.ko)ensureSKOState(t);
     const repairedOnOpen=!tournamentCloudModels.has(t)&&rebuildSKOStateFromFinishedMatches(t);
     if(repairedOnOpen){
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
       saveSecureTournament(t).catch(e=>console.error('Tournament auto-repair save:',e));
       renderTournament();
       renderResultsTournaments();
@@ -21632,7 +21636,7 @@ function renderTournamentDetail(){
   function historicalRemember(t){
     const index=(data.tournaments||[]).findIndex(x=>x.id===t.id);
     if(index<0)data.tournaments.push(t);else data.tournaments[index]=t;
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){toast('Turnaj je uložený v cloudu; místní záloha se nezdařila.');}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){toast('Turnaj je uložený v cloudu; místní záloha se nezdařila.');}
     return t;
   }
   async function historicalPersist(next,previous=null){
@@ -22936,7 +22940,7 @@ function renderTournamentDetail(){
     if(!l){
       l={id:LEAGUE_SEVER_ID,name:'POOL LIGA SEVER 2026',season:2026,teams:JSON.parse(JSON.stringify(LEAGUE_SEVER_TEAMS)),fixtures:defaultLeagueFixtures()};
       data.leagues.push(l);
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     }
     if(!Array.isArray(l.fixtures))l.fixtures=[];
     if(!l.fixtures.length)l.fixtures=defaultLeagueFixtures();
@@ -23031,7 +23035,7 @@ function renderTournamentDetail(){
         const l=ensureLeagueSever();
         if(fixtures.length)l.fixtures=fixtures;
         leagueCloudLoaded=true;
-        try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+        try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
         if($('leagueCloudStatusText'))$('leagueCloudStatusText').textContent='ONLINE • výsledky, tabulka a rozpis jsou společné pro všechny přihlášené uživatele.';
       }else{
         leagueCloudLoaded=false;
@@ -23154,7 +23158,7 @@ function renderTournamentDetail(){
     f.legs=LEAGUE_LEG_MAP.map((pair,i)=>({index:i+1,homeSlot:pair[0],awaySlot:pair[1],status:'pending',matchId:null,winner:null,score:null}));
     f.decider=null;f.resultRevision=Number(f.resultRevision||0)+1;f.adminOverride=false;selectedLeagueFixtureId=f.id;
     try{await saveLeagueFixtureCloud(f);}catch(e){console.error(e);toast('Utkání se nepodařilo uložit online.');return;}
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}renderLeague();toast('Ligové utkání připraveno.');
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}renderLeague();toast('Ligové utkání připraveno.');
   }
   function startLeagueLeg(fixtureId,legIndex){
     const l=ensureLeagueSever(),f=l.fixtures.find(x=>x.id===fixtureId);if(!f||!f.lineup)return;
@@ -23232,7 +23236,7 @@ function renderTournamentDetail(){
     }
     f.resultRevision=Number(f.resultRevision||0)+1;f.adminOverride=currentUserIsSystemAdmin();f.updatedAt=new Date().toISOString();
     try{await saveLeagueFixtureCloud(f);}catch(e){console.error('League fixture save:',e);throw e;}
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}return f;
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}return f;
   }
   async function confirmLeagueFixture(fixtureId,teamId,status='confirmed'){
     const l=ensureLeagueSever(),f=l.fixtures.find(x=>x.id===fixtureId);if(!f||f.status!=='done')return;
@@ -24060,7 +24064,7 @@ function renderTournamentDetail(){
     source.mergedByUid=cloudUid||'';
     await saveSecurePlayer(source);
     data.players[targetId]=target;data.players[sourceId]=source;
-    try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
   }
 
   if($('mergePlayersBtn'))$('mergePlayersBtn').onclick=async()=>{
@@ -24161,7 +24165,7 @@ function renderTournamentDetail(){
     try{
       await saveSecurePlayer(updated);
       data.players[playerId]=updated;
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       populateAdminProfileOwnerSelect();
       renderPlayers();
@@ -24201,7 +24205,7 @@ function renderTournamentDetail(){
     try{
       await saveSecurePlayer(updated);
       data.players[playerId]=updated;
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       populateAdminProfileOwnerSelect();
       refreshPlayerList();
@@ -24258,7 +24262,7 @@ function renderTournamentDetail(){
         console.warn('User/player link cleanup skipped:',e);
       }
 
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       populateAdminProfileOwnerSelect();
       renderPlayers();
@@ -24734,7 +24738,7 @@ function renderTournamentDetail(){
     try{
       await deleteSecureTournament(tid);
       data.tournaments=(data.tournaments||[]).filter(x=>x.id!==tid);
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       await loadSecureTournaments();
 
@@ -24777,7 +24781,7 @@ function renderTournamentDetail(){
       data.matches=(data.matches||[]).filter(m=>!(m.tournamentLink && m.tournamentLink.tournamentId===tid));
       data.tournaments=(data.tournaments||[]).filter(x=>x.id!==tid);
 
-      try{localStorage.setItem(DB_KEY,JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
       // Ověření skutečného stavu cloudu.
       await Promise.all([

@@ -25,6 +25,6 @@ test('stale/unauthorized collection and by-id stop before GET; late JSON never r
 test('production loads one app-owned instance and keeps normalization, write, confirmation domain functions in app',()=>{
  assert.equal((source.match(/MatchesReadRepository\.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/matches-read-repository.js')<source.indexOf('  const secureMatchesReader='));
  assert.match(topFunction(source,'secureMatchRequest'),/if\(method==='GET'\)return secureMatchesReader.readById/);assert.match(source,/readCollection:context=>secureMatchesReader.readCollection\(context\)/);
- for(const name of ['applyKnownHistoricalMatchMetadataRepairs','saveSecureMatch','deleteSecureMatch','secureMatchConfirmationRequest','applyEffectiveConfirmationStatus'])assert.equal(topFunction(source,name),topFunction(baseline,name),name);
+ for(const name of ['applyKnownHistoricalMatchMetadataRepairs','saveSecureMatch','deleteSecureMatch','secureMatchConfirmationRequest','applyEffectiveConfirmationStatus'])assert.equal(topFunction(source,name),require('./helpers/local-persistence.cjs').expectedTransport(topFunction(baseline,name)),name);
  const moduleSource=fs.readFileSync('assets/js/matches-read-repository.js','utf8');assert.doesNotMatch(moduleSource,/localStorage|setTimeout|setInterval|\bPUT\b|\bPATCH\b|\bDELETE\b/);assert.doesNotMatch(moduleSource,/data\.matches|render|applyKnownHistorical/);
 });

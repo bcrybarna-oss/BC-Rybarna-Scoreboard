@@ -1,3 +1,9 @@
+# Kandidát v4.51.138 — LocalPersistenceRepository / 10e1 (Dominik, 4. 12. 2026)
+
+Aktuální verze: **v4.51.138**, kandidát; nenasazeno. Základ origin/main 7c04632 (v4.51.137). Jedna lazy repository a šest synchronních raw metod obsluhují všech 44 přímých operací hlavní DB/revize/safety backup. Serializace, normalizace, error policy, RAM revize a recovery zůstávají aplikaci. D5, aktivní match klíče a historicalDraftKey beze změny.
+
+154 cílených Node PASS; release gate PASS; baseline/candidate přesná transportní a efektová parita, data→revision pořadí a rozdílné saveData/cloud failure chování ověřeno. Cache browser 1440/390/320 a recovery 1280/390 PASS včetně skutečného reloadu 14.1 opening flag. Živé Auth/Rules a fyzická zařízení neověřeny, experimentální sada neopakována. Bez produkčních operací, merge/deploymentu. 10e2/10f nezahájeny.
+
 # Kandidát v4.51.137 — samostatná oprava D5 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.137**, kandidát; nenasazeno. Základ origin/main 10ce2ed (v4.51.136). Jedna lokální funkce loadDeviceActiveMatches zachovává načtenou v2 mapu při chybě volitelného legacy čtení nebo následného zápisu. Žádné nové storage/recovery/cloud chování mimo tuto opravu, formát a klíče beze změny.

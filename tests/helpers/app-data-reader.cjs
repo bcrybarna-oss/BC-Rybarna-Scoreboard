@@ -1,6 +1,7 @@
 'use strict';
 const vm=require('node:vm'),{create}=require('../../assets/js/app-data-read-repository.js');
 function install(context,source){
+ require('./local-persistence.cjs').install(context,source);
  const start=source.indexOf('  const secureAppDataReader=window.AppDataReadRepository.create({');
  if(start<0)return; // Historical source harness only.
  const end=source.indexOf('\n  });',start);if(end<0)throw Error('Missing production appData reader wiring');

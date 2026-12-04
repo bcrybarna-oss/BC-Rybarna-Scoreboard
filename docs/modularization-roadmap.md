@@ -1,3 +1,7 @@
+## Aktualizace 4. 12. 2026 — 10e1 připravena, v4.51.138
+
+D5 sloučena v main 7c04632 / v4.51.137 a zachována. Samostatná 10e1 odděluje raw DB_KEY/revision/safety backup transport do jediné lazy LocalPersistenceRepository; všech 44 přímých operací deleguje, aplikační pořadí a error/recovery politika beze změny. 154 cílených Node a cache/reload 1440/390/320 + recovery/14.1 1280/390 browser PASS. Bez živých Auth/Rules a produkčních operací; připraveno k PR, nesloučeno/nenasazeno. Kapacita storage/atomické zápisy neřešeny. Návrat revertem bez migrace. 10e2/10f ani další etapa nezahájena.
+
 ## Aktualizace 4. 12. 2026 — D5 připravena samostatně před 10e, v4.51.137
 
 10d2 sloučena v main 10ce2ed / v4.51.136. D5 izolovaně reprodukována na aktuálním main a opravena odděleným zachycením legacy read a read-time write; úspěšně načtená v2 mapa se neztratí při quota/denied. 44 cílených Node a recovery desktop/mobil + Auth mock mobile PASS. Bez změny klíčů/recovery, bez nového modulu nebo cloudových operací; trvalé uložení nových změn při plném storage se neslibuje. Připraveno k PR, nesloučeno/nenasazeno. 10e1/10e2 nezahájeny.
