@@ -5839,7 +5839,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       <div id="ballsChoices14" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px"></div>
       <input id="ballsRemaining14" type="hidden" value="15">
     </div>
-    <div id="ballsCalc14" class="muted" style="font-weight:800"></div>
+    <div id="ballsCalc14" class="muted" style="font-weight:800" aria-live="polite"></div>
+    <button id="confirmMissingRack14" type="button" class="btn primary big hidden" style="width:100%;margin-top:12px">PŘIČÍST +14 A POTVRDIT</button>
     <div class="modal-actions">
       <button id="cancelBalls14" class="btn">ZRUŠIT</button>
       <button id="confirmBalls14" class="btn primary big">POTVRDIT TAH</button>
@@ -12518,6 +12519,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
       reracksInInning14:match.reracksInInning14||0,
       inningsHistory14:Array.isArray(match.inningsHistory14)?match.inningsHistory14:[],
       pendingEndReason14:match.pendingEndReason14||null,
+      solo14GhostErrors:match.solo14GhostErrors,
       openingBreakAvailable14:match.openingBreakAvailable14!==false,
       consecutiveFouls14:match.consecutiveFouls14||[0,0],
       turn:match.turn,
@@ -12557,6 +12559,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
   }
   function restoreSnapshot(s){
     const x=JSON.parse(s);
+    if(Object.hasOwn(x,'solo14GhostErrors'))match.solo14GhostErrors=x.solo14GhostErrors;
     if(Object.hasOwn(x,'lagWinner'))match.lagWinner=x.lagWinner;
     if(Object.hasOwn(x,'lagRackStarted'))match.lagRackStarted=x.lagRackStarted;
     match.streamLagLocked=!!x.streamLagLocked;
@@ -14700,7 +14703,8 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     const pts=Math.max(1,Number(match.solo14GhostPointsPerError||0));
     match.scores[1]=Number(match.scores[1]||0)+pts;
     match.solo14GhostErrors=Number(match.solo14GhostErrors||0)+1;
-    addActionEvent('14.1 Ghost • chyba hráče • +'+pts+' bodů Ghost');
+    // The inning already owns the undo snapshot; Ghost points are part of that same action.
+    logEvent('14.1 Ghost • chyba hráče • +'+pts+' bodů Ghost');
     return pts;
   }
 
@@ -14724,8 +14728,14 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     if(isNaN(remaining)) remaining=0;
     remaining=Math.max(1,Math.min(15,remaining));
     const calculationState=Number(match.ballsOnTable||0);
-    const potted=Math.max(0,calculationState-remaining);
-    $('ballsCalc14').textContent='Zahráno v náběhu: '+potted+' → +'+potted+' bodů';
+    const validState=Number.isSafeInteger(calculationState) && calculationState>=1;
+    const missingRack=validState && remaining>calculationState;
+    $('confirmBalls14').disabled=!validState || missingRack;
+    $('confirmMissingRack14').classList.toggle('hidden',!missingRack);
+    if(!validState){$('ballsCalc14').textContent='Neplatný evidovaný počet koulí.';return;}
+    $('ballsCalc14').textContent=missingRack
+      ? 'Pozor: evidovaný stav '+calculationState+', zadáno '+remaining+'. Chybí nový trojúhelník? Po přičtení +14: náběh '+(calculationState+14-remaining)+'. Nebo uprav počet koulí.'
+      : 'Zahráno v náběhu: '+(calculationState-remaining)+' → +'+(calculationState-remaining)+' bodů';
   }
 
   $('endMiss14').onclick=()=>openEndInning14('miss');
@@ -14733,18 +14743,27 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
   $('endFoul14').onclick=()=>openEndInning14('foul');
   $('cancelBalls14').onclick=()=>{match.pendingEndReason14=null;$('ballsModal14').classList.remove('show');};
 
-  $('confirmBalls14').onclick=()=>{
-    if(!match || match.discipline!=='14.1') return;
-    const before=match.ballsOnTable;
+  $('confirmBalls14').onclick=()=>commitEndInning14(false);
+  $('confirmMissingRack14').onclick=()=>commitEndInning14(true);
+
+  function commitEndInning14(addMissingRack){
+    if(!match || match.discipline!=='14.1' || !match.pendingEndReason14 || match.endedAt || match.status==='complete') return;
+    const before=Number(match.ballsOnTable);
     const remaining=parseInt($('ballsRemaining14').value,10);
     if(isNaN(remaining)){ toast('Zadej počet koulí na stole.'); return; }
     if(remaining<1 || remaining>15){ toast('Vyber počet koulí od 1 do 15.'); return; }
 
-    const i=match.turn;
-    const reason=match.pendingEndReason14||'miss';
-    const potted=before-remaining;
+    if(!Number.isSafeInteger(before) || before<1){toast('Neplatný evidovaný počet koulí.');return;}
+    const missingRack=remaining>before;
+    if(missingRack!==addMissingRack){updateBallsCalc14();return;}
+    const potted=before+(addMissingRack?14:0)-remaining;
+    if(potted<0){toast('Náběh nemůže být záporný.');return;}
 
-    addActionEvent('14.1 náběh • '+match.playerNames[i]+' • '+reason.toUpperCase()+' • zahráno '+potted+' • na stole '+remaining);
+    const i=match.turn;
+    const reason=match.pendingEndReason14;
+
+    addActionEvent('14.1 náběh • '+match.playerNames[i]+' • '+reason.toUpperCase()+' • zahráno '+potted+' • na stole '+remaining+(addMissingRack?' • potvrzena oprava +14':''));
+    if(addMissingRack)match.reracksInInning14=Number(match.reracksInInning14||0)+1;
     match.isBreakShot=false;
     match.scores[i]+=potted;
     match.stats[i].innings14=(match.stats[i].innings14||0)+1;
@@ -14808,7 +14827,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     if(match.useClock) resetClock(false,true);
     renderMatch();
     autosaveCurrent();
-  };
+  }
 
   // Rozstřel je jednorázová fáze. U starších obnovených zápasů chraň
   // i stav, kde historický příznak zůstal true po prvním náběhu / +14.

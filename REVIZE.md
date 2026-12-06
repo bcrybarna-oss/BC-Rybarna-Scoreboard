@@ -1,3 +1,7 @@
+# 6. 12. 2026 — Jaroslav: ochrana záporného náběhu 14.1 (draft)
+
+Při ukončení náběhu s větším zadaným počtem koulí než výpočtovým stavem byl do skóre uložen záporný náběh, přestože náhled zobrazoval nulu. Nově je běžné potvrzení zablokováno a hráč může upravit počet koulí nebo explicitně potvrdit jeden chybějící trojúhelník +14 s náhledem opraveného náběhu. Společný handler pro 14.1 zápas, sólo a Ghost; validace před zápisem, žádná změna Firebase schématu nebo historických zápasů. Ghost body a počitadlo chyb jsou součástí jednoho UNDO náběhu; historické snapshoty bez nového pole zůstávají čitelné. Přidány cílené Node scénáře, výsledek CI zatím neověřen. Detekce neumí rozpoznat zapomenutý trojúhelník, pokud nevznikne záporný náběh. Draft bez bumpu verze, merge nebo nasazení; koordinovat s další prací Dominika před vydáním.
+
 ## Dominik – PlayersWriteRepository, etapa 10f1 (v4.51.141)
 Zadavatel: Dominik
 Datum: 4. 12. 2026
