@@ -1,3 +1,7 @@
+# Kandidát v4.51.148 — LeagueWriteRepository /10g1 (Dominik, 9. 12. 2026)
+
+Aktuální verze: **v4.51.148**, nenasazeno, základ origin/main677fe54/v147. Přesun pouze ligových mutací do jednoho modulu, READ/bootstrap/doména/cache/UI zachovány.37 nových parity/workflow testů a62 stávajících completion testů PASS, browser1440/390/320 PASS; produkční866 PASS/0 FAIL/3 SKIP a release/diff PASS; GitHub CI v PR. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen;10g2 nezačata. Známé experimentální a legacy historical browser vady se neopravují ani nevydávají za PASS. Historie níže zachována.
+
 # Kandidát v4.51.147 — TournamentWriteRepository /10f3 (Dominik, 9. 12. 2026)
 
 Aktuální verze: **v4.51.147**, nenasazeno, základ origin/main e30f806/v146. Přesun pouze obecného turnajového mutačního transportu a historického CAS transportu; doménové workflow, PATCH obsah, readback, cache a sportovní pravidla zachovány.26 nových parity testů a stávající cílené Node regrese PASS; produkční829 PASS/0 FAIL/3 SKIP, guest browser1440/390 a release/diff PASS; GitHub CI v PR. Bez změny produkčních dat/Rules, merge/deploymentu; PR93 nedotčen,10g nezačata. Historie níže zachována.

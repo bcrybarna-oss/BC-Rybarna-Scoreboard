@@ -1,3 +1,9 @@
+## Aktualizace 9. 12. 2026 —10g1, kandidát v4.51.148
+
+LeagueWriteRepository převzala výhradně mutace leagueCloudRequest do /leagueSever2026. Jedna instance a explicitní root/authorize/url/fetch; GET/timestamp a bootstrapové rozhodnutí zůstávají aplikaci. Transport není sdílený s turnajovými sériemi, žádná doménová workflow se nepřesouvají.37 cílených parity/workflow testů plus stávající completion a desktop/mobil regrese; žádné nové funkční opravy, retry, lifecycle, Rules nebo schéma.
+
+Původní ligový helper nemá generační context, optimistic publication a nejasný ACK zůstávají jeho dosavadní limity. Přesun je neprohlašuje za vyřešené; případná oprava vyžaduje samostatné zadání. Návrat revertem celého PR v dalším vydání bez migrace. Bez produkce/merge/deploymentu,10g2 nezahájena. Experimentální/legacy historical vady neopravovány; historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 —10f3, kandidát v4.51.147
 
 TournamentWriteRepository převzala secureTournamentRequest mutace včetně narrow PATCH a historický preflight+CAS PUT. Jedna instance, žádný fallback; ordinary GET dále read repository, historical oprávnění/fingerprint/revize/readback/remember v aplikaci. Specifický prepared historical transport zachová původní URL/credential i odlišné headers a neopakuje Auth. Přesná parita těl/workflow vůči main e30f806,26 cílených testů + existující regrese. Žádné nové opravy, Rules, schéma nebo sportovní změny.
