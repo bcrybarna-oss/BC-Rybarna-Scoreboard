@@ -1,3 +1,11 @@
+## Dominik – MatchesWriteRepository, etapa10f2b (v4.51.146)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: Čistý přesun transportu secureMatchRequest mutací a secureMatchConfirmationRequest do jedné app-owned MatchesWriteRepository. Původní těla odstraněna, veřejné funkce jsou tenké adaptéry, GET nadále MatchesReadRepository. Explicitní operation/Auth/url/fetch/ACK/invalidace/lookup závislosti; pořadí, ETag/If-Match, payloady/chyby a M1–M16 zachovány. Aplikaci zůstávají MatchCompletion, orchestrace, cache/UI, recovery, cleanup a sportovní pravidla. Žádné jiné doménové writery/Rules/protokol, retry nebo10f3.
+Testy: Přesná zdrojová parita přesunutých těl vůči main5dfffe5 a25 cílených transportních parity testů PASS. Existující identity/state, M7/M16 CAS, M8/M9 completion/recovery a M15 testy používají skutečný nový modul. Produkční803 PASS/0 FAIL/3 SKIP, desktop/mobil identity+confirmation/CAS/completion/recovery a release/diff PASS; finální CI viz PR; experimentální vady odděleně.
+Nasazení: Kandidát146 z origin/main 5dfffe560d370b3ca2c90f20b090ec1d4b2d3b68/v145 (PR97), bez merge/deploymentu/produkčních Firebase operací. Jaroslavův PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Pouhý přesun nezavádí idempotenci, atomické multi-domain zápisy ani záruku odvolání odeslaného požadavku. Ostatní writery a stávající lokální cancel kontrakt nezměněny; nejasný ACK řeší původní MatchCompletion. Živé Auth/Rules a fyzické telefony neověřeny;10f3 nezahájena.
+
 ## Dominik – M7/M16: podmíněná aktivní cloudová záloha a cleanup (v4.51.145)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

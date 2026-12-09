@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 —10f2b, kandidát v4.51.146
+
+MatchesWriteRepository převzala pouze dvě původní transportní implementace mutací a confirmations. Jeden app-owned writer, explicitní závislosti, žádný paralelní fallback; GET reader a veškerá doména/completion/recovery/cache/UI zůstávají. Přesná parita těl s main5dfffe5 plus25 transportních parity testů; ostatní existující M1–M16 testy přepojeny na skutečný modul. Žádná nová funkční oprava nebo změna protokolu. Dosavadní limity CAS, ACK a ostatních domén zůstávají. Návrat revertem v novém vydání bez datové migrace. Bez produkce/merge/deploymentu,10f3 nezahájena. Historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 — M7/M16 / 10f2a-4, kandidát v4.51.145
 
 Úzký CAS pro active-backup PUT/DELETE: opt-in withEtag/expectedEtag, stejný autorizovaný endpoint a payload, chybějící ETag nebo412 znamená STOP bez retry/fallback. Defaultní HTTP kontrakt a ostatní writery nezměněny. [Firebase REST podporuje If-Match pro PUT i DELETE](https://firebase.google.com/docs/database/rest/save-data#section-conditional-requests); nevyžaduje nové Rules nebo schéma. Reprodukce M7/M16 zachována na přesných main funkcích8fc7eec, kandidát odmítá souběžné přepsání/smazání; M8/M9/M15 nadále testovány. Účet/generace se kontroluje před GET, po decode a před mutací.
