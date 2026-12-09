@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 — M7/M16 / 10f2a-4, kandidát v4.51.145
+
+Připravena úzká ETag/If-Match ochrana active-backup PUT/DELETE, bez změny ostatních writerů a defaultního rozhraní. [Kontrakt, testy a zbylé hranice před10f2b](data-layer-stage-10-plan.md). M8/M9/M15 zachovány;10f2b ještě nezahájena. Bez změn Rules, sportovních pravidel a produkčních dat, bez merge/deploymentu. Starší záznamy níže jsou historie.
+
 ## Aktualizace 9. 12. 2026 — M15 / 10f2a-3, kandidát v4.51.144
 
 M15 fail-open GET opraven minimálním diffem; M8/M9 zachovány. [M7/M16: dvě varianty, doporučený cílený CAS a hranice před10f2b](data-layer-stage-10-plan.md). M7/M16 nejsou opravené,10f2b nezahájena. Bez změn Rules/schématu, produkčních operací, merge/deploymentu. Starší evidence níže je historie.

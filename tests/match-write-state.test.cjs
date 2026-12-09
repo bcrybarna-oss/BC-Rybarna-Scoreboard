@@ -56,10 +56,6 @@ test('valid success retains complete payload/unknown fields, cache and effects w
 test('M8 audit reproduction retained; candidate keeps confirmed match closed after tournament412',async()=>{
  for(const old of [true,false]){const h=harness(old);h.c.match=game({tournamentLink:{tournamentId:'t',tournamentMatchId:'tm'}});let server;h.response=async(u,opts)=>{server=JSON.parse(opts.body);return {ok:true,json:async()=>clone(server)};};h.c.saveSecureTournament=async()=>{throw Error('TOURNAMENT_SECURE_412');};await h.c.autoFinalizeTournamentMatch();assert.equal(server.status,'complete');assert.equal(h.c.match.status,old?null:'complete');assert.equal(h.c.match.endedAt,old?null:game().endedAt);assert.equal(h.ui.some(x=>x[0]==='autosaveCurrent'),old);}
 });
-for(const mode of ['success','concurrent-completion','delete-after-completion'])test('scope boundary: unchanged active-backup protocol '+mode+' (no server safety claim)',async()=>{
- const outcomes=[];for(const old of [true,false]){const h=harness(old),active=game({status:'playing',endedAt:null,winner:null});h.c.match=active;let server=clone(active);h.response=async(u,opts)=>{if((opts.method||'GET')==='GET'){if(mode==='preflight-fail')return {ok:false,status:503};const value=clone(server);return {ok:true,json:async()=>{if(mode.includes('completion'))server=game();return value;}};}server=opts.method==='DELETE'?null:JSON.parse(opts.body);return {ok:true,json:async()=>clone(server)};};const result=mode==='delete-after-completion'?await h.c.removeActiveMatchCloudBackup(active.id):await h.c.saveActiveMatchCloudBackupNow(active);outcomes.push({result,calls:h.calls,server,ui:h.ui});assert.equal(h.calls.length,2);assert.equal(h.calls[1].headers['If-Match'],undefined);}assert.deepEqual(clone(outcomes[1]),clone(outcomes[0]));
-});
-
 for(const changed of [false,true])test('actual forced token renewal '+(changed?'rejects old session':'keeps a valid generation')+' before confirmation',async()=>{
  const h=harness(),gate=deferred();Object.assign(h.c,{cloudRefreshToken:'refresh-A',cloudUserEmail:'a@example.invalid',persistCloudSession(){},isMainAdminEmail:()=>false,setCloudStatus(){},startCloudAutoSync(){},FIREBASE_API_KEY:'synthetic-key'});
  vm.runInContext(['currentIdToken','firebaseRefreshAuth'].map(name=>topFunction(source,name)).join('\n'),h.c);
@@ -101,5 +97,32 @@ for(const fault of [401,403,503,'network','decode','auth-denied','auth-throws'])
  }
 });
 test('M15 successful null GET remains a legitimate missing backup and permits the unchanged PUT',async()=>{
- const results=[];for(const old of [true,false]){const h=harness();if(old)vm.runInContext(backupBaseline.function,h.c);h.c.match=game({status:'playing',endedAt:null,winner:null});h.response=async()=>({ok:true,status:200,json:async()=>null});assert.equal(await h.c.saveActiveMatchCloudBackupNow(),true);assert.deepEqual(h.calls.map(c=>c.method),['GET','PUT']);assert.deepEqual(h.calls[1].body.future,{zero:0,nil:null});results.push(clone(h.calls));}assert.deepEqual(results[1],results[0]);
+ const results=[];for(const old of [true,false]){const h=harness();if(old)vm.runInContext(backupBaseline.function,h.c);h.c.match=game({status:'playing',endedAt:null,winner:null});h.response=async()=>({ok:true,status:200,json:async()=>null});assert.equal(await h.c.saveActiveMatchCloudBackupNow(),true);assert.deepEqual(h.calls.map(c=>c.method),['GET','PUT']);assert.deepEqual(h.calls[1].body.future,{zero:0,nil:null});const calls=clone(h.calls);if(!old){assert.equal(calls[0].headers['X-Firebase-ETag'],'true');assert.equal(calls[1].headers['If-Match'],'"synthetic-etag"');delete calls[0].headers['X-Firebase-ETag'];delete calls[1].headers['If-Match'];}results.push(calls);}assert.deepEqual(results[1],results[0]);
+});
+
+const casBaseline=require('./fixtures/active-backup-main-8fc7eec.json');
+for(const method of ['PUT','DELETE'])for(const mode of ['valid','race','412','GET403','missing-etag','complete','null','identity-JSON','identity-Auth'])test('M7/M16 '+method+' '+mode+' exact main vs candidate',async()=>{
+ for(const old of [true,false]){
+  const h=harness();if(old)vm.runInContext(Object.values(casBaseline.functions).join('\n'),h.c);
+  h.c.match=game({status:'playing',endedAt:null,winner:null});let server=mode==='null'?null:mode==='complete'?game():clone(h.c.match),revision=1,auth=0;
+  h.c.ensureCloudToken=async()=>{if(++auth===2&&mode==='identity-Auth')h.change();return true;};
+  h.response=async(u,o)=>{
+   if((o.method||'GET')==='GET'){
+    const value=clone(server),etag='"v'+revision+'"';return {ok:mode!=='GET403',status:mode==='GET403'?403:200,headers:{get:()=>mode==='missing-etag'?null:etag},json:async()=>{if(mode==='race'){server=game();revision++;}if(mode==='identity-JSON')h.change();return value;}};
+   }
+   if(mode==='412'||o.headers['If-Match']&&o.headers['If-Match']!=='"v'+revision+'"')return {ok:false,status:412};
+   server=method==='DELETE'?null:JSON.parse(o.body);revision++;return {ok:true,status:200,json:async()=>clone(server)};
+  };
+  const result=method==='PUT'?await h.c.saveActiveMatchCloudBackupNow():await h.c.removeActiveMatchCloudBackup('audit-match');
+  const deny=['412','GET403','identity-JSON','identity-Auth'].includes(mode)||(method==='DELETE'&&['complete','null'].includes(mode))||!old&&['race','missing-etag','complete'].includes(mode);
+  assert.equal(result,!deny);
+  const writes=h.calls.filter(c=>c.method!=='GET');assert.equal(writes.length,['valid','race','412'].includes(mode)||method==='PUT'&&mode==='null'||old&&['missing-etag'].includes(mode)||old&&method==='PUT'&&mode==='complete'?1:0);
+  if(!old){assert.equal(h.calls[0].headers['X-Firebase-ETag'],'true');if(writes.length)assert.equal(writes[0].headers['If-Match'],'"v1"');if(mode==='race')assert.equal(server.status,'complete');}
+  if(old&&mode==='race')assert.equal(method==='DELETE'?server:server.status,method==='DELETE'?null:'playing');
+  assert.equal(h.store.size,0);assert.equal(vm.runInContext('activeMatchBackupFlights.size',h.c),0);
+ }
+});
+
+test('opt-in conditional match mutations fail closed without ETag, ordinary writers remain unconditional',async()=>{
+ for(const method of ['PUT','DELETE']){const h=harness();await assert.rejects(h.c.secureMatchRequest('audit-match',method,method==='PUT'?game():null,{current:()=>true,withEtag:true}),/MATCH_BACKUP_ETAG_MISSING/);assert.equal(h.calls.length,0);}
 });

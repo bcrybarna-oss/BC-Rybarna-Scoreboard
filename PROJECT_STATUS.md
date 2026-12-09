@@ -1,3 +1,7 @@
+# Kandidát v4.51.145 — M7/M16 / 10f2a-4 (Dominik, 9. 12. 2026)
+
+Aktuální verze: **v4.51.145**, nenasazeno, základ origin/main8fc7eec/v144. Aktivní záloha a její cleanup používají ETag/If-Match; konflikt412 či chybějící ETag zastaví bez nepodmíněného fallbacku. M8/M9/M15 zachovány, ostatní writery/Rules/schéma i PR93 beze změny. Produkční778 PASS/0 FAIL/3 SKIP, baseline M7/M16 safety FAIL → kandidát PASS, browser1440/390/320, recovery a release/diff PASS; GitHub CI ve finálním PR. 10f2b nezačata, žádné produkční Firebase operace. Starší záznamy níže jsou historie.
+
 # Kandidát v4.51.144 — M15 / 10f2a-3 (Dominik, 9. 12. 2026)
 
 Aktuální verze: **v4.51.144**, nenasazeno, základ origin/main ea00b5c/v143. Jediná funkční změna: kontrolní GET aktivní cloudové zálohy nesmí při chybě povolit PUT. Platný null, payloady, generační ochrany a M8/M9 zachovány. Baseline7 bezpečnostních FAIL → kandidát PASS; relevantní143 Node PASS, produkční761 PASS/0 FAIL/3 SKIP, release/diff a browser1440/390/320 PASS; GitHub CI v PR. M7/M16 zůstávají otevřené, doporučení v aktuální roadmapě. PR93 nedotčen; bez produkce/Rules/merge/deploymentu. 10f2b nezačata. Předchozí záznamy níže jsou historie.
