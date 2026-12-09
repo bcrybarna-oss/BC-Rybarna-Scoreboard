@@ -1,3 +1,11 @@
+## Dominik – bezpečný životní cyklus dokončení zápasu, 10f2a-2 (v4.51.143)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: M8/M9: lokální kopie se zpětně ověří před PUT; per-attempt evidence mimo serverový model, explicitní primární NOT_COMMITTED/COMMITTED/UNKNOWN a vlastní stavy local/tournament/league/cleanup. HTTP2xx zachovává COMMITTED při decode chybě; soutěžní412 ani cleanup neodemkne potvrzený zápas. UNKNOWN neobnoví autosave a nemá další automatický PUT. Generační ochrany PR94, jeden in-process job/UID+matchId, bezpečný reload a explicitní obnova známého odmítnutí/nedohraného zápasu. Cleanup ověřuje jen vlastní ID a zachová nový ukazatel/heartbeat/navigaci. [Technický kontrakt](docs/match-completion-10f2a-2.md).
+Testy: 62 cílených Node s přesnou baseline7015cb4 (původní M8/M9 FAIL, kandidát PASS); HTTP/error/JSON,24 identity×phase variant,20 souběžných volání/1PUT, quota/denied/readback0PUT, export a reload. Browser1440/390/320 se všemi Firebase požadavky zachycenými. Stávající PR94, D4/recovery/nedohraný/UNDO/discipliny/mobile a stream regrese; celá produkční Node754 PASS/0 FAIL/3 SKIP a release PASS; finální GitHub CI ve výsledném předání. Historické fixtures a assertions původních vad zachovány, harnessy instalují skutečný modul a nový explicitní kontrakt.
+Nasazení: Kandidát143 z origin/main7015cb4/v142. Žádný merge, deployment, produkční Firebase ani změny Rules. PR93 nedotčen. Návrat revertem v novém vydání bez vracení dat; před starým klientem exportovat nevyřešené kopie.
+Omezení: M7/M15/M16, mezizařízení a vnitřní writery ostatních domén zůstávají samostatné. Lokální UUID není serverová identita operace; GET nedokazuje původní ACK. Storage není šifrovaná a nepřežije uživatelské smazání dat. Pozdější chyba diskové stvrzenky může po reloadu ponechat konzervativní UNKNOWN. Živé Auth/Rules a fyzické telefony neověřeny; dvě experimentální vady a historický audit mimo produkční PASS. 10f2b/10f3 nezahájeny.
+
 ## Dominik – generační ochrana match zápisů a lokálních pokračování, 10f2a-1 (v4.51.142)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

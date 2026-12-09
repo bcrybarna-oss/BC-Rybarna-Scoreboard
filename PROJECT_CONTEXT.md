@@ -1,3 +1,9 @@
+# Dokončení zápasu — kandidát v4.51.143 / 10f2a-2
+
+MatchCompletion je jediná app-owned lokální evidence a in-process single-flight dokončení. Čtyři nové raw metody LocalPersistenceRepository obsluhují samostatný prefix/UUID pokusu, bez přepisovaného společného indexu. Metadata owner/primary/stages jsou oddělená od úplného snapshotu; do Firebase se neposílají. Před fetch se ověří kopie a uloží konzervativní UNKNOWN, skutečný HTTP2xx určí COMMITTED před decode. Finishing konzumenti používají explicitní done, nikoli starý boolean; úspěšný primární zápis nepřeklasifikují kvůli soutěži nebo cleanupu. Žádný nový match write transport.
+
+[Kontrakt, per-account/reload ochrany, testy a omezení](docs/match-completion-10f2a-2.md). Plné storage před PUT znamená0 match požadavků a možnost exportu; ACK při pozdější chybě storage není odvolán. UNKNOWN nemá retry/GET-based verified/automatické odemčení. Nevyřešené kopie se nemažou automaticky; zdravé pokusy uvolňují disk i runtime. M7/M15/M16 a jiné doménové transporty nejsou tímto vyřešené. Návrat revertem v novém vydání, exportovat nevyřešené kopie před použitím starého klienta; bez migrace či vracení dat. Nenasazeno,10f2b/10f3 nezačaty.
+
 # Match write context — kandidát v4.51.142 / 10f2a-1
 
 Jediný lokální matchWriteOperation zachycuje secureSeriesIdentity včetně generace a oprávnění; není to nový Auth framework ani zápisový protokol. Předává se přes Auth, match transport, potvrzení a přímé navazující workflow. Úspěšné ACK ve stále platné relaci zneplatní staré collection čtení přes revizi MatchesLoadController; historický repair se sám nezneplatňuje. Owner busy/dialog/finally chrání nový účet před starým dokončením. Ostatní identity/auth volání mají původní kontrakt.

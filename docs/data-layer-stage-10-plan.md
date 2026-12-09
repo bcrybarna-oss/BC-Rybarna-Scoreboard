@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 — oprava 10f2a-2, kandidát v4.51.143
+
+Na main7015cb4/v142 navazuje oprava M8/M9 s ověřenou per-attempt lokální kopií a explicitním výsledkem primárního zápisu odděleným od soutěže/cleanupu. [Kontrakt, reload, ověření a návrat](match-completion-10f2a-2.md). Nejde o MatchesWriteRepository. M7/M15/M16 a serverová atomická/idempotentní ochrana zůstávají otevřené;10f2b/10f3 nezahájeny. Bez produkce, merge a nasazení; návrat revertem s uchováním nevyřešených lokálních kopií. Starší plány a evidence níže jsou historie.
+
 ## Aktualizace 9. 12. 2026 — pouze oprava 10f2a-1, kandidát v4.51.142
 
 Z main dc4dc90/v141 připravena ochrana identity/lokálního stavu match writerů, nikoli jejich mechanický přesun. [Nálezy M1–M16, testy a zbývající hranice](match-write-state-10f2a-1.md). 11 skupin lokálního stavu opraveno, M7/M8/M9/M15/M16 nezměněny; samostatný budoucí návrh pro completion/backup a mezizařízení. Odeslané zápisy nejsou odvolány. Žádná MatchesWriteRepository ani10f2a-2/10f2b. Návrat revertem bez migrace; nenasazeno. Dosavadní etapy a otevřené samostatné úkoly zůstávají.
