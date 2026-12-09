@@ -1,3 +1,7 @@
+# M15 — kandidát v4.51.144 / 10f2a-3
+
+Aktivní cloudová záloha považuje za chybějící záznam pouze úspěšně dekódovaný null z existujícího by-id GET kontraktu. Chyby GET/Auth/decode se již netlumí na null; původní vnější catch vrací false bez PUT a bez lokální publikace. MatchWriteOperation, MatchCompletion a repository rozhraní nezměněny. M7/M16 a budoucí podmíněné zápisy jsou samostatné rozhodnutí; žádné automatické retry/rollback ani změna Rules. 10f2b nezahájena.
+
 # Dokončení zápasu — kandidát v4.51.143 / 10f2a-2
 
 MatchCompletion je jediná app-owned lokální evidence a in-process single-flight dokončení. Čtyři nové raw metody LocalPersistenceRepository obsluhují samostatný prefix/UUID pokusu, bez přepisovaného společného indexu. Metadata owner/primary/stages jsou oddělená od úplného snapshotu; do Firebase se neposílají. Před fetch se ověří kopie a uloží konzervativní UNKNOWN, skutečný HTTP2xx určí COMMITTED před decode. Finishing konzumenti používají explicitní done, nikoli starý boolean; úspěšný primární zápis nepřeklasifikují kvůli soutěži nebo cleanupu. Žádný nový match write transport.

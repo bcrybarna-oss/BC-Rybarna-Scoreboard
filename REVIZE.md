@@ -1,3 +1,11 @@
+## Dominik – M15: bezpečný preflight aktivní cloudové zálohy (v4.51.144)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: saveActiveMatchCloudBackupNow již nepřevádí selhání kontrolního GET na null. HTTP/Auth/síť/decode chyba končí false v původním vnějším catch bez PUT; úspěšný GET s JSON null nadále dovolí původní zálohovací PUT. Generační kontroly, recovery, MatchCompletion a payloady nezměněny. M7/M16 pouze posouzeny; žádný nový CAS/retry/rollback/Rules nebo 10f2b.
+Testy: Přesný baseline ea00b5c:7 bezpečnostních FAIL a legitimní null PASS; kandidát8/8 PASS. Relevantní143 Node PASS; produkční761 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz finální PR. Existující recovery/dokončení browser se skutečnými moduly a mockovanou sítí; experimentální vady samostatně.
+Nasazení: Kandidát v4.51.144 z origin/main ea00b5c5b3d18199c08f08c43fae9d692f8eb485/v143 (PR95). Bez merge/deploymentu/produkční Firebase, PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez změny dat.
+Omezení: M7/M16 zůstávají GET→PUT/DELETE TOCTOU rizikem mezi zařízeními. Odeslaný PUT není odvolán; žádné nové serverové záruky. Živé Auth/Rules ani fyzické telefony neověřeny; historický audit není současný akceptační test.
+
 ## Dominik – bezpečný životní cyklus dokončení zápasu, 10f2a-2 (v4.51.143)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

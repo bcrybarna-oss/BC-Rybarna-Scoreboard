@@ -1,3 +1,13 @@
+## Aktualizace 9. 12. 2026 — M15 / 10f2a-3, kandidát v4.51.144
+
+M15 opraven odstraněním potlačení chyb preflight GET; legitimní úspěšný null zůstává zachován. Baseline ea00b5c/v143, jedna funkční řádka + verze a cílené regrese. PR93 a sportovní logika nedotčeny; bez produkce/merge/deploymentu.
+
+M7/M16: mezi kontrolním GET a nepodmíněným PUT/DELETE může jiné zařízení dokončit nebo změnit zápas. Match transport dnes nepředává ETag ani If-Match; existující tournament CAS a streamový conditional clear jsou vzory, nikoli hotová ochrana /matches. Samotná identita, lokální bariéra nebo další GET toto okno nezavře.
+
+Dvě varianty pro samostatné rozhodnutí: (1) doporučený úzký CAS pro tuto konkrétní cestu: GET s ETag, ověřit přípustný aktivní stav, PUT/DELETE jen s If-Match, konflikt412 zastaví bez retry; doplnit chybějící rozhraní a izolovaně prokázat podmíněné mazání. Bez změny schématu či Rules, ale s výslovnou změnou HTTP kontraktu. Nejasný ACK zůstane nejasný. (2) důvěryhodná serverová transakční/idempotentní operace s identitou požadavku: širší infrastruktura a serverový kontrakt, samostatný návrh/opravení. Nyní neimplementováno.
+
+Před10f2b rozhodnout, zda nejprve schválit variantu1, nebo pouze přesunout přesný dosavadní transport s M7/M16 jako výslovně nevyřešenými limity. Doporučeno nejprve úzce opravit M7/M16; přesun je sám neodstraní. Nový obecný framework není potřebný. Starší auditní záznamy níže zůstávají historické.
+
 ## Aktualizace 9. 12. 2026 — oprava 10f2a-2, kandidát v4.51.143
 
 Na main7015cb4/v142 navazuje oprava M8/M9 s ověřenou per-attempt lokální kopií a explicitním výsledkem primárního zápisu odděleným od soutěže/cleanupu. [Kontrakt, reload, ověření a návrat](match-completion-10f2a-2.md). Nejde o MatchesWriteRepository. M7/M15/M16 a serverová atomická/idempotentní ochrana zůstávají otevřené;10f2b/10f3 nezahájeny. Bez produkce, merge a nasazení; návrat revertem s uchováním nevyřešených lokálních kopií. Starší plány a evidence níže jsou historie.
