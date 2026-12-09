@@ -1,3 +1,9 @@
+# Match write transport — kandidát v4.51.146 / 10f2b
+
+Jedna app-owned secureMatchesWriter instance za MatchesReadRepository před bootstrapem. MatchesWriteRepository.write vlastní původní operation→Auth→kontrolu→serializaci/If-Match→sending→fetch→ACK→HTTP check→generation→invalidaci→JSON→generation posloupnost. confirm vlastní původní refresh tokenu, skutečný lookup UID a cílený confirmations PUT. Explicitní callbacks předávají současný credential až v původním okamžiku; modul ho neukládá ani neloguje. Žádný vlastní polling, cache, DOM, recovery nebo lifecycle prostředek.
+
+secureMatchRequest a secureMatchConfirmationRequest jsou tenké adaptéry bez fallbacku; GET nadále reader. MatchCompletion, bariéry, UI a doménová orchestrace se nepřesouvají. M1–M16 ochrany a dosavadní limity odeslaných/nejistých zápisů zachovány, žádné nové serverové záruky. Návrat revertem bez migrace;10f3 nezačata.
+
 # Active-backup CAS — kandidát v4.51.145 / 10f2a-4
 
 Jen saveActiveMatchCloudBackupNow a removeActiveMatchCloudBackup vytvářejí generační context withEtag. By-id reader vyžádá X-Firebase-ETag a vrátí {value,etag}; po JSON prověří context. Mutace s tímto příznakem vyžaduje neprázdný expectedEtag a předá jej beze změny v If-Match. Ostatní GET vracejí původní raw JSON, ostatní mutace zůstávají nepodmíněné. Metadata ETag se neukládají do zápasu. Chyba/412 nemá retry/rollback/fallback. Preflight navíc odmítá již dokončené/čekající/opravované výsledky. M15 fail-closed, M8/M9 a generační kontroly zachovány; CAS neřeší nejasný ACK ani ostatní writery. 10f2b nezačata.

@@ -6,6 +6,11 @@ function install(c,source){
  if(vm.runInContext('typeof secureSeriesIdentity',c)==='undefined'){
   const identity=source.match(/  const secureSeriesIdentity=\(\)=>\(\{[^\n]+\}\);/);if(!identity)throw Error('Missing production identity');vm.runInContext(identity[0],c);
  }
- vm.runInContext(topFunction(source,'matchWriteOperation')+'\n'+topFunction(source,'syncMatchWriteUI'),c);installed.add(c);
+ vm.runInContext(topFunction(source,'matchWriteOperation')+'\n'+topFunction(source,'syncMatchWriteUI'),c);
+ if(source.includes('  const secureMatchesWriter=')){
+  c.window=c.window||{};c.window.MatchesWriteRepository=require('../../assets/js/matches-write-repository.js');
+  const start=source.indexOf('  const secureMatchesWriter='),end=source.indexOf('\n  });',start);vm.runInContext(source.slice(start,end+6),c);
+ }
+ installed.add(c);
 }
 module.exports={install};

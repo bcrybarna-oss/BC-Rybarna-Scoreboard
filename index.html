@@ -1070,27 +1070,28 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.145"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.145"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.146"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.146"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.145"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.145"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.145"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.145"></script>
-<script src="assets/js/online-presence.js?v=4.51.145"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.145"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.145"></script>
-<script src="assets/js/players-write-repository.js?v=4.51.145"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.145"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.145"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.145"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.145"></script>
-<script src="assets/js/match-challenges.js?v=4.51.145"></script>
-<script src="assets/js/notification-center.js?v=4.51.145"></script>
-<script src="assets/js/local-persistence-repository.js?v=4.51.145"></script>
-<script src="assets/js/match-completion.js?v=4.51.145"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.145"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.145"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.146"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.146"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.146"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.146"></script>
+<script src="assets/js/online-presence.js?v=4.51.146"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.146"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.146"></script>
+<script src="assets/js/players-write-repository.js?v=4.51.146"></script>
+<script src="assets/js/matches-write-repository.js?v=4.51.146"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.146"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.146"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.146"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.146"></script>
+<script src="assets/js/match-challenges.js?v=4.51.146"></script>
+<script src="assets/js/notification-center.js?v=4.51.146"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.146"></script>
+<script src="assets/js/match-completion.js?v=4.51.146"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.146"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.146"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3206,7 +3207,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.145</small>
+        <small class="modern-brand-version">v4.51.146</small>
       </div>
     </div>
     <div class="nav">
@@ -3825,7 +3826,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.145</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.146</div>
         </div>
       </div>
     </div>
@@ -6603,7 +6604,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.145</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.146</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7790,7 +7791,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.145',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.146',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8442,37 +8443,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
   async function secureMatchConfirmationRequest(matchId,uid,value,operation=matchWriteOperation()){
-    operation.check();
-    if(!matchId || !uid)throw new Error('CONFIRMATION_INVALID');
-
-    // Před každým potvrzením obnovíme token, aby Firebase neposuzovala starou session.
-    let token=await currentIdToken(true,operation);
-    operation.check();
-    if(!token)throw new Error('NO_AUTH');
-
-    // Ověříme skutečné UID účtu, kterým je požadavek autorizovaný.
-    const account=await firebaseAccountLookup(operation);
-    operation.check();
-    const actualUid=String(account?.localId||cloudUid||'').trim();
-    const expectedUid=String(uid||'').trim();
-    if(!actualUid)throw new Error('NO_AUTH_UID');
-    if(actualUid!==expectedUid){
-      throw new Error('CONFIRMATION_UID_MISMATCH|expected='+expectedUid+'|actual='+actualUid);
-    }
-
-    // firebaseAccountLookup mohl obnovit údaje session; vezmeme aktuální token ještě jednou.
-    token=cloudIdToken||token;
-    const url=`${FIREBASE_DB_URL}/matches/${encodeURIComponent(matchId)}/confirmations/${encodeURIComponent(expectedUid)}.json?auth=${encodeURIComponent(token)}`;
-    const r=await fetch(url,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      cache:'no-store',
-      body:JSON.stringify(value)
-    });
-    if(!r.ok)throw new Error('MATCH_CONFIRM_'+r.status+': '+await r.text().catch(()=>''));
-    operation.check(true);
-    secureMatchesLoader.invalidate();
-    return {ok:true,uid:actualUid};
+    return secureMatchesWriter.confirm(matchId,uid,value,operation);
   }
 
   let resultConfirmationOperation=null;
@@ -8593,6 +8564,13 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     authorize:context=>ensureCloudToken(context),authenticated:()=>cloudAuthenticated,
     url:resource=>cloudUrl(resource),now:()=>Date.now(),fetch:(...args)=>fetch(...args)
   });
+  if(!window.MatchesWriteRepository?.create)throw Error('MATCHES_WRITE_REPOSITORY_MODULE_UNAVAILABLE');
+  const secureMatchesWriter=window.MatchesWriteRepository.create({
+    operation:parent=>matchWriteOperation(parent),authorize:operation=>ensureCloudToken(operation),
+    url:resource=>cloudUrl(resource),fetch:(...args)=>fetch(...args),invalidate:()=>secureMatchesLoader.invalidate(),
+    refreshToken:(force,operation)=>currentIdToken(force,operation),lookup:operation=>firebaseAccountLookup(operation),
+    uid:()=>cloudUid,currentToken:()=>cloudIdToken,databaseUrl:()=>FIREBASE_DB_URL
+  });
   // A local ticket protects continuations; it cannot cancel an already sent server write.
   function matchWriteOperation(parent=null){
     const identity=JSON.stringify(secureSeriesIdentity());let valid=true;
@@ -8624,25 +8602,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   async function secureMatchRequest(matchId,method,body=null,readContext=null){
     if(method==='GET')return secureMatchesReader.readById(matchId,body,readContext);
-    const operation=matchWriteOperation(readContext);
-    operation.check();
-    if(!await ensureCloudToken(operation))throw new Error('NO_AUTH');
-    operation.check();
-    const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
-    if(readContext?.withEtag){
-      if(!readContext.expectedEtag)throw Error('MATCH_BACKUP_ETAG_MISSING');
-      opts.headers['If-Match']=readContext.expectedEtag;
-    }
-    if(body!==null) opts.body=JSON.stringify(body);
-    readContext?.writeEvidence?.sending();
-    const r=await fetch(cloudUrl('matches/'+matchId),opts);
-    readContext?.writeEvidence?.responded(r.status||(r.ok?200:0));
-    if(!r.ok)throw new Error('MATCH_SECURE_'+r.status);
-    operation.check(true);
-    if(!readContext?.readRepair)secureMatchesLoader.invalidate();
-    const value=await r.json();
-    operation.check(true);
-    return value;
+    return secureMatchesWriter.write(matchId,method,body,readContext);
   }
 
 
