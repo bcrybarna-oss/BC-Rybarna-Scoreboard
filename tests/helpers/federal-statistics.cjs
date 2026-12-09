@@ -28,6 +28,7 @@ function serve(route,transform,cloudTransform){
   if(url.pathname==='/assets/js/app-data-sync-controller.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/app-data-sync-controller.js'),'utf8')});
   if(url.pathname==='/assets/js/app-data-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/app-data-read-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/tournament-load-controller.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/tournament-load-controller.js'),'utf8')});
+  if(url.pathname==='/assets/js/tournament-write-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/tournament-write-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/tournament-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/tournament-read-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/matches-write-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/matches-write-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/matches-read-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/matches-read-repository.js'),'utf8')});

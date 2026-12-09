@@ -2,7 +2,7 @@
 // Current main only. Every network request intercepted; fictitious players and ETag store.
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const original=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const original=process.env.HISTORICAL_BASE_REF?require('node:child_process').execFileSync('git',['show',process.env.HISTORICAL_BASE_REF+':index.html'],{encoding:'utf8',maxBuffer:10e6}):fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const hook=`
 window.histTest={
  parity(rule,penalties,results,decisions=[]){
@@ -59,7 +59,7 @@ window.histTest={
  alias(id,oldId,newId){const t=data.tournaments.find(t=>t.id===id);replaceTournamentParticipantId(t,oldId,newId);return historicalReplay(t).t;},
 };
 `;
-const html=original.replace(/(<script>\s*\(\(\) => \{)([\s\S]*?)(\}\)\(\);\s*<\/script>)/,(_,a,b,c)=>a+b+hook+c);
+let html=original.replace(/(<script>\s*\(\(\) => \{)([\s\S]*?)(\}\)\(\);\s*<\/script>)/,(_,a,b,c)=>a+b+hook+c);
 const clone=x=>JSON.parse(JSON.stringify(x));
 // RTDB omits null/empty children and serializes populated numeric maps as arrays.
 function firebase(x){if(x==null)return null;if(typeof x!=='object')return x;const out=Array.isArray(x)?[]:{};for(const [k,v] of Object.entries(x)){const value=firebase(v);if(value!==null)out[k]=value;}return Object.keys(out).length?out:null;}
@@ -93,6 +93,12 @@ function firebase(x){if(x==null)return null;if(typeof x!=='object')return x;cons
  const points=()=>run(()=>histTest.points());
  const legacyBefore=await run(()=>JSON.stringify(histTest.data.tournamentSeries[0].historicalTournaments));
  // Actual setup UI: no random draw; empty/duplicate positions rejected, draft survives reload.
+ // Current production authority still blocks reconstructed edits; legacy compatibility is tested separately below.
+ const authorityBlocked=await run(c=>histTest.create(c,c.playerIds).then(()=>null,e=>e.message),cfg('groups'));
+ assert.match(authorityBlocked,/při přechodu blokované/);assert.equal(writes.length,0);
+ html=html.replace('const SERIES_AUTHORITY_ENABLED=true','const SERIES_AUTHORITY_ENABLED=false');
+ await page.reload();await page.waitForFunction(()=>!!window.histTest);await page.locator('#cloudLoginModal.show').waitFor();await page.evaluate(()=>histTest.setup());
+ console.log('PASS production authority historical-edit block; remaining scenarios explicitly use isolated legacy-authority=false source');
  await run(()=>{histTest.series();openHistoricalStructureSetup('s');});
  const choices=await page.evaluate(()=>{const read=id=>({options:[...document.getElementById(id).options].map(o=>({value:o.value,label:o.textContent.trim()})),value:document.getElementById(id).value});return [read('tournamentGroupAdvanceTieRule'),read('hsTie')];});
  assert.deepEqual(choices[0],choices[1]);assert.equal(choices[1].value,'points');

@@ -1,3 +1,9 @@
+# Kandidát v4.51.147 — TournamentWriteRepository /10f3 (Dominik, 9. 12. 2026)
+
+Aktuální verze: **v4.51.147**, nenasazeno, základ origin/main e30f806/v146. Přesun pouze obecného turnajového mutačního transportu a historického CAS transportu; doménové workflow, PATCH obsah, readback, cache a sportovní pravidla zachovány.26 nových parity testů a stávající cílené Node regrese PASS; produkční829 PASS/0 FAIL/3 SKIP, guest browser1440/390 a release/diff PASS; GitHub CI v PR. Bez změny produkčních dat/Rules, merge/deploymentu; PR93 nedotčen,10g nezačata. Historie níže zachována.
+
+Legacy historical browser baseline i kandidát FAIL na starém groups manual-order selektoru po úspěšných core CAS/reload scénářích; zbytek této sady neproveden, nejde o produkční PASS. Produkční authority blokace ověřena před izolovaným testem authority=false.
+
 # Kandidát v4.51.146 — MatchesWriteRepository / 10f2b (Dominik, 9. 12. 2026)
 
 Aktuální verze: **v4.51.146**, nenasazeno, základ origin/main5dfffe5/v145. Jeden produkční modul pro match PUT/DELETE a potvrzení; původní transportní těla odstraněna. GET zůstává v readeru, doména/cache/UI/MatchCompletion/recovery v aplikaci. Přesná baseline parita a25 nových testů PASS; produkční803 PASS/0 FAIL/3 SKIP, browser1440/390/320, recovery a release/diff PASS; GitHub CI v PR. Bez změny chování/Rules/schématu/produkčních dat. PR93 nedotčen;10f3 nezačata. Starší záznamy níže jsou historie.

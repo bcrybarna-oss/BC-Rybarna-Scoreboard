@@ -1,3 +1,9 @@
+## Aktualizace 9. 12. 2026 —10f3, kandidát v4.51.147
+
+TournamentWriteRepository převzala secureTournamentRequest mutace včetně narrow PATCH a historický preflight+CAS PUT. Jedna instance, žádný fallback; ordinary GET dále read repository, historical oprávnění/fingerprint/revize/readback/remember v aplikaci. Specifický prepared historical transport zachová původní URL/credential i odlišné headers a neopakuje Auth. Přesná parita těl/workflow vůči main e30f806,26 cílených testů + existující regrese. Žádné nové opravy, Rules, schéma nebo sportovní změny.
+
+Zaznamenané původní omezení: bez requestContext není nová generační ochrana; legacy historical workflow nemá context a aktuální produkční authority jej nadále blokuje. Jeho případné zabezpečení/odblokování je samostatná změna, nikoli součást přesunu. Návrat revertem celého PR v novém vydání bez datové migrace. Bez produkce/merge/deploymentu,10g nezahájena. Starší evidence níže nezměněna.
+
 ## Aktualizace 9. 12. 2026 —10f2b, kandidát v4.51.146
 
 MatchesWriteRepository převzala pouze dvě původní transportní implementace mutací a confirmations. Jeden app-owned writer, explicitní závislosti, žádný paralelní fallback; GET reader a veškerá doména/completion/recovery/cache/UI zůstávají. Přesná parita těl s main5dfffe5 plus25 transportních parity testů; ostatní existující M1–M16 testy přepojeny na skutečný modul. Žádná nová funkční oprava nebo změna protokolu. Dosavadní limity CAS, ACK a ostatních domén zůstávají. Návrat revertem v novém vydání bez datové migrace. Bez produkce/merge/deploymentu,10f3 nezahájena. Historie níže zachována.

@@ -48,7 +48,7 @@ test('valid requests in both modes retain original data, unknown fields, repair 
 });
 test('targeted maps/identity/normalization, coverage, writers and matches modules remain app-owned and unchanged',()=>{
  for(const name of ['readSecureTournament','loadSecureTournament','saveSecureTournament','deleteSecureTournament','seriesTournamentCoverageForIdentity','seriesHistoryNoticeHtml'])assert.equal(topFunction(source,name),require('./helpers/local-persistence.cjs').expectedTransport(fixture.functions[name]),name);
- const request=topFunction(source,'secureTournamentRequest').replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",'');assert.equal(request,fixture.functions.secureTournamentRequest);
+ const request=topFunction(source,'secureTournamentRequest').replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",'');assert.match(request,/return secureTournamentWriter.write\(tournamentId,method,body,requestContext\)/);assert.equal(require('./fixtures/tournament-write-main-e30f806.json').functions.secureTournamentRequest.replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",''),fixture.functions.secureTournamentRequest);
  assert.equal((source.match(/TournamentReadRepository.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/tournament-read-repository.js')<source.indexOf('const secureTournamentReader='));
  const repo=fs.readFileSync('assets/js/tournament-read-repository.js','utf8');assert.doesNotMatch(repo,/localStorage|setTimeout|setInterval|\bPUT\b|\bPATCH\b|\bDELETE\b|data\.|render/);
 });
