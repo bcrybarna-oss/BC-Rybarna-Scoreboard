@@ -1,3 +1,9 @@
+## Aktualizace 9. 12. 2026 — M7/M16 / 10f2a-4, kandidát v4.51.145
+
+Úzký CAS pro active-backup PUT/DELETE: opt-in withEtag/expectedEtag, stejný autorizovaný endpoint a payload, chybějící ETag nebo412 znamená STOP bez retry/fallback. Defaultní HTTP kontrakt a ostatní writery nezměněny. [Firebase REST podporuje If-Match pro PUT i DELETE](https://firebase.google.com/docs/database/rest/save-data#section-conditional-requests); nevyžaduje nové Rules nebo schéma. Reprodukce M7/M16 zachována na přesných main funkcích8fc7eec, kandidát odmítá souběžné přepsání/smazání; M8/M9/M15 nadále testovány. Účet/generace se kontroluje před GET, po decode a před mutací.
+
+Překážka M7/M16 těchto dvou cest odstraněna; budoucí10f2b může zachovat explicitní opt-in transportní rozhraní a doménová rozhodnutí v aplikaci. Není tím schváleno její zahájení. Ostatní nepodmíněné match/soutěžní writery, nejasný ACK, idempotence a mezivětvová atomicita zůstávají samostatné limity; žádný nový serverový protokol implementován nebyl. Návrat revertem v novém vydání bez datové migrace, s návratem původního rizika. Bez produkce/merge/deploymentu; historická evidence níže nezměněna.
+
 ## Aktualizace 9. 12. 2026 — M15 / 10f2a-3, kandidát v4.51.144
 
 M15 opraven odstraněním potlačení chyb preflight GET; legitimní úspěšný null zůstává zachován. Baseline ea00b5c/v143, jedna funkční řádka + verze a cílené regrese. PR93 a sportovní logika nedotčeny; bez produkce/merge/deploymentu.

@@ -1,3 +1,7 @@
+# Active-backup CAS — kandidát v4.51.145 / 10f2a-4
+
+Jen saveActiveMatchCloudBackupNow a removeActiveMatchCloudBackup vytvářejí generační context withEtag. By-id reader vyžádá X-Firebase-ETag a vrátí {value,etag}; po JSON prověří context. Mutace s tímto příznakem vyžaduje neprázdný expectedEtag a předá jej beze změny v If-Match. Ostatní GET vracejí původní raw JSON, ostatní mutace zůstávají nepodmíněné. Metadata ETag se neukládají do zápasu. Chyba/412 nemá retry/rollback/fallback. Preflight navíc odmítá již dokončené/čekající/opravované výsledky. M15 fail-closed, M8/M9 a generační kontroly zachovány; CAS neřeší nejasný ACK ani ostatní writery. 10f2b nezačata.
+
 # M15 — kandidát v4.51.144 / 10f2a-3
 
 Aktivní cloudová záloha považuje za chybějící záznam pouze úspěšně dekódovaný null z existujícího by-id GET kontraktu. Chyby GET/Auth/decode se již netlumí na null; původní vnější catch vrací false bez PUT a bez lokální publikace. MatchWriteOperation, MatchCompletion a repository rozhraní nezměněny. M7/M16 a budoucí podmíněné zápisy jsou samostatné rozhodnutí; žádné automatické retry/rollback ani změna Rules. 10f2b nezahájena.

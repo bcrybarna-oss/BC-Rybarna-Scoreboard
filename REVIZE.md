@@ -1,3 +1,11 @@
+## Dominik – M7/M16: podmíněná aktivní cloudová záloha a cleanup (v4.51.145)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: Pouze active-backup PUT/DELETE používají opt-in GET s X-Firebase-ETag a následující If-Match. Chybějící ETag, chyba preflight nebo412 zastaví bez retry/rollback/fallback. Již dokončený/čekající/opravovaný výsledek se nepřepíše ani nesmaže. MatchesReadRepository vrací {value,etag} jen pro explicitní withEtag; ostatní čtení/writery zachovány. M8/M9/M15, MatchCompletion, generační context a recovery zachovány. Žádné Rules/schéma/sportovní změny nebo10f2b.
+Testy: Přesný baseline main8fc7eec a kandidát na stejném mock serveru: souběžné dokončení mezi GET a PUT/DELETE, platné operace,412, chybějící ETag,GET403, null, dokončený stav a změna identity. Produkční778 PASS/0 FAIL/3 SKIP, baseline2 safety FAIL → kandidát PASS; browser1440/390/320 conditional PUT/DELETE, dokončení/recovery, release/diff PASS; GitHub CI ve finálním PR. Experimentální vady odděleně.
+Nasazení: Kandidát145 z origin/main8fc7eec/v144 (PR96), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez změny uložených dat.
+Omezení: CAS chrání konkrétní uzel v okamžiku PUT/DELETE, není idempotentní protokol ani zámek pro ostatní writery. Nejasný ACK zůstává nejasný; ostatní match/soutěžní writery neměníme. Živé Auth/Rules a fyzické telefony neověřeny;10f2b nezačata.
+
 ## Dominik – M15: bezpečný preflight aktivní cloudové zálohy (v4.51.144)
 Zadavatel: Dominik
 Datum: 9. 12. 2026
