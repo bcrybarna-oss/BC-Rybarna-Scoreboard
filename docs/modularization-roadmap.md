@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 — M15 / 10f2a-3, kandidát v4.51.144
+
+M15 fail-open GET opraven minimálním diffem; M8/M9 zachovány. [M7/M16: dvě varianty, doporučený cílený CAS a hranice před10f2b](data-layer-stage-10-plan.md). M7/M16 nejsou opravené,10f2b nezahájena. Bez změn Rules/schématu, produkčních operací, merge/deploymentu. Starší evidence níže je historie.
+
 ## Aktualizace 9. 12. 2026 — oprava 10f2a-2, kandidát v4.51.143
 
 Na main7015cb4/v142 navazuje oprava M8/M9 s ověřenou per-attempt lokální kopií a explicitním výsledkem primárního zápisu odděleným od soutěže/cleanupu. [Kontrakt, reload, ověření a návrat](match-completion-10f2a-2.md). Nejde o MatchesWriteRepository. M7/M15/M16 a serverová atomická/idempotentní ochrana zůstávají otevřené;10f2b/10f3 nezahájeny. Bez produkce, merge a nasazení; návrat revertem s uchováním nevyřešených lokálních kopií. Starší plány a evidence níže jsou historie.

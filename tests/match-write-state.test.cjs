@@ -56,7 +56,7 @@ test('valid success retains complete payload/unknown fields, cache and effects w
 test('M8 audit reproduction retained; candidate keeps confirmed match closed after tournament412',async()=>{
  for(const old of [true,false]){const h=harness(old);h.c.match=game({tournamentLink:{tournamentId:'t',tournamentMatchId:'tm'}});let server;h.response=async(u,opts)=>{server=JSON.parse(opts.body);return {ok:true,json:async()=>clone(server)};};h.c.saveSecureTournament=async()=>{throw Error('TOURNAMENT_SECURE_412');};await h.c.autoFinalizeTournamentMatch();assert.equal(server.status,'complete');assert.equal(h.c.match.status,old?null:'complete');assert.equal(h.c.match.endedAt,old?null:game().endedAt);assert.equal(h.ui.some(x=>x[0]==='autosaveCurrent'),old);}
 });
-for(const mode of ['success','preflight-fail','concurrent-completion','delete-after-completion'])test('scope boundary: unchanged active-backup protocol '+mode+' (no server safety claim)',async()=>{
+for(const mode of ['success','concurrent-completion','delete-after-completion'])test('scope boundary: unchanged active-backup protocol '+mode+' (no server safety claim)',async()=>{
  const outcomes=[];for(const old of [true,false]){const h=harness(old),active=game({status:'playing',endedAt:null,winner:null});h.c.match=active;let server=clone(active);h.response=async(u,opts)=>{if((opts.method||'GET')==='GET'){if(mode==='preflight-fail')return {ok:false,status:503};const value=clone(server);return {ok:true,json:async()=>{if(mode.includes('completion'))server=game();return value;}};}server=opts.method==='DELETE'?null:JSON.parse(opts.body);return {ok:true,json:async()=>clone(server)};};const result=mode==='delete-after-completion'?await h.c.removeActiveMatchCloudBackup(active.id):await h.c.saveActiveMatchCloudBackupNow(active);outcomes.push({result,calls:h.calls,server,ui:h.ui});assert.equal(h.calls.length,2);assert.equal(h.calls[1].headers['If-Match'],undefined);}assert.deepEqual(clone(outcomes[1]),clone(outcomes[0]));
 });
 
@@ -83,4 +83,23 @@ test('M9 audit reproduction retained; candidate preserves UNKNOWN without reopen
 
 test('direct LIVE UI return after stale refresh is quiet and cannot render B',async()=>{
  for(const old of [true,false]){const h=harness(old),gate=deferred();vm.runInContext(old?baseline.functions['window.deleteLiveMatchFromLivescore']:topFunction(source,'window.deleteLiveMatchFromLivescore'),h.c);h.c.loadCloudLiveMatches=()=>gate.promise;const task=h.c.window.deleteLiveMatchFromLivescore('gone');await tick();h.change();h.ui.length=0;gate.resolve();await task;assert.equal(h.ui.some(x=>x[0]==='renderLive'),old);}
+});
+
+// M15: exact current-main backup body; no production network or new harness.
+const backupBaseline=require('./fixtures/active-backup-main-ea00b5c.json');
+assert.equal(require('node:crypto').createHash('sha256').update(backupBaseline.function).digest('hex'),backupBaseline.functionSha256);
+for(const fault of [401,403,503,'network','decode','auth-denied','auth-throws'])test('M15 exact main baseline unsafe -> candidate stops after failed preflight '+fault,async()=>{
+ for(const old of [true,false]){
+  const h=harness();if(old)vm.runInContext(backupBaseline.function,h.c);
+  h.c.match=game({status:'playing',endedAt:null,winner:null});const before=clone(h.c.match);let authCalls=0;
+  h.c.ensureCloudToken=async()=>{authCalls++;if(authCalls===1&&fault==='auth-denied')return false;if(authCalls===1&&fault==='auth-throws')throw Error('AUTH_NETWORK');return true;};
+  h.response=async(u,o)=>{if((o.method||'GET')==='GET'){if(fault==='network')throw TypeError('OFFLINE');if(typeof fault==='number')return {ok:false,status:fault};if(fault==='decode')return {ok:true,status:200,json:async()=>{throw SyntaxError('INVALID_JSON');}};}return {ok:true,status:200,json:async()=>null};};
+  assert.equal(await h.c.saveActiveMatchCloudBackupNow(),old);
+  assert.equal(h.calls.filter(c=>c.method==='PUT').length,old?1:0);
+  assert.equal(authCalls,old?2:1);assert.deepEqual(clone(h.c.match),before);assert.equal(h.store.size,0);
+  assert.equal(h.ui.some(x=>x[0]==='recovery'),false);assert.equal(vm.runInContext('activeMatchBackupFlights.size',h.c),0);
+ }
+});
+test('M15 successful null GET remains a legitimate missing backup and permits the unchanged PUT',async()=>{
+ const results=[];for(const old of [true,false]){const h=harness();if(old)vm.runInContext(backupBaseline.function,h.c);h.c.match=game({status:'playing',endedAt:null,winner:null});h.response=async()=>({ok:true,status:200,json:async()=>null});assert.equal(await h.c.saveActiveMatchCloudBackupNow(),true);assert.deepEqual(h.calls.map(c=>c.method),['GET','PUT']);assert.deepEqual(h.calls[1].body.future,{zero:0,nil:null});results.push(clone(h.calls));}assert.deepEqual(results[1],results[0]);
 });
