@@ -593,7 +593,7 @@ Omezení: Živý cloudový #9 a produkčníAuth/Firebase neověřeny; skutečný
 Zadavatel: Dominik
 Datum: 24. 10. 2026
 Změny: Ve stejném kandidátu96/PR34 doplněna čistá rekonstrukce všech8racků ze skutečných break/game-ball records, přeživších událostí skóre a prefixových undo snapshotů. SharedAPI aPushout vrací own break wins SK2/4,CZ1/4 a losses2/3. Kanonický ledger má přednost, snapshoty se nesčítají, neúplná/konfliktní historie zůstává unknown. Herní data ani správná vazba se nemění.
-Testy:14/14 cílených PASS, celá Node225/227 pouze známé preview-match-reload-recovery:50,106. Aktuální index a skutečný úplný export desktop/mobil všech14metrik/A2/páry/PNG/PDF/XLSX PASS; nezávislá kontrola2listů/9hodnot/1920×1080/16:9/pixelovéshody PASS,0Firebase/0zápisů/0JS chyb. CI není plně zelené.
+Testy:14/14 cílených PASS, celá Node225/227 pouze známé preview-match-reload-recovery:50,106. Aktuální index a skutečný úplný export desktop/mobil všech13metrik/A2/páry/PNG/PDF/XLSX PASS; nezávislá kontrola2listů/9hodnot/1920×1080/16:9/pixelovéshody PASS,0Firebase/0zápisů/0JS chyb. CI není plně zelené.
 Nasazení: Pushnuto ee428999a2d525296b50d63c1baaf25642dfbc58 ve stejném draft PR #34. CI40129989648 release success, Node222PASS/2známéFAIL/3soukroméSKIP ze227. Následný dokumentační commit nemění otestovaný kód. Neslučovat a nenasazovat. Produkce95 beze změny. Tabulka rackových důkazů docs/federal-fixture-9-rack-reconstruction.md.
 Omezení: Historický fallback je úzký na kompletní legální game-ball řetězec9/10-ball, neodhaduje esa/faulová/manuální ukončení bez kanonického důkazu. ŽiváAuth/Firebase/fyzickýiPhone/Excel/OBS neověřeny.
 
@@ -601,7 +601,7 @@ Omezení: Historický fallback je úzký na kompletní legální game-ball řet�
 Zadavatel: Dominik
 Datum: 24. 10. 2026
 Změny: Čtecí kompatibilita explicitních původních strků běžného počítadla ve společném FC API místo přeskočení evidence bez v2 markeru. Skutečný zápas #9 vrací SK48/51 a48 koulí, CZ12/14 a12 koulí; report i Pushout používají stejné API. Neznámý údaj není falešná nula. Uložená data ani správná vazba se nemění, žádná migrace nebo odhad racků. Aktivní verze96.
-Testy: Regrese selže na origin/main (0 místo48), oprava PASS; cílené69/69, celá Node219/221 pouze dvě známé preview-match-reload-recovery:50,106. Browser skutečného exportu všech14metrik/A2/páry/desktop/mobil/PNG/PDF/XLSX PASS; nezávislá kontrola2listů/9hodnot/1920×1080/16:9 a shodyPDFpixelů PASS. Tři zálohy dokazují změnu pouze federalCupLink; soubory neměněny,0Firebase/0zápisů/0JSchyb. CI není plně zelené.
+Testy: Regrese selže na origin/main (0 místo48), oprava PASS; cílené69/69, celá Node219/221 pouze dvě známé preview-match-reload-recovery:50,106. Browser skutečného exportu všech13metrik/A2/páry/desktop/mobil/PNG/PDF/XLSX PASS; nezávislá kontrola2listů/9hodnot/1920×1080/16:9 a shodyPDFpixelů PASS. Tři zálohy dokazují změnu pouze federalCupLink; soubory neměněny,0Firebase/0zápisů/0JSchyb. CI není plně zelené.
 Nasazení: Otestováno a pushnuto jako33719159e2c08cc270c30cc1cadd62e36992579c v existujícím draft PR #34. CI40127936545 release success, Node217PASS/2známéFAIL/2soukroméSKIP ze221; celý federal-evidence-browser PASS. Následná dokumentace nemění aplikační kód. Neslučovat a nenasazovat. Produkce v4.51.95 RC beze změny. Diagnóza docs/federal-fixture-9-statistics-diagnosis.md.
 Omezení: Výhry/prohry při vlastním rozstřelu oprávněně neznámé bez ledgeru výsledků racků. Interní partial/legacy zachováno. Živá Auth/Firebase relace, fyzický iPhone/Excel/OBS neověřeny.
 
