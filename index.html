@@ -1070,26 +1070,26 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.141"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.141"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.142"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.142"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.141"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.141"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.141"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.141"></script>
-<script src="assets/js/online-presence.js?v=4.51.141"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.141"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.141"></script>
-<script src="assets/js/players-write-repository.js?v=4.51.141"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.141"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.141"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.141"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.141"></script>
-<script src="assets/js/match-challenges.js?v=4.51.141"></script>
-<script src="assets/js/notification-center.js?v=4.51.141"></script>
-<script src="assets/js/local-persistence-repository.js?v=4.51.141"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.141"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.141"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.142"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.142"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.142"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.142"></script>
+<script src="assets/js/online-presence.js?v=4.51.142"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.142"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.142"></script>
+<script src="assets/js/players-write-repository.js?v=4.51.142"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.142"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.142"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.142"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.142"></script>
+<script src="assets/js/match-challenges.js?v=4.51.142"></script>
+<script src="assets/js/notification-center.js?v=4.51.142"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.142"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.142"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.142"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3205,7 +3205,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.141</small>
+        <small class="modern-brand-version">v4.51.142</small>
       </div>
     </div>
     <div class="nav">
@@ -3824,7 +3824,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.141</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.142</div>
         </div>
       </div>
     </div>
@@ -6602,7 +6602,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.141</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.142</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -7085,7 +7085,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
 
-  async function saveActiveMatchCloudBackupNow(m=match){
+  async function saveActiveMatchCloudBackupNow(m=match,operation=matchWriteOperation()){
     if(!m || !m.id || m.endedAt || !cloudUid)return false;
     if(!editableMatchOwnedByCurrentUser(m))return false;
 
@@ -7099,15 +7099,15 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     try{
       // Pojistka proti katastrofickému přepsání: pokud už cloud obsahuje
       // výrazně pokročilejší stav stejného zápasu, nulový/resetovaný stav ho nesmí přepsat.
-      const existing=await secureMatchRequest(copy.id,'GET').catch(()=>null);
+      const existing=await secureMatchRequest(copy.id,'GET',null,operation).catch(()=>null);operation.check();
       if(existing && !existing.endedAt && catastrophicActiveMatchRegression(copy,existing)){
         console.error('BLOCKED REGRESSIVE ACTIVE MATCH BACKUP',copy.id,copy.scores,existing.scores);
         recordActiveMatchRecoverySnapshot(existing);
         return false;
       }
-      await secureMatchRequest(copy.id,'PUT',copy);
+      await secureMatchRequest(copy.id,'PUT',copy,operation);operation.check();
       return true;
-    }catch(e){
+    }catch(e){if(!operation.current())return false;
       console.warn('Active match cloud backup:',e);
       return false;
     }
@@ -7115,16 +7115,17 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function scheduleActiveMatchCloudBackup(){
     if(!match || match.endedAt || !cloudUid)return;
+    const operation=matchWriteOperation(),target=match;
     clearTimeout(activeMatchCloudSaveTimer);
     activeMatchCloudSaveTimer=setTimeout(()=>{
-      saveActiveMatchCloudBackupNow(match);
+      if(operation.current()&&match===target)saveActiveMatchCloudBackupNow(target,operation);
     },420);
   }
 
-  async function removeActiveMatchCloudBackup(matchId){
+  async function removeActiveMatchCloudBackup(matchId,operation=matchWriteOperation()){
     if(!matchId || !cloudUid)return false;
     try{
-      const stored=await secureMatchRequest(matchId,'GET');
+      const stored=await secureMatchRequest(matchId,'GET',null,operation);operation.check();
       if(!stored)return false;
 
       // Bezpečnostní pojistka: nikdy nemažeme dokončený / historický zápas jen proto,
@@ -7132,9 +7133,9 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       const activeBackup=!!stored.activeResumeBackup || ['playing','active'].includes(stored.status);
       if(!activeBackup || stored.endedAt)return false;
 
-      await secureMatchRequest(matchId,'DELETE');
+      await secureMatchRequest(matchId,'DELETE',null,operation);operation.check();
       return true;
-    }catch(e){
+    }catch(e){if(!operation.current())return false;
       console.warn('Active match cloud backup delete:',e);
       return false;
     }
@@ -7165,13 +7166,16 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
 
-  async function removeLiveMatch(matchId){
+  async function removeLiveMatch(matchId,operation=null){
+    if(operation&&!operation.current())return;
     if(!matchId)return;
     try{
       await liveMatchRequest(matchId,'DELETE');
     }catch(e){
+      if(operation&&!operation.current())return;
       console.error('Live match delete:',e);
     }
+    if(operation&&!operation.current())return;
     cloudLiveMatches=cloudLiveMatches.filter(m=>m.id!==matchId);
   }
 
@@ -7761,7 +7765,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.141',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.142',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -7928,7 +7932,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     }
   }
 
-  async function currentIdToken(forceRefresh=false){
+  async function currentIdToken(forceRefresh=false,operation=null){
+    operation?.check();
     if(forceRefresh){
       let refresh=cloudRefreshToken;
       if(!refresh){
@@ -7937,16 +7942,20 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         if(!cloudUserEmail)cloudUserEmail=saved.email||'';
       }
       if(!refresh)return '';
-      await firebaseRefreshAuth(refresh);
-    }else if(!await ensureCloudToken()){
+      await firebaseRefreshAuth(refresh,operation);
+      operation?.check();
+    }else if(!await ensureCloudToken(operation)){
       return '';
     }
+    operation?.check();
     return cloudIdToken||'';
   }
 
-  async function firebaseAccountLookup(){
-    if(!await ensureCloudToken()) throw new Error('NO_AUTH');
+  async function firebaseAccountLookup(operation=null){
+    operation?.check();
+    if(!await ensureCloudToken(operation)) throw new Error('NO_AUTH');
 
+    operation?.check();
     const r=await fetch(
       'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+encodeURIComponent(FIREBASE_API_KEY),
       {
@@ -7955,12 +7964,15 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         body:JSON.stringify({idToken:cloudIdToken})
       }
     );
+    operation?.check();
     const j=await r.json();
+    operation?.check();
     if(!r.ok) throw new Error((j.error&&j.error.message)||'LOOKUP_FAILED');
 
     const user=(j.users&&j.users[0])||null;
     if(user){
       const uid=user.localId||cloudUid||'';
+      if(operation&&uid!==cloudUid)return user;
       if(uid!==cloudUid)cloudSessionGeneration++;
       cloudUid=uid;
       cloudUserEmail=user.email||cloudUserEmail||'';
@@ -8404,15 +8416,18 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return m;
   }
 
-  async function secureMatchConfirmationRequest(matchId,uid,value){
+  async function secureMatchConfirmationRequest(matchId,uid,value,operation=matchWriteOperation()){
+    operation.check();
     if(!matchId || !uid)throw new Error('CONFIRMATION_INVALID');
 
     // Před každým potvrzením obnovíme token, aby Firebase neposuzovala starou session.
-    let token=await currentIdToken(true);
+    let token=await currentIdToken(true,operation);
+    operation.check();
     if(!token)throw new Error('NO_AUTH');
 
     // Ověříme skutečné UID účtu, kterým je požadavek autorizovaný.
-    const account=await firebaseAccountLookup();
+    const account=await firebaseAccountLookup(operation);
+    operation.check();
     const actualUid=String(account?.localId||cloudUid||'').trim();
     const expectedUid=String(uid||'').trim();
     if(!actualUid)throw new Error('NO_AUTH_UID');
@@ -8430,14 +8445,19 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       body:JSON.stringify(value)
     });
     if(!r.ok)throw new Error('MATCH_CONFIRM_'+r.status+': '+await r.text().catch(()=>''));
+    operation.check(true);
+    secureMatchesLoader.invalidate();
     return {ok:true,uid:actualUid};
   }
 
+  let resultConfirmationOperation=null;
   let pendingOwnResultConfirmationResolve=null;
   let pendingInboxConfirmationMatchId=null;
   const postponedResultConfirmationIds=new Set();
 
-  function showOwnResultConfirmation(m){
+  function showOwnResultConfirmation(m,operation=matchWriteOperation()){
+    operation.check();
+    resultConfirmationOperation=operation;
     return new Promise(resolve=>{
       pendingOwnResultConfirmationResolve=resolve;
       pendingInboxConfirmationMatchId=null;
@@ -8471,6 +8491,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const m=pendingConfirmationMatchesForCurrentUser()[0];
     if(!m)return;
 
+    resultConfirmationOperation=matchWriteOperation();
     pendingInboxConfirmationMatchId=m.id;
     $('resultConfirmationText').textContent=
       (m.playerNames?.[0]||'Hráč 1')+' '+(m.scores?.[0]||0)+' : '+(m.scores?.[1]||0)+' '+(m.playerNames?.[1]||'Hráč 2');
@@ -8485,6 +8506,8 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
   async function respondToInboxMatchConfirmation(value){
+    const operation=resultConfirmationOperation||matchWriteOperation();
+    if(!operation.current())return;
     const id=pendingInboxConfirmationMatchId;
     const m=(data.matches||[]).find(x=>x.id===id);
     if(!id || !m || !cloudUid)return;
@@ -8492,24 +8515,23 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const acceptBtn=$('resultConfirmationAccept');
     const rejectBtn=$('resultConfirmationReject');
     const laterBtn=$('resultConfirmationLater');
-    if(acceptBtn)acceptBtn.disabled=true;
-    if(rejectBtn)rejectBtn.disabled=true;
+    const releaseAccept=operation.busy(acceptBtn),releaseReject=operation.busy(rejectBtn);
     if(laterBtn)laterBtn.classList.add('hidden');
     $('resultConfirmationHelp').textContent='Ukládám rozhodnutí…';
 
     try{
-      await secureMatchConfirmationRequest(id,cloudUid,value);
+      await secureMatchConfirmationRequest(id,cloudUid,value,operation);operation.check();
       m.confirmations=m.confirmations||{};
       m.confirmations[cloudUid]=value;
       applyEffectiveConfirmationStatus(m);
       $('resultConfirmationModal').classList.remove('show');
       pendingInboxConfirmationMatchId=null;
 
-      await loadSecureMatches();
+      await loadSecureMatches();operation.check();
       try{
         reconcileTournamentResultsFromMatches();
         renderTournament();
-      }catch(e){}
+      }catch(e){if(!operation.current())return;}
 
       renderHistory();
       renderStats();
@@ -8517,11 +8539,10 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         ? (matchConfirmationComplete(m)?'Výsledek byl potvrzen oběma hráči.':'Tvoje potvrzení bylo uloženo.')
         : 'Výsledek byl odmítnut a vrácen zapisujícímu hráči k opravě.');
 
-      setTimeout(maybeShowPendingResultConfirmation,120);
-    }catch(e){
+      setTimeout(()=>{if(operation.current())maybeShowPendingResultConfirmation();},120);
+    }catch(e){if(!operation.current())return;
       console.error('Match confirmation:',e);
-      if(acceptBtn)acceptBtn.disabled=false;
-      if(rejectBtn)rejectBtn.disabled=false;
+      releaseAccept();releaseReject();
       if(laterBtn)laterBtn.classList.remove('hidden');
 
       const msg=String(e?.message||e||'');
@@ -8547,17 +8568,50 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     authorize:context=>ensureCloudToken(context),authenticated:()=>cloudAuthenticated,
     url:resource=>cloudUrl(resource),now:()=>Date.now(),fetch:(...args)=>fetch(...args)
   });
+  // A local ticket protects continuations; it cannot cancel an already sent server write.
+  function matchWriteOperation(parent=null){
+    const identity=JSON.stringify(secureSeriesIdentity());let valid=true;
+    const current=()=>valid&&(valid=identity===JSON.stringify(secureSeriesIdentity())&&(!parent||parent.current()));
+    const check=(serverWriteConfirmed=false)=>{
+      if(!current())throw Object.assign(new Error('MATCHES_IDENTITY_CHANGED'),{serverWriteConfirmed});
+    };
+    const operation={current,check,busy:button=>{
+      check();if(!button)return ()=>{};
+      button.matchWriteOperation=operation;button.disabled=true;
+      return ()=>{if(button.matchWriteOperation===operation&&current()){delete button.matchWriteOperation;button.disabled=false;}};
+    }};
+    return operation;
+  }
+
+  function syncMatchWriteUI(){
+    for(const id of ['matchMetadataAdminSave','resultConfirmationAccept','resultConfirmationReject']){
+      const button=$(id),owner=button?.matchWriteOperation;
+      if(owner&&!owner.current()){delete button.matchWriteOperation;button.disabled=false;}
+    }
+    if(resultConfirmationOperation&&!resultConfirmationOperation.current()){
+      resultConfirmationOperation=null;
+      const resolve=pendingOwnResultConfirmationResolve;pendingOwnResultConfirmationResolve=null;
+      pendingInboxConfirmationMatchId=null;
+      $('resultConfirmationModal')?.classList.remove('show');
+      resolve?.(false);
+    }
+  }
+
   async function secureMatchRequest(matchId,method,body=null,readContext=null){
     if(method==='GET')return secureMatchesReader.readById(matchId,body,readContext);
-    // Only the historical repair triggered by a collection read passes this context.
-    if(readContext&&!readContext.current())throw new Error('MATCHES_IDENTITY_CHANGED');
-    if(!await ensureCloudToken(readContext)) throw new Error('NO_AUTH');
-    if(readContext&&!readContext.current())throw new Error('MATCHES_IDENTITY_CHANGED');
+    const operation=matchWriteOperation(readContext);
+    operation.check();
+    if(!await ensureCloudToken(operation))throw new Error('NO_AUTH');
+    operation.check();
     const opts={method,headers:{'Content-Type':'application/json'},cache:'no-store'};
     if(body!==null) opts.body=JSON.stringify(body);
     const r=await fetch(cloudUrl('matches/'+matchId),opts);
-    if(!r.ok) throw new Error('MATCH_SECURE_'+r.status);
-    return await r.json();
+    if(!r.ok)throw new Error('MATCH_SECURE_'+r.status);
+    operation.check(true);
+    if(!readContext?.readRepair)secureMatchesLoader.invalidate();
+    const value=await r.json();
+    operation.check(true);
+    return value;
   }
 
 
@@ -8588,23 +8642,25 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   if(!window.MatchesLoadController?.create)throw new Error('MATCHES_LOAD_CONTROLLER_MODULE_UNAVAILABLE');
   const secureMatchesLoader=window.MatchesLoadController.create({
-    identity:()=>({generation:cloudSessionGeneration,uid:cloudUid}),authenticated:()=>cloudAuthenticated,
+    identity:()=>secureSeriesIdentity(),authenticated:()=>cloudAuthenticated,
     readCollection:context=>secureMatchesReader.readCollection(context),
     publish:matches=>{data.matches=matches;},matches:()=>data.matches,
     repair:matches=>applyKnownHistoricalMatchMetadataRepairs(matches),normalize:m=>{if(m.status==null)m.status='complete';applyEffectiveConfirmationStatus(m);},
     isAdmin:()=>currentUserIsSystemAdmin(),repairCandidates:matches=>matches.filter(m=>m?.metadataCompatibilityRepair==='MR_DOUBLES_2026_09_19'),
-    repairWrite:(m,context)=>secureMatchRequest(m.id,'PUT',m,context),repairError:e=>console.warn('Historical metadata repair save:',e),
+    repairWrite:(m,context)=>secureMatchRequest(m.id,'PUT',m,{...context,readRepair:true}),repairError:e=>console.warn('Historical metadata repair save:',e),
     cache:()=>localPersistence.writeDataRaw(JSON.stringify(data)),schedule:(callback,delay)=>setTimeout(callback,delay),
     confirm:()=>maybeShowPendingResultConfirmation(),render:()=>{if(typeof window.renderModernHome==='function')window.renderModernHome();}
   });
   function loadSecureMatches(){return secureMatchesLoader.load();}
 
-  async function saveSecureMatch(savedMatch){
+  async function saveSecureMatch(savedMatch,operation=matchWriteOperation()){
+    operation.check();
     const copy=JSON.parse(JSON.stringify(savedMatch));
     if(!copy.id) throw new Error('MATCH_INVALID');
     if(!copy.createdByUid) copy.createdByUid=cloudUid;
     copy.updatedAt=new Date().toISOString();
-    await secureMatchRequest(copy.id,'PUT',copy);
+    await secureMatchRequest(copy.id,'PUT',copy,operation);
+    operation.check(true);
     const i=(data.matches||[]).findIndex(m=>m.id===copy.id);
     if(i>=0)data.matches[i]=copy; else data.matches.push(copy);
     try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
@@ -8617,10 +8673,12 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return copy;
   }
 
-  async function deleteSecureMatch(matchId){
+  async function deleteSecureMatch(matchId,operation=matchWriteOperation()){
+    operation.check();
     // Defense in depth: i přímé zavolání funkce z konzole musí projít admin kontrolou.
     if(!currentUserIsSystemAdmin()) throw new Error('ADMIN_ONLY');
-    await secureMatchRequest(matchId,'DELETE');
+    await secureMatchRequest(matchId,'DELETE',null,operation);
+    operation.check(true);
     data.matches=(data.matches||[]).filter(m=>m.id!==matchId);
     try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     try{if(typeof window.renderModernHome==='function')window.renderModernHome();}catch(e){}
@@ -9370,6 +9428,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function refreshAccountUI(){
     window.syncNotificationIdentity?.();
     syncProfileOperationUI();
+    syncMatchWriteUI();
     window.syncOnlinePresence?.();
     securePlayersReader.syncIdentity();
     syncSecureSeriesIdentity();
@@ -14910,6 +14969,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
   $('simpleStreamBreaker').onclick=changeRackBreaker;
 
   $('resultConfirmationAccept').onclick=async()=>{
+    if(resultConfirmationOperation&&!resultConfirmationOperation.current()){syncMatchWriteUI();return;}
     if(pendingOwnResultConfirmationResolve){
       const resolve=pendingOwnResultConfirmationResolve;
       pendingOwnResultConfirmationResolve=null;
@@ -14921,6 +14981,7 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
   };
 
   $('resultConfirmationReject').onclick=async()=>{
+    if(resultConfirmationOperation&&!resultConfirmationOperation.current()){syncMatchWriteUI();return;}
     if(pendingOwnResultConfirmationResolve){
       const resolve=pendingOwnResultConfirmationResolve;
       pendingOwnResultConfirmationResolve=null;
@@ -14952,6 +15013,8 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
   };
 
   $('cancelMatch').onclick=async()=>{
+    const operation=matchWriteOperation();
+    try{
     if(!match) return;
     if(!confirm('Opravdu zrušit rozehraný zápas? Nebude uložen a žádné jeho statistiky se nezapočítají.')) return;
     stopTimer();
@@ -14959,10 +15022,10 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     clearTimeout(activeMatchCloudSaveTimer);
     const cancelledLiveId=match.id;
     const hadStream=!!match.streamEnabled;
-    await removeLiveMatch(cancelledLiveId);
-    await removeActiveMatchCloudBackup(cancelledLiveId);
+    await removeLiveMatch(cancelledLiveId,operation);operation.check();
+    await removeActiveMatchCloudBackup(cancelledLiveId,operation);operation.check();
     removeDeviceActiveMatch(cancelledLiveId);
-    if(hadStream)await clearStreamState(cancelledLiveId);
+    if(hadStream)await clearStreamState(cancelledLiveId);operation.check();
     match=null;
     saveDeviceActiveMatch(null);
     data.currentMatch=null;
@@ -14970,13 +15033,15 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     showScreen('setup');
     renderLive();
     toast('Zápas byl zrušen bez uložení.');
+      }catch(error){if(operation.current())throw error;}
   };
 
   let tournamentAutoFinalizeInProgress=false;
 
-  async function autoFinalizeTournamentMatch(){
-    if(tournamentAutoFinalizeInProgress || !match?.tournamentLink)return;
-    tournamentAutoFinalizeInProgress=true;
+  async function autoFinalizeTournamentMatch(operation=matchWriteOperation()){
+    operation.check();
+    if((tournamentAutoFinalizeInProgress&&tournamentAutoFinalizeInProgress.current()) || !match?.tournamentLink)return;
+    tournamentAutoFinalizeInProgress=operation;
 
     const tournamentId=match.tournamentLink.tournamentId;
     forcedTournamentReturnId=tournamentId;
@@ -14984,7 +15049,8 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
     postMatchTournamentId=tournamentId;
 
     try{
-      const ok=await persistFinishedMatch();
+      const ok=await persistFinishedMatch(operation);
+      if(!operation.current())return;
       if(!ok){
         // Nenechávat uživatele na zamrzlém ukončeném zápase.
         if(match){
@@ -15019,14 +15085,17 @@ const isFourteen=match.discipline==='14.1' && !simpleCounter;
 
       renderTournament();
       await returnToTournamentDetail(tournamentId);
+      if(!operation.current())return;
 
       // Pokud processTournamentResult vytvořil informační okno výsledku,
       // necháme jej nad detailem turnaje zobrazené.
       toast('Výsledek uložen. Pokračuj v turnaji.');
     }finally{
-      tournamentAutoFinalizeInProgress=false;
-      postMatchReturnScreen=null;
-      postMatchTournamentId=null;
+      if(tournamentAutoFinalizeInProgress===operation)tournamentAutoFinalizeInProgress=false;
+      if(operation.current()){
+        postMatchReturnScreen=null;
+        postMatchTournamentId=null;
+      }
     }
   }
 
@@ -15158,6 +15227,8 @@ $('winnerText').textContent = match.solo14
     startLiveHeartbeat();
   };
   $('winnerClose').onclick=async()=>{
+    const operation=matchWriteOperation();
+    try{
     const completedTournamentId=
       match?.tournamentLink?.tournamentId ||
       forcedTournamentReturnId ||
@@ -15170,7 +15241,7 @@ $('winnerText').textContent = match.solo14
 
     $('winnerModal').classList.remove('show');
 
-    const ok=await persistFinishedMatch();
+    const ok=await persistFinishedMatch(operation);operation.check();
     if(!ok){
       $('winnerModal').classList.add('show');
       return;
@@ -15188,7 +15259,7 @@ $('winnerText').textContent = match.solo14
 
       const targetTournamentId=postMatchTournamentId||selectedTournamentId||null;
       renderTournament();
-      await returnToTournamentDetail(targetTournamentId);
+      await returnToTournamentDetail(targetTournamentId);operation.check();
       toast('Výsledek uložen. Pokračuj v turnaji.');
     }else if(postMatchReturnScreen==='league'){
       renderLeague();
@@ -15200,9 +15271,11 @@ $('winnerText').textContent = match.solo14
 
     postMatchReturnScreen=null;
     postMatchTournamentId=null;
+      }catch(error){if(operation.current())throw error;}
   };
 
-  async function persistFinishedMatch(){
+  async function persistFinishedMatch(operation=matchWriteOperation()){
+    operation.check();
     if(!match) return false;
 
     const finished=JSON.parse(JSON.stringify(match));
@@ -15217,7 +15290,8 @@ $('winnerText').textContent = match.solo14
       confirmationUids.length===2;
 
     if(dualConfirmation){
-      const accepted=await showOwnResultConfirmation(finished);
+      const accepted=await showOwnResultConfirmation(finished,operation);
+      if(!operation.current())return false;
       if(!accepted){
         toast('Výsledek zatím nebyl uložen.');
         return false;
@@ -15243,8 +15317,10 @@ $('winnerText').textContent = match.solo14
     }
 
     try{
-      await saveSecureMatch(finished);
+      await saveSecureMatch(finished,operation);
+      if(!operation.current())return false;
     }catch(e){
+      if(!operation.current())return false;
       console.error(e);
       toast('Zápas se nepodařilo uložit do cloudu: '+String(e.message||e));
       return false;
@@ -15255,6 +15331,7 @@ $('winnerText').textContent = match.solo14
       const resultScope=JSON.stringify(secureSeriesIdentity());
       try{
         const fresh=await readSecureTournament(finished.tournamentLink.tournamentId);
+        if(!operation.current())return false;
         if(!fresh.etag)throw Error('TOURNAMENT_ETAG_MISSING');
         const index=data.tournaments.findIndex(t=>t.id===fresh.value.id);
         if(index<0)data.tournaments.push(fresh.value);else data.tournaments[index]=fresh.value;
@@ -15277,9 +15354,9 @@ $('winnerText').textContent = match.solo14
         // ani u staršího pavouka.
         try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
 
-        if(!alreadyDone)await saveSecureTournament(linkedTournament,{current:fresh.current,expectedEtag:fresh.etag});
+        if(!alreadyDone)await saveSecureTournament(linkedTournament,{current:()=>operation.current()&&fresh.current(),expectedEtag:fresh.etag});
       }catch(e){
-        if(resultScope!==JSON.stringify(secureSeriesIdentity()))return false;
+        if(!operation.current()||resultScope!==JSON.stringify(secureSeriesIdentity()))return false;
         $('tournamentResultModal').classList.remove('show');
         console.error('Tournament result processing/save:',e);
         toast('Chyba při ukládání výsledku turnaje: '+String(e.message||e));
@@ -15290,13 +15367,16 @@ $('winnerText').textContent = match.solo14
     if(finished.leagueLink && (finished.status||'complete')==='complete' && finished.winner!==null){
       try{
         await processLeagueResult(finished);
+        if(!operation.current())return false;
       }catch(e){
+        if(!operation.current())return false;
         console.error('League result processing:',e);
         toast('Zápas je uložený, ale nepodařilo se zapsat do Ligy Sever.');
         return false;
       }
     }
 
+    if(!operation.current())return false;
     data.currentMatch=null;
 
     const isIncomplete=(finished.status==='incomplete');
@@ -15329,9 +15409,11 @@ $('winnerText').textContent = match.solo14
 
     // Po opuštění počítadla musí být streamový overlay prázdný.
     if(finished.streamEnabled)await clearStreamState(finished.id);
+    if(!operation.current())return false;
 
     // Z obrazovky LIVE ho po ručním odchodu odstraníme; pokračovat lze z Výsledků.
-    await removeLiveMatch(finished.id);
+    await removeLiveMatch(finished.id,operation);
+    if(!operation.current())return false;
 
     try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
     saveData();
@@ -15652,17 +15734,18 @@ $('winnerText').textContent = match.solo14
   }
 
   window.resumeLocalMatch=async function(matchId){
+    const operation=matchWriteOperation();
     let saved=resumableMatchState(matchId);
 
     // Před obnovením porovnáme i chráněnou cloudovou kopii /matches/{id}.
     // LIVE payload je záměrně zkrácený a pro resume se nikdy nepoužívá.
     try{
-      const cloud=await secureMatchRequest(matchId,'GET');
+      const cloud=await secureMatchRequest(matchId,'GET',null,operation);operation.check();
       if(cloud && !cloud.endedAt && !['complete','pending_confirmation','needs_correction'].includes(cloud.status||'')){
         saved=betterResumableState(saved,cloud);
         if(cloud)recordActiveMatchRecoverySnapshot(cloud);
       }
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.warn('Resume cloud check:',e);
     }
 
@@ -15714,6 +15797,7 @@ $('winnerText').textContent = match.solo14
   }
 
   window.deleteTestMatchCompletely=async function(matchId){
+    const operation=matchWriteOperation();
     if(!currentUserIsSystemAdmin()){
       toast('Kompletní smazání testu může provést pouze SYSTEM ADMIN.');
       return;
@@ -15748,47 +15832,50 @@ $('winnerText').textContent = match.solo14
       return;
     }
 
-    const errors=[];
+    const errors=[];let archiveDeleted=false;
     const deletingCurrent=!!(match && match.id===matchId);
 
     try{
       if(deletingCurrent){
-        try{if(match.useClock)stopTimer();}catch(e){}
-        try{stopLiveHeartbeat();}catch(e){}
-        try{if(match.streamEnabled)await clearStreamState(matchId);}catch(e){}
+        try{if(match.useClock)stopTimer();}catch(e){if(!operation.current())return;}
+        try{stopLiveHeartbeat();}catch(e){if(!operation.current())return;}
+        try{if(match.streamEnabled)await clearStreamState(matchId);operation.check();}catch(e){if(!operation.current())return;}
       }
 
       try{
-        await liveMatchRequest(matchId,'DELETE');
-      }catch(e){
+        await liveMatchRequest(matchId,'DELETE');operation.check();
+      }catch(e){if(!operation.current())return;
         errors.push('LIVE: '+String(e.message||e));
       }
 
       try{
-        await secureMatchRequest(matchId,'DELETE');
-      }catch(e){
+        await secureMatchRequest(matchId,'DELETE',null,operation);operation.check();
+        archiveDeleted=true;
+      }catch(e){if(!operation.current())return;
         errors.push('/matches: '+String(e.message||e));
       }
 
-      try{removeDeviceActiveMatch(matchId);}catch(e){errors.push('lokální aktivní stav');}
-      try{removeActiveMatchRecovery(matchId);}catch(e){errors.push('recovery');}
+      if(archiveDeleted)try{removeDeviceActiveMatch(matchId);}catch(e){if(!operation.current())return;errors.push('lokální aktivní stav');}
+      if(archiveDeleted)try{removeActiveMatchRecovery(matchId);}catch(e){if(!operation.current())return;errors.push('recovery');}
 
       try{
         const hidden=hiddenLiveIdSet();
         if(hidden.delete(matchId))saveHiddenLiveIdSet(hidden);
-      }catch(e){}
+      }catch(e){if(!operation.current())return;}
 
-      data.matches=(data.matches||[]).filter(m=>m?.id!==matchId);
-      if(!Array.isArray(data.deletedMatchIds))data.deletedMatchIds=[];
-      if(!data.deletedMatchIds.includes(matchId))data.deletedMatchIds.push(matchId);
-
-      if(deletingCurrent){
-        match=null;
-        data.currentMatch=null;
-        try{localPersistence.removeActivePointer();}catch(e){}
+      if(archiveDeleted){
+        data.matches=(data.matches||[]).filter(m=>m?.id!==matchId);
+        if(!Array.isArray(data.deletedMatchIds))data.deletedMatchIds=[];
+        if(!data.deletedMatchIds.includes(matchId))data.deletedMatchIds.push(matchId);
       }
 
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      if(deletingCurrent&&archiveDeleted){
+        match=null;
+        data.currentMatch=null;
+        try{localPersistence.removeActivePointer();}catch(e){if(!operation.current())return;}
+      }
+
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())return;}
 
       cloudLiveMatches=cloudLiveMatches.filter(m=>m?.id!==matchId);
 
@@ -15797,17 +15884,17 @@ $('winnerText').textContent = match.solo14
         liveScoreSelectedId=null;
       }
 
-      try{await loadCloudLiveMatches(true);}catch(e){}
-      try{await loadSecureMatches();}catch(e){}
+      try{await loadCloudLiveMatches(true);operation.check();}catch(e){if(!operation.current())return;}
+      try{await loadSecureMatches();operation.check();}catch(e){if(!operation.current())return;}
 
       // loadSecureMatches může znovu načíst starou cache jen pokud DELETE selhal.
-      data.matches=(data.matches||[]).filter(m=>m?.id!==matchId);
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      if(archiveDeleted)data.matches=(data.matches||[]).filter(m=>m?.id!==matchId);
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())return;}
 
       renderLive();
       renderHistory();
       updateLiveNavStatus();
-      if(deletingCurrent)showScreen('setup');
+      if(deletingCurrent&&archiveDeleted)showScreen('setup');
 
       const stillLive=activeLiveMatches().some(m=>m?.id===matchId);
       if(stillLive || errors.length){
@@ -15820,17 +15907,18 @@ $('winnerText').textContent = match.solo14
       }
 
       toast('Testovací zápas byl kompletně smazán.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.error('Complete test match delete:',e);
       alert('Kompletní smazání selhalo: '+String(e.message||e)+'\n\nID: '+matchId);
     }
   };
 
   window.deleteLiveMatchFromLivescore=async function(matchId){
+    const operation=matchWriteOperation();
     const live=activeLiveMatches().find(x=>x.id===matchId);
     if(!live){
       toast('Tento LIVE zápas už není aktivní.');
-      await loadCloudLiveMatches(true);
+      await loadCloudLiveMatches(true);operation.check();
       renderLive();
       return;
     }
@@ -15855,13 +15943,13 @@ $('winnerText').textContent = match.solo14
 
     // Pokud už byla plná aktivní záloha načtena v data.matches, odstraníme ji i lokálně.
     data.matches=(data.matches||[]).filter(m=>!(m?.id===matchId && ['playing','active'].includes(m.status)));
-    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+    try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())return;}
 
-    try{await removeLiveMatch(matchId);}catch(e){}
-    await removeActiveMatchCloudBackup(matchId);
+    try{await removeLiveMatch(matchId,operation);operation.check();}catch(e){if(!operation.current())return;}
+    await removeActiveMatchCloudBackup(matchId,operation);operation.check();
 
     if(deletingCurrent){
-      if(hadStream)try{await clearStreamState(matchId);}catch(e){}
+      if(hadStream)try{await clearStreamState(matchId);operation.check();}catch(e){if(!operation.current())return;}
       match=null;
       data.currentMatch=null;
       saveDeviceActiveMatch(null);
@@ -15872,8 +15960,8 @@ $('winnerText').textContent = match.solo14
       liveScoreSelectedId=null;
     }
 
-    await loadCloudLiveMatches(true);
-    try{await loadSecureMatches();}catch(e){}
+    await loadCloudLiveMatches(true);operation.check();
+    try{await loadSecureMatches();operation.check();}catch(e){if(!operation.current())return;}
     renderLive();
     renderHistory();
 
@@ -24867,6 +24955,7 @@ function renderTournamentDetail(){
   };
 
   window.deleteTournamentWithMatches=async function(tid){
+    const operation=matchWriteOperation();
     const t=(data.tournaments||[]).find(x=>x.id===tid);
     if(!t)return;
 
@@ -24886,22 +24975,22 @@ function renderTournamentDetail(){
     try{
       // Nejprve smažeme případné samostatně uložené zápasy.
       for(const m of linked){
-        await deleteSecureMatch(m.id);
+        await deleteSecureMatch(m.id,operation);operation.check();
       }
 
       // Potom smažeme samotný turnaj z /tournaments.
-      await deleteSecureTournament(tid);
+      await deleteSecureTournament(tid);operation.check();
 
       data.matches=(data.matches||[]).filter(m=>!(m.tournamentLink && m.tournamentLink.tournamentId===tid));
       data.tournaments=(data.tournaments||[]).filter(x=>x.id!==tid);
 
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())return;}
 
       // Ověření skutečného stavu cloudu.
       await Promise.all([
         loadSecureMatches(),
         loadSecureTournaments()
-      ]);
+      ]);operation.check();
 
       if(selectedTournamentId===tid) selectedTournamentId=null;
       renderTournament();
@@ -24911,7 +25000,7 @@ function renderTournamentDetail(){
       renderPlayers();
 
       toast(count ? 'Turnaj i jeho zápasy byly smazány.' : 'Turnaj byl smazán.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.error('Tournament delete with matches:',e);
       toast('Mazání se nepodařilo dokončit: '+String(e.message||e));
     }
@@ -26598,6 +26687,8 @@ function openMatchStatsCard(m,isCurrent=false){
   };
 
   $('matchStatsClose').onclick=async()=>{
+    const operation=matchWriteOperation();
+    try{
     $('matchStatsModal').classList.remove('show');
 
     if(statsCardIsCurrent && match){
@@ -26606,7 +26697,7 @@ function openMatchStatsCard(m,isCurrent=false){
       const tournamentMatchId=match.tournamentLink?.tournamentMatchId||null;
       if(tournamentId) forcedTournamentReturnId=tournamentId;
 
-      const ok=await persistFinishedMatch();
+      const ok=await persistFinishedMatch(operation);operation.check();
       if(!ok){
         $('matchStatsModal').classList.add('show');
         return;
@@ -26661,6 +26752,7 @@ function openMatchStatsCard(m,isCurrent=false){
       statsCardMatch=null;
       statsCardIsCurrent=false;
     }
+      }catch(error){if(operation.current())throw error;}
   };
 
   function pdfSafeName(value){
@@ -27648,6 +27740,8 @@ function renderHistory(){
   };
 
   $('matchMetadataAdminSave').onclick=async()=>{
+    const operation=matchWriteOperation();
+    try{
     if(!currentUserIsSystemAdmin() || !metadataAdminMatchId)return;
     const m=(data.matches||[]).find(x=>x.id===metadataAdminMatchId);
     if(!m)return;
@@ -27687,22 +27781,23 @@ function renderHistory(){
     m.metadataEditedAt=new Date().toISOString();
     m.metadataEditedByUid=cloudUid||'';
 
-    btn.disabled=true;
+    const releaseBusy=operation.busy(btn);
     msg.textContent='Ukládám…';
     try{
-      await saveSecureMatch(m);
+      await saveSecureMatch(m,operation);operation.check();
       metadataAdminMatchId=null;
       $('matchMetadataAdminModal').classList.remove('show');
-      await loadSecureMatches();
+      await loadSecureMatches();operation.check();
       renderHistory();
       renderStats();
       toast('Informace zápasu byly opraveny.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.error('Match metadata repair:',e);
       msg.textContent='Uložení selhalo: '+String(e.message||e);
     }finally{
-      btn.disabled=false;
+      releaseBusy();
     }
+      }catch(error){if(operation.current())throw error;}
   };
 
   window.openMatchCorrection=function(id){
@@ -27724,6 +27819,8 @@ function renderHistory(){
   };
 
   $('matchCorrectionSave').onclick=async()=>{
+    const operation=matchWriteOperation();
+    try{
     const m=(data.matches||[]).find(x=>x.id===correctionMatchId);
     if(!m || m.createdByUid!==cloudUid)return;
 
@@ -27751,20 +27848,22 @@ function renderHistory(){
     m.updatedAt=new Date().toISOString();
 
     try{
-      await saveSecureMatch(m);
+      await saveSecureMatch(m,operation);operation.check();
       correctionMatchId=null;
       $('matchCorrectionModal').classList.remove('show');
-      await loadSecureMatches();
+      await loadSecureMatches();operation.check();
       renderHistory();
       renderStats();
       toast('Opravený výsledek byl znovu odeslán soupeři k potvrzení.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.error('Match correction save:',e);
       toast('Opravený výsledek se nepodařilo uložit.');
     }
+      }catch(error){if(operation.current())throw error;}
   };
 
   window.adminConfirmMatchResult=async function(id){
+    const operation=matchWriteOperation();
     if(!currentUserIsSystemAdmin()){
       toast('Tuto akci může provést pouze administrátor.');
       return;
@@ -27794,7 +27893,7 @@ function renderHistory(){
     m.status='complete';
 
     try{
-      m=await saveSecureMatch(m);
+      m=await saveSecureMatch(m,operation);operation.check();
 
       // Nepotvrzený turnajový zápas zatím pavouk neposunul.
       // Po admin potvrzení ho proto zpracujeme stejně jako běžně potvrzený výsledek.
@@ -27808,12 +27907,12 @@ function renderHistory(){
         if(!alreadyApplied){
           const linkedTournament=processTournamentResult(m);
           if(linkedTournament){
-            await saveSecureTournament(linkedTournament);
+            await saveSecureTournament(linkedTournament);operation.check();
           }
         }
       }
 
-      await loadSecureMatches();
+      await loadSecureMatches();operation.check();
       renderHistory();
       renderStats();
       renderPlayers();
@@ -27822,13 +27921,14 @@ function renderHistory(){
       renderResultsSeries();
 
       toast('Výsledek byl potvrzen administrátorem.');
-    }catch(e){
+    }catch(e){if(!operation.current())return;
       console.error('Admin match confirmation:',e);
       toast('Admin potvrzení se nepodařilo uložit: '+String(e.message||e));
     }
   };
 
   window.deleteMatch=async function(id){
+    const operation=matchWriteOperation();
     if(!currentUserIsSystemAdmin()){
       toast('Mazání zápasů je dostupné pouze SYSTEM ADMINOVI.');
       return;
@@ -27840,8 +27940,8 @@ function renderHistory(){
       : '';
     if(!confirm(`Opravdu smazat zápas ${m.playerNames[0]} ${m.scores[0]} : ${m.scores[1]} ${m.playerNames[1]}? Tím se odstraní i všechny statistiky z tohoto zápasu.${tournamentNote}`)) return;
     try{
-      await deleteSecureMatch(id);
-    }catch(e){
+      await deleteSecureMatch(id,operation);operation.check();
+    }catch(e){if(!operation.current())return;
       toast('Zápas se nepodařilo smazat: '+String(e.message||e));
       return;
     }

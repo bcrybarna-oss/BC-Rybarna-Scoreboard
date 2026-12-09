@@ -1,3 +1,9 @@
+# Kandidát v4.51.142 — match write context / 10f2a-1 (Dominik, 9. 12. 2026)
+
+Aktuální verze: **v4.51.142**, kandidát z origin/main dc4dc90/v141; nenasazeno. Generační context match zápisů, potvrzení a přímých pokračování, ochrana cache/UI a invalidace starých collection GET po potvrzené mutaci. [Mapování všech16 skupin, důkazy a hranice](docs/match-write-state-10f2a-1.md). Opraveno11 skupin lokální identity/stavu; M7/M8/M9/M15/M16 zůstávají protokolové či completion problémy mimo rozsah. Původní stejno-relační dokončování/odemčení, payloady, Rules a sportovní logika zachovány. PR93/14.1 a PR55 nedotčeny. Žádné10f2a-2/10f2b.
+
+64 cílených Node a baseline/kandidát browser1440/390 PASS; D4, recovery/Auth mock a mobilní regrese PASS. Celá produkční Node sada691 PASS/0 FAIL/3 SKIP a release gate PASS; finální CI uvedeno v PR; experiment28/2 odděleně, historický audit žurnálu není aktuální akceptační test. Živé Auth/Rules a fyzické telefony neověřeny. Již odeslaný zápis není odvolán; jiné domény nejsou plošně opraveny. Návrat revertem celého PR v novém vydání bez změny dat. Starší kandidátní záznamy níže jsou historie.
+
 # Kandidát v4.51.141 — PlayersWriteRepository / 10f1 (Dominik, 4. 12. 2026)
 
 Aktuální verze: **v4.51.141**, připravený kandidát, nenasazeno. Čerstvý základ origin/main **74433a5f70f5476bccb66d3f17c6dfa490afabb1** / v4.51.140, merge PR91. Jeden stateless profilový write transport, zachované D1/D2 a doménové workflow. By-id GET, /users/claims a ostatní writery mimo přesun. [Přesný inventář, testy a omezení](docs/players-write-repository-stage-10f1.md).

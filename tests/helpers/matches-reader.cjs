@@ -3,6 +3,7 @@ const vm=require('node:vm');
 // Load the exact production instance wiring into focused VM harnesses; old baseline fixtures have no module.
 function install(context,source){
  require('./local-persistence.cjs').install(context,source);
+ require('./match-write.cjs').install(context,source);
   const start=source.indexOf('  const secureMatchesReader=window.MatchesReadRepository.create({');
   if(start<0)return;
   const end=source.indexOf('\n  });',start);

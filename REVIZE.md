@@ -1,3 +1,11 @@
+## Dominik – generační ochrana match zápisů a lokálních pokračování, 10f2a-1 (v4.51.142)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: Context identity/generace/role/profilu/ověření před Auth, GET/PUT/DELETE a po ACK/JSON; chráněná save/delete publikace, potvrzovací lookup/dialogy, přímé catch/finally/UI a fronty. Revize existujícího MatchesLoadController brání starému GET přepsat potvrzenou mutaci; historický Doubles repair se nezneplatní sám. Servisní odmítnutý DELETE neodstraní místní archiv/recovery a nevytvoří falešný tombstone. Žádná MatchesWriteRepository, nový protokol, Rules, sportovní či datová změna. [Mapování auditu a omezení](docs/match-write-state-10f2a-1.md).
+Testy: 64 cílených Node PASS s baseline/candidate reprodukcemi, HTTP/error paritou401/403/412/network/decode, úplnými neznámými poli, Auth/ACK/JSON a token renewal. Baseline main dc4dc90/141 a všech13 uložených těl nezávisle ověřeny proti git objektu a SHA256. Browser1440/390 baseline reprodukuje vady/kandidát PASS, skutečný inbox, D4 a recovery/auth mock regrese PASS. Mobilní disciplíny/solo14/preview a stream controls PASS. Kompletní produkční Node691 PASS/0 FAIL/3 SKIP, release gate a diff-check PASS; finální CI viz předání PR; experimentální vady i historický audit odděleně.
+Nasazení: Kandidát142, bez merge/deploymentu a bez produkčního Firebase. PR55/93 nedotčeny. Návrat revertem celého PR v novém vydání bez datové migrace.
+Omezení: M7/M8/M9/M15/M16 jsou otevřené; stejno-relační false/odemčení a backup GET→PUT/DELETE nezměněny. Již odeslaný zápis není vrácen, ztracené ACK zůstává nejasné. Vnitřní turnajové/ligové/LIVE/stream writery nejsou plošně opraveny. Živé Auth/Rules a fyzická zařízení neověřeny; experiment28 PASS/2 původní FAIL, zdroje beze změny. 10f2a-2/10f2b nezačaty.
+
 ## Dominik – PlayersWriteRepository, etapa 10f1 (v4.51.141)
 Zadavatel: Dominik
 Datum: 4. 12. 2026
