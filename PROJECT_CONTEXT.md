@@ -1,3 +1,9 @@
+# Tournament write transport — kandidát v4.51.147 /10f3
+
+Jedna app-owned secureTournamentWriter instance s explicitním authorize/url/fetch. write vlastní původní Auth→context check→headers/serializace→fetch→HTTP/text error→JSON→context check posloupnost a návrat {value,etag} pouze při withEtag. GET adaptéru zůstává TournamentReadRepository.
+
+readHistoricalForWrite je specifický původní CAS transport, nikoli náhradní obecný reader: aplikace už autorizovala, GET má původní hlavičky, výsledek vrací value a write callback se stejnou privátně zachycenou URL/ETag. Aplikace mezitím provede původní fingerprint/creationKey/permission kontroly a revizi; následný readback a remember zůstávají v historicalPersist. Žádné extra Auth, tokenové metadata v modelu, lokální cache, DOM, vlastní časovače nebo retry v repository. Legacy generační limity se nezesilují ani neskrývají, produkční authority blokace zůstává. Návrat revertem bez migrace;10g nezačata.
+
 # Match write transport — kandidát v4.51.146 / 10f2b
 
 Jedna app-owned secureMatchesWriter instance za MatchesReadRepository před bootstrapem. MatchesWriteRepository.write vlastní původní operation→Auth→kontrolu→serializaci/If-Match→sending→fetch→ACK→HTTP check→generation→invalidaci→JSON→generation posloupnost. confirm vlastní původní refresh tokenu, skutečný lookup UID a cílený confirmations PUT. Explicitní callbacks předávají současný credential až v původním okamžiku; modul ho neukládá ani neloguje. Žádný vlastní polling, cache, DOM, recovery nebo lifecycle prostředek.

@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 —10f3, kandidát v4.51.147
+
+Připravena jediná produkční TournamentWriteRepository pro běžné mutace a specifický historical CAS transport, bez změny chování. [Rozsah, parita a původní limity](data-layer-stage-10-plan.md). Doménové workflow a read vrstva zachovány; bez změn Rules/schématu/produkce, merge/deploymentu.10g nezahájena. Historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 —10f2b, kandidát v4.51.146
 
 Připraven jediný produkční MatchesWriteRepository po opravách10f2a: mutační a confirmační transport, bez změny chování. [Rozsah a hranice](data-layer-stage-10-plan.md). Aplikace dál vlastní doménu, MatchCompletion a recovery. Bez změn Rules/schématu/produkce, bez merge/deploymentu;10f3 nezahájena. Starší záznamy níže jsou historie.

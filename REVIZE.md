@@ -1,3 +1,11 @@
+## Dominik – TournamentWriteRepository, etapa10f3 (v4.51.147)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: Jediná produkční TournamentWriteRepository vlastní původní mutační transport PUT/PATCH/DELETE a historický preflight GET + podmíněný PUT. secureTournamentRequest je tenký adaptér, obecné GET zůstává readeru. historicalPersist vlastní původní oprávnění, authority blokaci, fingerprint/creationKey, revizi, readback a remember; prepared transport zachová stejnou credential URL a ETag bez extra Auth. Původní transportní těla odstraněna, bez fallbacku/nových retry/Rules/schématu nebo sportovních změn.
+Testy:26 transportních/source parity testů vůči přesnému main e30f806, včetně17 historických workflow scénářů; původní targeted refresh, guest profile, score-correction PATCH a read/controller testy PASS. Produkční829 PASS/0 FAIL/3 SKIP, guest browser1440/390 a release/diff PASS. Historical browser: produkční blokace a legacy CAS skupin/SKO/DKO/reload PASS, poté baseline i kandidát FAIL na chybějícím starém ovládání Ruční konečné pořadí pro groups; zbytek sady neproveden. Nejde o novou regresi; assertion nebyla vypnuta. Finální CI viz PR. Experimentální vady odděleně.
+Nasazení: Kandidát147 z origin/main/v146 (PR98), bez merge/deploymentu/produkčních Firebase operací. Jaroslavův PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Volání bez requestContext nezískávají nové generační záruky. Legacy historical workflow nemá generační context, jeho původní autorizační pořadí se nemění a při aktivní autoritě zůstává blokované. Nejasný ACK a neatomické multi-domain kroky nejsou tímto přesunem opraveny. Živé Auth/Rules a fyzické telefony neověřeny;10g nezahájena.
+
 ## Dominik – MatchesWriteRepository, etapa10f2b (v4.51.146)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

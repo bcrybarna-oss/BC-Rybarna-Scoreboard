@@ -8,6 +8,10 @@ function install(context,source){
   const end=source.indexOf('\n  });',start);if(end<0)throw Error('Missing production tournament reader wiring');
   context.window=context.window||{};context.window.TournamentReadRepository=require('../../assets/js/tournament-read-repository.js');
   vm.runInContext(source.slice(start,end+6),context);
+  if(source.includes('  const secureTournamentWriter=')){
+    context.window.TournamentWriteRepository=require('../../assets/js/tournament-write-repository.js');
+    const writeStart=source.indexOf('  const secureTournamentWriter='),writeEnd=source.indexOf('\n  });',writeStart);vm.runInContext(source.slice(writeStart,writeEnd+6),context);
+  }
   const loadStart=source.indexOf('  const secureTournamentLoader=window.TournamentLoadController.create({');
   if(loadStart>=0){
     const loadEnd=source.indexOf('\n  });',loadStart);if(loadEnd<0)throw Error('Missing production tournament loader wiring');
