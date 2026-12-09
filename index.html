@@ -15918,7 +15918,7 @@ $('winnerText').textContent = match.solo14
     const live=activeLiveMatches().find(x=>x.id===matchId);
     if(!live){
       toast('Tento LIVE zápas už není aktivní.');
-      await loadCloudLiveMatches(true);operation.check();
+      await loadCloudLiveMatches(true);if(!operation.current())return;
       renderLive();
       return;
     }
@@ -15945,11 +15945,11 @@ $('winnerText').textContent = match.solo14
     data.matches=(data.matches||[]).filter(m=>!(m?.id===matchId && ['playing','active'].includes(m.status)));
     try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){if(!operation.current())return;}
 
-    try{await removeLiveMatch(matchId,operation);operation.check();}catch(e){if(!operation.current())return;}
-    await removeActiveMatchCloudBackup(matchId,operation);operation.check();
+    try{await removeLiveMatch(matchId,operation);if(!operation.current())return;}catch(e){if(!operation.current())return;}
+    await removeActiveMatchCloudBackup(matchId,operation);if(!operation.current())return;
 
     if(deletingCurrent){
-      if(hadStream)try{await clearStreamState(matchId);operation.check();}catch(e){if(!operation.current())return;}
+      if(hadStream)try{await clearStreamState(matchId);if(!operation.current())return;}catch(e){if(!operation.current())return;}
       match=null;
       data.currentMatch=null;
       saveDeviceActiveMatch(null);
@@ -15960,8 +15960,8 @@ $('winnerText').textContent = match.solo14
       liveScoreSelectedId=null;
     }
 
-    await loadCloudLiveMatches(true);operation.check();
-    try{await loadSecureMatches();operation.check();}catch(e){if(!operation.current())return;}
+    await loadCloudLiveMatches(true);if(!operation.current())return;
+    try{await loadSecureMatches();if(!operation.current())return;}catch(e){if(!operation.current())return;}
     renderLive();
     renderHistory();
 

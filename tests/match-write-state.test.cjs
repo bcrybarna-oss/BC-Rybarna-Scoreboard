@@ -80,3 +80,7 @@ test('identity cleanup releases old buttons/dialog once and old finalizer cannot
 test('scope boundary: lost ACK still reopens same-session match without retry; outcome remains unknown',async()=>{
  for(const old of [true,false]){const h=harness(old);h.c.match=game({tournamentLink:{tournamentId:'t',tournamentMatchId:'tm'}});let server;h.response=async(u,opts)=>{server=JSON.parse(opts.body);throw Error('ACK_LOST');};await h.c.autoFinalizeTournamentMatch();assert.equal(server.status,'complete');assert.equal(h.c.match.status,null);assert.equal(h.calls.length,1);}
 });
+
+test('direct LIVE UI return after stale refresh is quiet and cannot render B',async()=>{
+ for(const old of [true,false]){const h=harness(old),gate=deferred();vm.runInContext(old?baseline.functions['window.deleteLiveMatchFromLivescore']:topFunction(source,'window.deleteLiveMatchFromLivescore'),h.c);h.c.loadCloudLiveMatches=()=>gate.promise;const task=h.c.window.deleteLiveMatchFromLivescore('gone');await tick();h.change();h.ui.length=0;gate.resolve();await task;assert.equal(h.ui.some(x=>x[0]==='renderLive'),old);}
+});

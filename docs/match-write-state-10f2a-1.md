@@ -4,7 +4,7 @@ Dominik, 9. 12. 2026. Samostatná oprava identity a lokálních pokračování, 
 
 ## Důkazy a rozsah
 
-Původní lokální audit doložil 21 nebezpečných pořadí v 16 skupinách. Jeho report sám nebyl považován za důkaz: testy znovu spouštějí neměnné původní funkce a původní controller proti stejným mockům jako kandidáta. Fixture tests/fixtures/match-write-main-dc4dc90.json byla nezávisle porovnána s git objektem mainu: všech13 těl, controller a SHA256 celého index.html 718c92596232a68174c3ef71db02a41f9c6b7b16c6d22a46d56a306510bc8cc8 souhlasí. Tracked zdroje před zahájením byly čisté; starší untracked output/ není součástí PR.
+Původní lokální audit doložil 21 nebezpečných pořadí v 16 skupinách. Jeho report sám nebyl považován za důkaz: testy znovu spouštějí neměnné původní funkce a původní controller proti stejným mockům jako kandidáta. Fixture tests/fixtures/match-write-main-dc4dc90.json byla nezávisle porovnána s git objektem mainu: všech14 těl, controller a SHA256 celého index.html 718c92596232a68174c3ef71db02a41f9c6b7b16c6d22a46d56a306510bc8cc8 souhlasí. Tracked zdroje před zahájením byly čisté; starší untracked output/ není součástí PR.
 
 | Nález auditu | Výsledek této etapy |
 | --- | --- |
@@ -37,15 +37,15 @@ Turnajové/ligové/LIVE/streamové transporty nebyly plošně zabezpečeny. Vstu
 
 ## Ověření
 
-- 64 cílených Node PASS: původní nebezpečné účinky jsou na baseline vyžadovány jako reprodukce, kandidát musí splnit ochranné assertions. Nejde o přepsání historických fixtures nebo oslabení očekávání. Auth/ACK/JSON matice B, A→B→A, logout, nová generace stejného UID, role/profil/ověření; úspěšný token refresh generaci nezneplatní. Skutečné tělo lookup i refresh helperu je testováno s mockovanými endpointy.
+- 65 cílených Node PASS: původní nebezpečné účinky jsou na baseline vyžadovány jako reprodukce, kandidát musí splnit ochranné assertions. Nejde o přepsání historických fixtures nebo oslabení očekávání. Auth/ACK/JSON matice B, A→B→A, logout, nová generace stejného UID, role/profil/ověření; úspěšný token refresh generaci nezneplatní. Skutečné tělo lookup i refresh helperu je testováno s mockovanými endpointy.
 - HTTP/error parita save/delete/confirmation pro401/403/412/network/decode, neznámá pole a úspěšné payloady/cache/efekty; backup protokolové characterization testy výslovně neznamenají serverovou bezpečnost. Nula nových automatických opakování a žádný nový síťový endpoint.
 - Browser baseline i kandidát1440/390: Auth/ACK, skutečný inbox dialog, DELETE proti starému GET, starý finalize catch/finally. Baseline vady reprodukovány, kandidát PASS, 0 JS errors, všechny požadavky zachyceny. V tomto posledním scénáři jsou renderMatch/autosave/heartbeat nahrazeny záznamovým/no-op adaptérem, aby sportovní render nepřepisoval sledovaný testovací stav; nejde o ověření sportovní logiky tímto reproduktorem.
 - Existující match-read-session browser baseline/kandidát desktop/mobil, production-recovery a manuální/automatický recovery-auth browser PASS; vše izolované mocky. Zachovány normalizace, opravy, confirmation/cache a recovery včetně storage quota/denied.
 - Mobilní other-disciplines, solo14 a mobile-preview PASS. Stream-controls PASS simple/full včetně skutečného overlay, HTTP403/konflikt/ověření; žádné produkční zápisy. Stream-isolation i stream-lag PASS. Společný shell běh byl po vypsání všech PASS stream-controls ručně ukončen při čekání bez výstupu; zbývající isolation/lag proto proběhly samostatně a prošly. Žádná assertion nebyla vypnuta; finální stream CI se posuzuje nezávisle.
-- Kompletní produkční Node sada691 PASS/0 FAIL/3 SKIP; release gate a diff-check PASS. Tři SKIP jsou existující podmíněné kontroly, žádný nový skip. Experiment28 PASS/2 původní FAIL: experimentální core neodpojí uložený zápas při neznámé identitě; zbytkové UID bez autentizace připouští vlastníka. Jejich zdroje jsou proti mainu beze změny a mimo produkční bootstrap. Historický audit odstraněného žurnálu nebyl míchán do akceptační sady.
+- Kompletní produkční Node sada692 PASS/0 FAIL/3 SKIP; release gate a diff-check PASS. Tři SKIP jsou existující podmíněné kontroly, žádný nový skip. Experiment28 PASS/2 původní FAIL: experimentální core neodpojí uložený zápas při neznámé identitě; zbytkové UID bez autentizace připouští vlastníka. Jejich zdroje jsou proti mainu beze změny a mimo produkční bootstrap. Historický audit odstraněného žurnálu nebyl míchán do akceptační sady.
 
 Živé Auth/Rules, skutečná produkční data, fyzické telefony a konflikty mezi zařízeními nebyly testovány. Mocky je nenahrazují. Návrat revertem celého PR v novém vydání, bez vracení či migrace dat.
 
 Testované produkční zdroje před commitem (tracked změny pouze této etapy; po commitu ověřit čistotu):
-- index.html SHA256 83ce376e12a62833151673a55edfb6c72cb710032dd4dbc9f81ec5533af9f9ac
+- index.html SHA256 ab5093664a328dd28e0a0970d512622193a51c57bf4b5031f15865ba2aa626e2
 - assets/js/matches-load-controller.js SHA256 ad30bf15169781f769727de23672732bdf2a3f2fddaad116b9cbd5e55b4d2bfb
