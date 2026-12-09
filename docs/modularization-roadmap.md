@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 — pouze oprava 10f2a-1, kandidát v4.51.142
+
+Z main dc4dc90/v141 připravena ochrana identity/lokálního stavu match writerů, nikoli jejich mechanický přesun. [Nálezy M1–M16, testy a zbývající hranice](match-write-state-10f2a-1.md). 11 skupin lokálního stavu opraveno, M7/M8/M9/M15/M16 nezměněny; samostatný budoucí návrh pro completion/backup a mezizařízení. Odeslané zápisy nejsou odvolány. Žádná MatchesWriteRepository ani10f2a-2/10f2b. Návrat revertem bez migrace; nenasazeno. Dosavadní etapy a otevřené samostatné úkoly zůstávají.
+
 ## Aktualizace 4. 12. 2026 — 10f1 připravena, kandidát v4.51.141
 
 Z main74433a5/140 oddělen jediný stateless PlayersWriteRepository: běžný profilový write a raw připravený PUT výzev, jedna instance a jeden HTTP sender. D1/D2 context, workflow, publikace a jinodoménové transporty beze změny. 85 cílených Node a baseline/candidate browser1440/1280/390 PASS; kompletní produkční sada627/0/3 a release gate, finální CI v PR. [Inventář, hranice, první neopakovaný timeout a návrat](players-write-repository-stage-10f1.md). 10f2/10f3 nezahájeny; jejich samostatné identity/protokolové riziko neuzavřeno. Bez merge/deploymentu/produkce, návrat revertem bez migrace.

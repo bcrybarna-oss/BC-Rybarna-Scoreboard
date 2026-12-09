@@ -1,3 +1,9 @@
+# Match write context — kandidát v4.51.142 / 10f2a-1
+
+Jediný lokální matchWriteOperation zachycuje secureSeriesIdentity včetně generace a oprávnění; není to nový Auth framework ani zápisový protokol. Předává se přes Auth, match transport, potvrzení a přímé navazující workflow. Úspěšné ACK ve stále platné relaci zneplatní staré collection čtení přes revizi MatchesLoadController; historický repair se sám nezneplatňuje. Owner busy/dialog/finally chrání nový účet před starým dokončením. Ostatní identity/auth volání mají původní kontrakt.
+
+[Úplný rozsah, otevřené nálezy a testy](docs/match-write-state-10f2a-1.md). Pět protokolových/completion skupin zůstává otevřeno; žádná záruka odvolání odeslaných zápisů, atomické multi-domain operace ani ochrany mezi zařízeními. Stejno-relační persistFinishedMatch false a autoFinalize odemčení jsou zachovány a výslovně charakterizovány testem. Žádné MatchesWriteRepository/10f2a-2/10f2b, Rules, schema či sportovní změny. Bez merge/deploymentu/produkce; návrat revertem bez migrace. Dřívější záznamy níže jsou historie.
+
 # PlayersWriteRepository — kandidát v4.51.141 / 10f1
 
 Jedna app-owned stateless instance securePlayersWriter za securePlayersReader, oba před bootstrapem. Explicitní authorize/url/fetch/beginWrite; modul nemá vlastní identity stav, data.players, DOM ani storage. securePlayerRequest u mutací deleguje write: původní serializace před Auth, generační check před credential URL a po ACK/JSON, původní chyby a finally/release. Pouze by-id GET zůstává v index.html. save/delete, playerOperationContext, placeholder/migrace/admin/onboarding a D1/D2 pokračování jsou zdrojově beze změny.

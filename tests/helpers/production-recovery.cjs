@@ -10,11 +10,11 @@ function harness({saved=fixture(),remote=null,owner='owner',authenticated=false,
  showScreen:s=>calls.screens.push(s),renderMatch:()=>{calls.renders++;},startLiveHeartbeat:()=>{calls.heartbeats++;},stopLiveHeartbeat(){},stopTimer(){},autosaveCurrent:()=>calls.saves.push(clone(c.match)),refreshAccountUI(){},renderPlayers(){},setCloudStatus(){},persistedCloudSession:()=>({email:'owner@example.invalid',refresh:'mock-refresh'}),clearRuntimeCloudIdentity(){c.cloudUid='';c.cloudAuthenticated=false;},
  secureMatchRequest:async()=>{if(c.cloudUid!=='owner')throw Error('MOCK_403');return remote?clone(remote):null;},
  firebaseSignIn:async()=>{calls.events.push('identity');c.cloudAuthenticated=true;c.cloudUid=owner;c.cloudEmailVerified=true;},firebaseRefreshAuth:async()=>{calls.events.push('identity');c.cloudAuthenticated=true;c.cloudUid=owner;c.cloudEmailVerified=true;},ensureVerifiedBeforeApp:async()=>c.cloudEmailVerified,ensureUserAccessRecord:async()=>calls.events.push('access'),loadOwnProfileClaim:async()=>calls.events.push('profile'),initialCloudMerge:async()=>calls.events.push('appData'),loadSecurePlayers:async()=>calls.events.push('players'),loadSecureMatches:async()=>{calls.events.push('matches');c.data.matches=remote?[clone(remote)]:[];},loadSecureTournaments:async()=>calls.events.push('tournaments'),promoteLegacyTournamentGuestsToProfiles:async()=>calls.events.push('guests')};
- vm.createContext(c);require('./local-persistence.cjs').install(c,source);
+ vm.createContext(c);require('./local-persistence.cjs').install(c,source);require('./match-write.cjs').install(c,source);
  c.cloudSessionGeneration=0;c.currentUserRole='player';
  const identity=source.match(/  const secureSeriesIdentity=\(\)=>\(\{[^\n]+\}\);/);
  if(!identity)throw Error('Missing production identity');
- vm.runInContext(identity[0]+'\n'+topFunction(source,'playerOperationContext'),c);
+ vm.runInContext((vm.runInContext('typeof secureSeriesIdentity',c)==='undefined'?identity[0]+'\n':'')+topFunction(source,'playerOperationContext'),c);
  for(const name of ['loadDeviceActiveMatches','loadDeviceActiveMatch','activeMatchStateMetrics','catastrophicActiveMatchRegression','loadActiveMatchRecovery','recordActiveMatchRecoverySnapshot','betterResumableState','saveDeviceActiveMatch','removeDeviceActiveMatch','getDeviceActiveMatch','editableMatchOwnedByCurrentUser','discardForeignLocalActiveMatch','resumableMatchState','canResumeIncompleteMatch','window.resumeLocalMatch','simpleFinishRack','cloudLoginFromModal','autoCloudInit'])vm.runInContext(topFunction(source,name),c);
  return {c,store,calls};
 }

@@ -32,7 +32,7 @@ test('production polling: 24 -> 2 steady reads/minute; initial/manual refresh an
  assert.equal(await count(2500),24);assert.equal(await count(ms),2);
 });
 test('Livescore, active-match backup and FC cadence retain baseline apart from approved raw storage delegation',()=>{
- for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow'])assert.equal(topFunction(source,name),require('./helpers/local-persistence.cjs').expectedTransport(baseline.functions[name]),name);
+ for(const name of ['saveDeviceActiveMatch','recordActiveMatchRecoverySnapshot','autosaveCurrent','scheduleActiveMatchCloudBackup','saveActiveMatchCloudBackupNow']){const expected=require('./helpers/local-persistence.cjs').expectedTransport(baseline.functions[name]);if(name==='saveActiveMatchCloudBackupNow'){assert.equal(require('./fixtures/match-write-main-dc4dc90.json').functions[name],expected,'original backup protocol');assert.match(topFunction(source,name),/operation=matchWriteOperation\(\)/);}else if(name==='scheduleActiveMatchCloudBackup'){assert.match(topFunction(source,name),/operation.current\(\).*saveActiveMatchCloudBackupNow\(target,operation\)/);assert.match(topFunction(source,name),/},420\)/);}else assert.equal(topFunction(source,name),expected,name);}
  assert.match(topFunction(source,'loadSecureMatches'),/return secureMatchesLoader.load\(\)/);
  for(const marker of ['const livescoreReader=window.LivescoreReader.create({','const viewerRefresh=window.FederalViewer.create({']){const block=s=>s.slice(s.indexOf(marker),s.indexOf('\n  });',s.indexOf(marker)));assert.equal(block(source),baseline.blocks[marker]);}
  assert.match(source,/const SERIES_AUTHORITY_ENABLED=true;/);

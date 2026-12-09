@@ -1,11 +1,11 @@
 // Owns the complete collection-load operation; all effects and domain rules are explicit app adapters.
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.MatchesLoadController=api;})(typeof window==='object'?window:globalThis,function(){'use strict';
 function create(o){
-  let pending=null;
+  let pending=null,revision=0;
   function load(){
     if(pending?.current())return pending.promise;
-    const {generation,uid}=o.identity();
-    const current=()=>{const identity=o.identity();return identity.generation===generation&&identity.uid===uid;};
+    const identity=JSON.stringify(o.identity()),startedRevision=revision;
+    const current=()=>JSON.stringify(o.identity())===identity&&startedRevision===revision;
     const job={current,promise:null};
     job.promise=Promise.resolve().then(()=>read(current)).finally(()=>{if(pending===job)pending=null;});
     pending=job;
@@ -23,7 +23,9 @@ function create(o){
     try{o.render();}catch(e){}
     return o.matches();
   }
-  return Object.freeze({load});
+  // Only a confirmed, still-current mutation calls this; no network, retry or second datastore.
+  function invalidate(){revision++;pending=null;}
+  return Object.freeze({load,invalidate});
 }
 return Object.freeze({create});
 });
