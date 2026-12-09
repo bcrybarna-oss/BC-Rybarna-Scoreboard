@@ -5,9 +5,16 @@ function install(context,source){
  if(installed.has(context))return;
  const start=source.indexOf('  const localPersistence=window.LocalPersistenceRepository.create({');if(start<0)return; // Historical harness only.
  const end=source.indexOf('\n  });',start);if(end<0)throw Error('Missing production local persistence wiring');
- for(const [key,value]of Object.entries({DB_KEY:'db',CLOUD_LOCAL_TS_KEY:'ts',CLOUD_BACKUP_KEY:'backup',LOCAL_ACTIVE_MATCH_KEY:'pointer',LOCAL_ACTIVE_MATCHES_KEY:'active',LOCAL_ACTIVE_MATCH_RECOVERY_KEY:'recovery'}))if(!(key in context))context[key]=value;
+ for(const [key,value]of Object.entries({DB_KEY:'db',CLOUD_LOCAL_TS_KEY:'ts',CLOUD_BACKUP_KEY:'backup',LOCAL_ACTIVE_MATCH_KEY:'pointer',LOCAL_ACTIVE_MATCHES_KEY:'active',LOCAL_ACTIVE_MATCH_RECOVERY_KEY:'recovery',LOCAL_MATCH_COMPLETION_KEY:'completion'}))if(!(key in context))context[key]=value;
  context.window=context.window||{};context.window.LocalPersistenceRepository=require('../../assets/js/local-persistence-repository.js');
- vm.runInContext(source.slice(start,end+6),context);installed.add(context);
+ vm.runInContext(source.slice(start,end+6),context);
+ if(source.includes('  const matchCompletion=')){
+  context.window.MatchCompletion=require('../../assets/js/match-completion.js');context.crypto=context.crypto||require('node:crypto').webcrypto;
+  const {topFunction}=require('./source-functions.cjs'),wiring=source.match(/  const matchCompletion=[^\n]+/)[0];
+  vm.runInContext(wiring+'\n'+source.match(/  const activeMatchBackupFlights=new Set\(\);/)[0]+'\n'+topFunction(source,'matchCompletionBlocks'),context);
+  context.syncMatchCompletionUI=()=>{};context.showMatchCompletionOutcome=outcome=>{context.completionOutcomes=context.completionOutcomes||[];context.completionOutcomes.push(outcome);};
+ }
+ installed.add(context);
 }
 // Exact permitted transport substitution, not an exemption from source parity.
 function expectedTransport(source){

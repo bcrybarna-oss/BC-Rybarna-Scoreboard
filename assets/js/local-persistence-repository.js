@@ -9,6 +9,8 @@ function create({storage,keys}){
     removeActivePointer:()=>remove(keys.activePointer),
     readActiveMatchesRaw:()=>read(keys.activeMatches),writeActiveMatchesRaw:value=>write(keys.activeMatches,value),
     readActiveRecoveryRaw:()=>read(keys.activeRecovery),writeActiveRecoveryRaw:value=>write(keys.activeRecovery,value),
+    readCompletionRaw:id=>read(keys.completion+':'+id),writeCompletionRaw:(id,value)=>write(keys.completion+':'+id,value),removeCompletion:id=>remove(keys.completion+':'+id),
+    listCompletionIds:()=>{const s=storage(),prefix=keys.completion+':',ids=[];for(let i=0;i<s.length;i++){const key=s.key(i);if(key?.startsWith(prefix))ids.push(key.slice(prefix.length));}return ids;},
     readDataRaw:()=>read(keys.data),writeDataRaw:value=>write(keys.data,value),
     readRevisionRaw:()=>read(keys.revision),writeRevisionRaw:value=>write(keys.revision,value),
     readBackupRaw:()=>read(keys.backup),writeBackupRaw:value=>write(keys.backup,value)

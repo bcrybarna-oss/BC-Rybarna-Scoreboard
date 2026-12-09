@@ -1,3 +1,9 @@
+# Kandidát v4.51.143 — bezpečné dokončení zápasu / 10f2a-2 (Dominik, 9. 12. 2026)
+
+Aktuální verze: **v4.51.143**, kandidát z origin/main7015cb4/v142, nenasazeno. M8/M9: samostatná ověřená lokální kopie před PUT, explicitní NOT_COMMITTED/COMMITTED/UNKNOWN a stavy navazujících kroků. HTTP2xx zůstává COMMITTED při vadném JSON i turnajové/ligové/cleanup chybě; žádné automatické odemčení či opakování UNKNOWN. Per-attempt lokální klíče, reload a ochrany PR94. [Kontrakt, testy, ruční řešení a návrat](docs/match-completion-10f2a-2.md).
+
+62 cílených Node a skutečný browser1440/390/320 s izolovanými Firebase odpověďmi; produkční sada754 PASS/0 FAIL/3 SKIP a release PASS; CI ve finálním PR. M7/M15/M16 nejsou opravené, nový serverový protokol/Rules/sportovní výpočty ani writery ostatních domén se nemění. PR93 nedotčen. Živé Auth/Rules a fyzické telefony neověřeny; experiment a historický audit odděleně. 10f2b/10f3 nezahájeny. Starší kandidátní záznamy níže jsou historie.
+
 # Kandidát v4.51.142 — match write context / 10f2a-1 (Dominik, 9. 12. 2026)
 
 Aktuální verze: **v4.51.142**, kandidát z origin/main dc4dc90/v141; nenasazeno. Generační context match zápisů, potvrzení a přímých pokračování, ochrana cache/UI a invalidace starých collection GET po potvrzené mutaci. [Mapování všech16 skupin, důkazy a hranice](docs/match-write-state-10f2a-1.md). Opraveno11 skupin lokální identity/stavu; M7/M8/M9/M15/M16 zůstávají protokolové či completion problémy mimo rozsah. Původní stejno-relační dokončování/odemčení, payloady, Rules a sportovní logika zachovány. PR93/14.1 a PR55 nedotčeny. Žádné10f2a-2/10f2b.
