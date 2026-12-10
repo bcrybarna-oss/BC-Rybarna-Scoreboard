@@ -19,6 +19,7 @@ function instrumented(){
 function serve(route,transform,cloudTransform){
   const request=route.request(),url=new URL(request.url());
   if(url.pathname==='/assets/js/results-history-renderer.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/results-history-renderer.js'),'utf8')});
+  if(url.pathname==='/assets/js/statistics-renderer.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/statistics-renderer.js'),'utf8')});
   if(url.pathname==='/assets/js/results-selectors.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/results-selectors.js'),'utf8')});
   if(url.pathname==='/assets/js/user-mapping-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/user-mapping-repository.js'),'utf8')});
   if(url.pathname==='/assets/js/presence-repository.js')return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'assets/js/presence-repository.js'),'utf8')});

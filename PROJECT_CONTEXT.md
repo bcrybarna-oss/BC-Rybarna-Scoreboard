@@ -1,3 +1,11 @@
+# Statistics presentation — kandidát v4.51.157 /11c1
+
+Jedna StatisticsRenderer instance vzniká před loadData, modul načten zavedeným script pořadím/fail-fast. Metody personalStatsHtml, personalLoginRequiredHtml, personalProfileRequiredHtml, developmentCardsHtml, developmentLockedHtml nemají data/DOM/cloud/časovače/listenery/cache. Osm explicitních helperů: esc, avatarHTML, playerDisplayName, myStatsBreakPct, myStatsBreakConversion, pctStat, detailedRatio a myStatsFactLine. Poslední zápas nadále jedině ResultsHistoryRenderer přes stávající app adaptér, žádné kopírování.
+
+Konzumenti: renderMyStats (navigace, účet, disciplíny) a renderPlayerDevelopment (modal/tabs). App vlastní aktuální profil/Auth, agregace/elo/form/recent/sort, průměr breaku, eligibility/timeline/rolling a geometrii grafu, DOM/event/tabs/modal lifecycle. Původní výpočetní callbacky zůstávají volány ve stejném pořadí při skládání HTML. Žádné nové přepočty nebo sportovní definice.
+
+11c2 je zbývající explicitní hranice: obecné stats tabulky/oddělené Ghost/14.1 session, H2H, turnajové stats summary/history, vývojový SVG graf a hráčské statistické karty; nepřesouvat sportovní či geometrické výpočty mechanicky. Etapa11 zatím neuzavřena,12 nezahájena. Návrat revertem celého PR v dalším vydání bez datové migrace.
+
 # Results/player histories — kandidát v4.51.156 /11b3
 
 ResultsHistoryRenderer je jediná app-owned instance. Nové tournamentResultCardHtml/seriesResultCardHtml dostávají původní předpočítané lokální hodnoty; playerHistoryFilterHtml/playerHistoryCardHtml/myStatsFactLineHtml dostávají existující filter/facts a již vybrané identity/formátované hodnoty. seriesStandingsHtml dostává vypočtené standings, původní default výpočet v adaptéru zachován. historicalSeriesResultHtml má explicitní lazy placementsText callback: původní sort a výběr výsledků zůstávají aplikaci ve stejném pořadí vyhodnocení. Pět explicitních helperů propojuje původní formátování, history notice, evidence badge a živou permission podmínku (canManageSeries). Žádný nový výpočet ani přístup ke globálním datům či prostředkům.
