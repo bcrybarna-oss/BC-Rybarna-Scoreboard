@@ -1,3 +1,9 @@
+# Results/player histories — kandidát v4.51.156 /11b3
+
+ResultsHistoryRenderer je jediná app-owned instance. Nové tournamentResultCardHtml/seriesResultCardHtml dostávají původní předpočítané lokální hodnoty; playerHistoryFilterHtml/playerHistoryCardHtml/myStatsFactLineHtml dostávají existující filter/facts a již vybrané identity/formátované hodnoty. seriesStandingsHtml dostává vypočtené standings, původní default výpočet v adaptéru zachován. historicalSeriesResultHtml má explicitní lazy placementsText callback: původní sort a výběr výsledků zůstávají aplikaci ve stejném pořadí vyhodnocení. Pět explicitních helperů propojuje původní formátování, history notice, evidence badge a živou permission podmínku (canManageSeries). Žádný nový výpočet ani přístup ke globálním datům či prostředkům.
+
+Konzumenti: renderResultsTournaments/renderResultsSeries, renderPlayerMatchHistory, myStatsFactLine→renderMyStats, renderSeriesModal a existující refresh série/history notice. Doménové výpočty, sort, sezóny/filtry, player selection, summary/title textContent, cloud readiness, DOM/event/lifecycle zůstávají v index.html.11b je dokončena v přijatém rozsahu; komplexní turnajové/history editory patří doménové orchestraci12, statistické obrazovky a jejich kombinované tabulky11c nebyly přesunuty. Návrat revertem celého PR v dalším vydání bez datové migrace.
+
 # Match detail presentation — kandidát v4.51.155 /11b2
 
 ResultsHistoryRenderer nadále jediná app-owned instance. Nové matchDetailHtml(m) vrací {title,result,body}; statBox, winnerTableStatsCard, ghostRackTimelineHtml a ghostFullEventLogHtml mají jediná produkční těla v modulu. Původní veřejné helpery jsou tenké adaptéry, takže ostatní konzumenti včetně exportů zachovávají tentýž výstup. Jedenáct výslovných callbacků propojuje původní doménové karty/row helpery/evidence; interní volání mezi přesunutými šablonami jsou přímá. Žádný nový prostředek, listener, data cache či přepočet.

@@ -1,7 +1,7 @@
 // History and match-detail HTML only; selection, permissions, navigation, DOM and action handlers belong to the app.
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ResultsHistoryRenderer=api;})(typeof window==='object'?window:globalThis,function(){'use strict';
 function create(o){
-  const {esc,savedMatchSideDisplayName,winnerTableHistoryRows,winnerTableProgressRows,matchConfirmationBadge,ghostBallCountLabel,solo14GhostDifficultyLabel,durationText,breakModeLabel,matchIsDoubles,matchHasHandicap,matchHandicapScores,statVal,canResumeIncompleteMatch,isAdmin,canAdminConfirm,canCorrectMatch,playerStatsCard14,fourteenInningsTimelineHtml,ghostMatchStatsCard,winnerTableResultHtml,playerStatsCardNormal,matchEvidenceMode,basicMatchSummaryCard,matchAnalyticsPanel,handicapInfoHtml,winnerTablePlayerStatsCard,ghostRackHistoryRows}=o;
+  const {esc,savedMatchSideDisplayName,winnerTableHistoryRows,winnerTableProgressRows,matchConfirmationBadge,ghostBallCountLabel,solo14GhostDifficultyLabel,durationText,breakModeLabel,matchIsDoubles,matchHasHandicap,matchHandicapScores,statVal,canResumeIncompleteMatch,isAdmin,canAdminConfirm,canCorrectMatch,playerStatsCard14,fourteenInningsTimelineHtml,ghostMatchStatsCard,winnerTableResultHtml,playerStatsCardNormal,matchEvidenceMode,basicMatchSummaryCard,matchAnalyticsPanel,handicapInfoHtml,winnerTablePlayerStatsCard,ghostRackHistoryRows,tournamentFormatLabel,tournamentDisciplineSummary,seriesHistoryNoticeHtml,evidenceModeBadge,canManageSeries}=o;
   function matchFormatBadgesHtml(m){
     const doubles=matchIsDoubles(m);
     const handicap=matchHasHandicap(m);
@@ -226,7 +226,97 @@ function create(o){
 
     return {title,result,body};
   }
-  return Object.freeze({statBox,winnerTableStatsCard,ghostRackTimelineHtml,ghostFullEventLogHtml,matchDetailHtml,historyListHtml,matchFormatBadgesHtml,winnerTableHistoryHtml,winnerTableProgressHtml});
+  function tournamentResultCardHtml(t,{all,date,winnerName}){return `<div class="subpanel" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:230px">
+            <div style="font-size:22px;font-weight:950">${esc(t.name||'Turnaj')}</div>
+            <div class="muted" style="margin-top:5px">
+              ${esc(tournamentFormatLabel(t))} • ${esc(tournamentDisciplineSummary(t))} • Race to ${t.raceTo}${t.variableRaceEnabled?' • proměnlivé Race to':''}${t.groupAdvanceTieRule==='head_to_head'?' • shoda bodů: vzájemný zápas':' • shoda bodů: skóre'}${t.groupPenaltyTieBreak?' • nerozhodnuto: penalty':''}
+              ${date?' • '+esc(date):''} • ${all.length} zápasů
+            </div>
+            <div style="margin-top:7px"><strong>Vítěz:</strong> ${esc(winnerName)}</div>
+          </div>
+          <button class="btn primary" onclick="openTournamentResultDetail('${t.id}')">VÝSLEDKY</button>
+        </div>
+      </div>`;}
+
+  function seriesResultCardHtml(s,{completed,total,standings,leader,leaderName,leaderPts}){return `<div class="subpanel" style="margin-bottom:12px">
+        <div data-series-history-slot="${esc(s.id)}">${seriesHistoryNoticeHtml(s)}</div>
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:230px">
+            <div style="font-size:22px;font-weight:950">${esc(s.name||'Série')}</div>
+            <div class="muted" style="margin-top:5px">
+              ${esc(s.club||'')}${s.season?' • '+esc(s.season):''} • ${completed}/${total} odehraných turnajů • ${standings.length} hráčů
+            </div>
+            <div style="margin-top:7px"><strong>Průběžně vede:</strong> ${esc(leaderName)}${leader?' • '+leaderPts+' bodů':''}</div>
+          </div>
+          <button class="btn primary" onclick="openTournamentSeries('${s.id}')">POŘADÍ SÉRIE</button>
+        </div>
+      </div>`;}
+
+  function playerHistoryCardHtml(f,{i,j,opponentName,resultLabel,date}){return `<div class="history-item" style="margin-bottom:10px">
+        <div class="history-line">
+          <div style="min-width:0">
+            <strong>${resultLabel} • ${esc(opponentName)}</strong>${evidenceModeBadge(matchEvidenceMode(f))}
+            ${f.doublesMode?'<span class="badge gold" style="margin-left:6px">DVOJICE</span>':''}
+            ${f.handicapEnabled
+              ? `<span class="badge" style="margin-left:6px;border-color:#705820;color:#f1d67a">HANDICAP ${esc(String(Number(f.handicapScores?.[0]||0)))}:${esc(String(Number(f.handicapScores?.[1]||0)))}</span>`
+              : ''}
+            ${f.streamMatchTitle?`<div style="margin-top:4px;color:var(--gold2);font-weight:850;font-size:12px">${esc(f.streamMatchTitle)}</div>`:''}
+            <div class="muted" style="margin-top:4px">
+              ${esc((f.discipline||'').toUpperCase())}
+              ${f.tournamentName?' • '+esc(f.tournamentName):''}
+              ${f.roundLabel?' • '+esc(f.roundLabel):''}
+              • ${esc(date)}
+            </div>
+          </div>
+          <div class="history-score">${Number(f.scores?.[i]||0)} : ${Number(f.scores?.[j]||0)}</div>
+        </div>
+        ${f.savedMatchId
+          ? `<div class="item-actions" style="margin-top:8px">
+              <button class="btn" onclick="showSavedMatchStats('${f.savedMatchId}')">STATISTIKY ZÁPASU</button>
+            </div>`
+          : `<div class="muted" style="margin-top:7px;font-size:12px">Výsledek byl zapsán přímo v turnaji.</div>`}
+      </div>`;}
+
+  function myStatsFactLineHtml(f,{i,j,won,opp,desc}){return `<div class="history-line" style="align-items:center"><div style="min-width:0"><strong>${won?'VÝHRA':'PROHRA'} • ${esc(opp)}</strong><div class="muted" style="margin-top:3px">${esc(desc)} ${evidenceModeBadge(matchEvidenceMode(f))}</div></div><div style="font-size:22px;font-weight:950;color:${won?'var(--gold2)':'inherit'}">${Number(f.scores?.[i]||0)}:${Number(f.scores?.[j]||0)}</div></div>`;}
+
+  function playerHistoryFilterHtml(playerMatchHistoryFilter,allFacts,fullCount,basicCount){return `<div class="subpanel" style="margin-bottom:12px">
+      <div style="font-weight:950;margin-bottom:7px">REŽIM EVIDENCE</div>
+      <div class="item-actions">
+        <button class="btn ${playerMatchHistoryFilter==='all'?'primary':''}" onclick="setPlayerMatchHistoryFilter('all')">VŠECHNY (${allFacts.length})</button>
+        <button class="btn ${playerMatchHistoryFilter==='full'?'primary':''}" onclick="setPlayerMatchHistoryFilter('full')">ROZŠÍŘENÉ (${fullCount})</button>
+        <button class="btn ${playerMatchHistoryFilter==='basic'?'primary':''}" onclick="setPlayerMatchHistoryFilter('basic')">ZÁKLADNÍ (${basicCount})</button>
+      </div>
+      <div class="muted" style="margin-top:8px;font-size:12px">Detailní akční statistiky se počítají pouze ze zápasů vedených přes rozšířené počítadlo.</div>
+    </div>`;}
+
+  function seriesStandingsHtml(s,standings){return `      <h3>CELKOVÉ POŘADÍ</h3>
+      ${standings.length?`<div style="overflow:auto"><table class="stats-table">
+        <thead><tr><th>#</th><th>Hráč</th><th>Turnaje</th><th>1.</th><th>2.</th><th>3.</th><th>Body</th></tr></thead>
+        <tbody>${standings.map((r,i)=>`<tr>
+          <td class="standings-pos">${i+1}</td>
+          <td>
+            <strong>${esc(r.displayName||r.playerId)}</strong>
+            ${r.guest?'<span class="tournament-badge" style="margin-left:6px">HOST</span>':''}
+          </td>
+          <td class="num">${r.tournaments}</td><td class="num">${r.wins}</td><td class="num">${r.seconds}</td><td class="num">${r.thirds}</td>
+          <td class="num"><strong style="color:var(--gold2)">${r.points}</strong></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`:'<div class="muted">Série zatím nemá dokončené výsledky.</div>'}`;}
+
+  function historicalSeriesResultHtml(s,ht,placementsText){return `<div class="subpanel" style="margin-top:8px">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+            <div>
+              <strong>${esc(ht.name||'Historický turnaj')}</strong>
+              <div class="muted">${ht.date?esc(new Date(ht.date+'T12:00:00').toLocaleDateString('cs-CZ'))+' • ':''}${(ht.results||[]).length} hráčů • ručně zadaný výsledek</div>
+            </div>
+            ${canManageSeries(s)?`<button class="btn danger" onclick="deleteHistoricalSeriesTournament('${s.id}','${ht.id}')">SMAZAT</button>`:''}
+          </div>
+          <div class="muted" style="margin-top:5px">${ht.statsComplete?('Kompletní W/L • '+Number((ht.matches||[]).length)+' zápasů'):'Pouze konečné pořadí • W/L neúplné'}</div>
+          <div class="muted" style="margin-top:7px">${placementsText()}</div>
+        </div>`;}
+  return Object.freeze({tournamentResultCardHtml,seriesResultCardHtml,playerHistoryCardHtml,myStatsFactLineHtml,playerHistoryFilterHtml,seriesStandingsHtml,historicalSeriesResultHtml,statBox,winnerTableStatsCard,ghostRackTimelineHtml,ghostFullEventLogHtml,matchDetailHtml,historyListHtml,matchFormatBadgesHtml,winnerTableHistoryHtml,winnerTableProgressHtml});
 }
 return Object.freeze({create});
 });

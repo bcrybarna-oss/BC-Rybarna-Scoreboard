@@ -1,3 +1,11 @@
+## Dominik – Results & Player History Renderer, etapa11b3 (v4.51.156)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Sedm čistých šablon výsledků/hráčských historií do existující ResultsHistoryRenderer, původní těla odstraněna bez fallbacku. Aplikaci zůstávají výběry/sort/filtry/sezóny, identity/oprávnění, výpočty, DOM, navigace a akce. Zachování HTML/CSS/ID/textů/escapování i výpočetního pořadí.11b dokončena v přijaté prezentační hranici; komplexní editory a statistické obrazovky zůstávají mimo přesun.
+Testy: Šest nových Node parity/source/callback/empty/ACL testů PASS. Produkční Node1004 PASS/0 FAIL/3 SKIP lokálně (CI další1 SKIP soukromých exportů), release/diff a series-history-notice browser PASS1440/390/320 včetně reloadu a kompatibilního režimu. Šest nových kontraktů, přesná HTML/PNG parita, shodné výpočty a5→5 intervalů; CPU rozdíly v jednotkách ms bez reprodukovatelné regrese. GitHub CI viz PR; historické experimentální/legacy vady odděleně.
+Nasazení: Kandidát156 z origin/maina7a6d94/v155, bez merge/deploymentu a bez produkčních Firebase operací. PR93 nedotčen.
+Omezení: Izolovaná Firebase/Auth, ne živé Rules/účty nebo fyzické telefony. Žádné nové exportní či archivní výkonnostní audity.11c nezahájena. Návrat revertem celého PR v dalším vydání bez migrace.
+
 ## Dominik – Match Detail Renderer, etapa11b2 (v4.51.155)
 Zadavatel: Dominik
 Datum: 10. 12. 2026
