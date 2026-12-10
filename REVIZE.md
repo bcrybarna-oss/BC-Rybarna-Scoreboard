@@ -1,3 +1,11 @@
+## Dominik – StreamLivescoreRepository, etapa10g3 (v4.51.150)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Čistý přesun zbývajícího HTTP transportu LIVE request/cleanup/collection a stream PUT/public GET/ETag GET+PUT do jednoho modulu. Jedna instance v hlavní aplikaci a veřejná instance pouze pro overlay GET. Doména, payloady/serializace streamu, oprávnění, polling/heartbeat/timeouts/cleanup/OBS a LivescoreReader beze změny. CAS target zachová jednu credential URL mezi GET a PUT. Původní fetch těla odstraněna, bez fallbacku/nových prostředků/retry/Rules/schématu.
+Testy:35 nových parity/source testů vůči main39bbfdf,22 stávajících cílených Node testů; stream controls/isolation a Livescore browser PASS včetně desktop/mobil/orientace/320px, účtů,412,HTTP/JSON/network a cleanup. Přesná rekonstrukce původního index/overlay po odečtení transportu a verze (LF normalizace). Produkční952 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz PR. VM overlay harness načítá skutečný modul; cloud cadence test odečítá pouze přesunutý read adapter, původní cadence assertion zachována. Stream CI sleduje i nový modul; report parity harness používá aktivní verzi místo pevné149, ostatní assertions zachovány.
+Nasazení: Kandidát150 z origin/main39bbfdf/v149 (PR101), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Dosavadní no-context LIVE a UID-only stream ochrany nejsou touto etapou zesíleny; již odeslaný zápis se neodvolává a UNKNOWN/retry politika se nemění. Živé Auth/Rules a fyzické telefony neověřeny. Dvě historické experimentální a evidované legacy browser vady odděleně, neopravovány;10g4 nezačata.
+
 ## Dominik – ReportsWriteRepository, etapa10g2 (v4.51.149)
 Zadavatel: Dominik
 Datum: 10. 12. 2026

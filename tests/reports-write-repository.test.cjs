@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const {topFunction}=require('./helpers/source-functions.cjs'),source=fs.readFileSync('index.html','utf8'),baseline=require('./fixtures/reports-write-main-a4968a8.json'),copy=x=>JSON.parse(JSON.stringify(x));
+const {topFunction}=require('./helpers/source-functions.cjs'),source=fs.readFileSync('index.html','utf8'),baseline=require('./fixtures/reports-write-main-a4968a8.json'),copy=x=>JSON.parse(JSON.stringify(x)),activeVersion=source.match(/class="modern-brand-version">v(4[.]51[.][0-9]+)/)[1];
 function harness(old=false,mode='ok'){
  let valid=mode!=='cancel-before',token='initial';const calls=[],events=[],signals=[],fields=new Map(),report={id:'r /?',createdByUid:'owner /?',description:'before',future:{keep:[0,null,false]},email:'synthetic@example.invalid'},node=id=>{if(!fields.has(id))fields.set(id,{value:id==='reportDescription'?'Synthetic issue text':id.startsWith('reportNote_')?'Draft note':id==='reportType'?'bug':'',textContent:'',disabled:false,querySelector:()=>null});return fields.get(id);};
  const c={window:{},Date:class extends Date{constructor(){super('2026-12-10T12:00:00Z');}},FIREBASE_DB_URL:'https://isolated.invalid',cloudUid:'actor',cloudUserEmail:'synthetic@example.invalid',currentUserPlayerId:null,data:{players:{}},uid:()=> 'new-id',$:node,CSS:{escape:x=>x},currentUserIsSystemAdmin:()=>mode!=='not-admin',confirm:()=>mode!=='cancel',toast:s=>events.push('toast:'+s),console:{warn:()=>events.push('warn'),error:()=>events.push('error')},loadOwnReports:async()=>events.push('own-refresh'),loadReportsAdmin:async()=>events.push('admin-refresh'),
@@ -10,7 +10,7 @@ function harness(old=false,mode='ok'){
  }};
  Object.defineProperty(c,'cloudIdToken',{get(){events.push('current-token');return mode==='no-token'?null:token;}});vm.createContext(c);
  if(!old){c.window.ReportsWriteRepository=require('../assets/js/reports-write-repository.js');const a=source.indexOf('  const secureReportsWriter='),b=source.indexOf('\n  });',a);vm.runInContext(source.slice(a,b+6),c);}
- for(const name of Object.keys(baseline.functions))vm.runInContext(old?baseline.functions[name].replaceAll('4.51.148','4.51.149'):topFunction(source,name),c);
+ for(const name of Object.keys(baseline.functions))vm.runInContext(old?baseline.functions[name].replaceAll('4.51.148',activeVersion):topFunction(source,name),c);
  return {c,calls,events,signals,fields,report,context:{current:()=>valid,signal:new AbortController().signal},result:()=>copy({calls,events,fields:[...fields].map(([id,f])=>[id,{value:f.value,textContent:f.textContent,disabled:f.disabled}])})};
 }
 for(const method of ['GET','PUT','DELETE'])for(const mode of ['ok',401,403,'network','decode','no-auth','cancel-before','cancel-auth','late-json'])test('report main/candidate '+method+' transport parity '+mode,async()=>{
@@ -28,6 +28,6 @@ test('invalid mirror remains false with no authorization, and legacy reader stil
 test('one production instance and unchanged payload selection / workflow boundaries',()=>{
  const moduleSource=fs.readFileSync('assets/js/reports-write-repository.js','utf8');assert.equal((source.match(/ReportsWriteRepository\.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/reports-write-repository.js')<source.indexOf('  const secureReportsWriter='));assert.match(source,/REPORTS_WRITE_REPOSITORY_MODULE_UNAVAILABLE/);assert.doesNotMatch(moduleSource,/localStorage|document\.|setInterval|setTimeout|loadReportsAdmin|createdByPlayerId|adminNote:/);
  assert.equal(topFunction(source,'reportRequest').replace("    if(method!=='GET')return secureReportsWriter.write(reportId,method,body,requestContext);\n",''),baseline.functions.reportRequest.replace('const opts={method,headers:',"const opts={method:'GET',headers:"));
- for(const n of ['submitProblemReport','window.updateReportStatus','window.saveReportAdminNote'])assert.equal(topFunction(source,n),baseline.functions[n].replaceAll('4.51.148','4.51.149'));
+ for(const n of ['submitProblemReport','window.updateReportStatus','window.saveReportAdminNote'])assert.equal(topFunction(source,n),baseline.functions[n].replaceAll('4.51.148',activeVersion));
  const old=baseline.functions.writeReportUserMirror,a=old.indexOf('    const mirror={'),b=old.indexOf('    const url=');const current=topFunction(source,'writeReportUserMirror'),x=current.indexOf('      const mirror={'),y=current.indexOf('      return mirror;');assert.equal(current.slice(x,y).replace(/^  /gm,'').trimEnd(),old.slice(a,b).trimEnd());
 });

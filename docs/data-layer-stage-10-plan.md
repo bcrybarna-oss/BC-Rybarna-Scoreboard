@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —10g3, kandidát v4.51.150
+
+StreamLivescoreRepository převzala pouze zbylé HTTP LIVE/stream transporty včetně veřejného overlay GET. LivescoreReader vlastní stávající single-flight, autorizované obnovy a platnost výsledků; nic z něj se nepřesouvá znovu. Aplikace dál řídí publikaci, payloady, oprávnění, stale výběr/cleanup, ETag/matchId rozhodnutí, UI/OBS a všechny prostředky. Repository bez globálního data/credentials/DOM/časovačů; clearTarget zachová credential URL preflightu i conditional clear. Veřejný overlay má vlastní explicitní read-only instanci téhož modulu.
+
+35 main/kandidát parity/source testů +22 původních cílených Node testů, existující stream/Livescore browser regrese; produkční952 PASS/0 FAIL/3 SKIP a release/diff PASS; GitHub CI viz PR. Zachována původní no-context/UID-only omezení, ACK a neatomická okna; žádná nová politika, retry nebo protokol. Živé Auth/Rules a fyzické telefony neověřeny. Historické experimentální/legacy vady odděleně. Bez produkce/Rules/merge/deploymentu; PR93 nedotčen,10g4 nezačata. Návrat revertem celého PR v dalším vydání bez migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g2, kandidát v4.51.149
 
 ReportsWriteRepository převzala pouze primary report mutace a mirror PUT/DELETE. Jediná app-owned instance, explicitní závislosti a fail-fast import, žádný fallback. READ/own-admin lifecycle, whitelist payloadu, oprávnění, formuláře a rozhodnutí o mirroru zůstávají aplikaci. Zachována původní Auth/context/credential posloupnost, null při JSON chybě primary, true z mirror PUT a404 úspěch mirror DELETE.51 parity testů vůči main a4968a8 +19 existujících testů, browser1440/390/320 PASS; produkční917 PASS/0 FAIL/3 SKIP a release/diff PASS; finální CI viz PR.

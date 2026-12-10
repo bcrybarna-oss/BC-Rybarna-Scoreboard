@@ -14,7 +14,7 @@ const html=index.replace(/(<script>\s*\(\(\) => \{)([\s\S]*?)(\}\)\(\);\s*<\/scr
 assert.ok(html.includes('window.publisherTest='));
 const baseline=process.env.ISOLATION_BASELINE==='1';
 const overlaySource=baseline?execFileSync('git',['show','5244c3c:overlay.html'],{cwd:root,encoding:'utf8'}):fs.readFileSync(path.join(root,'overlay.html'),'utf8');
-const overlayHtml=overlaySource.replace('</script>','window.overlayIsolationTest={poll};</script>');
+const overlayEnd=overlaySource.lastIndexOf('</script>'),overlayHtml=overlaySource.slice(0,overlayEnd)+'window.overlayIsolationTest={poll};'+overlaySource.slice(overlayEnd);
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{

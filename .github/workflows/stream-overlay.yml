@@ -4,6 +4,7 @@ on:
     paths:
       - 'index.html'
       - 'overlay.html'
+      - 'assets/js/stream-livescore-repository.js'
       - 'tests/stream-*.cjs'
       - '.github/workflows/stream-overlay.yml'
 

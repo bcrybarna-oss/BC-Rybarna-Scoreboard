@@ -1,3 +1,9 @@
+# Stream/Livescore HTTP transport — kandidát v4.51.150 /10g3
+
+StreamLivescoreRepository je jediný transport pro stream/liveMatches a stream/users. Hlavní aplikace vlastní jednu instanci s explicitními authorize/url/publicDatabaseUrl/fetch; overlay má samostatnou veřejnou instanci bez Auth, používá pouze readPublic. liveRequest zachovává původní Auth/JSON→null, readLive/readCleanup původní chyby a raw JSON. deleteLiveRecord je transport za existujícími Auth/current/permission kontrolami aplikace. writeState/readPublic vracejí Response a nemění app-owned HTTP/JSON/UI rozhodování. clearTarget zachytí jednu původní credential URL a nabízí původní ETag GET a If-Match PUT; kontrola matchId/vlastníka/ETag/payloadu zůstává clearStreamState.
+
+Žádné vlastní prostředky, životnost, cache, polling nebo retry. LivescoreReader, renderer, OBS/controller, heartbeat, timeouty, legacy binding a cleanup vlastníci zůstávají beze změny. Dosavadní generační/no-context/UID-only limity nejsou opravou transportu vyřešeny. Overlay nyní načítá stejný modul před svým inline bootstrapem, bez paralelního fetch fallbacku. Návrat revertem celého PR v dalším vydání bez migrace;10g4 nezačata.
+
 # Reports mutation transport — kandidát v4.51.149 /10g2
 
 Jedna app-owned secureReportsWriter instance má explicitní authorize/url/fetch/currentToken/token/databaseUrl. ReportsWriteRepository vlastní pouze mutační transport /reports/{id}, PUT a DELETE mirroru /reportIndexByUser/{uid}/{id}. reportRequest pro ne-GET deleguje, GET zůstává původní. writeReportUserMirror zachovává validaci vstupu a whitelist v aplikaci; synchronní buildMirror callback běží až po původní autorizaci a výběru tokenu, zachovává tedy původní časování hodnot i datumových defaultů. deleteProblemReportAction nadále řídí GET→primary DELETE→volitelný mirror DELETE→UI.
