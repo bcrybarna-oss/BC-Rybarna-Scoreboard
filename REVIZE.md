@@ -1,3 +1,11 @@
+## Dominik – UserMappingRepository, etapa10g5 (v4.51.152)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Čistý přesun users/profileClaims HTTP transportu do jedné app-owned UserMappingRepository. V aplikaci zůstávají clearUserPlayerLink/profileClaimRequest/userRecordRequest/adminUserRecordRequest, loadery a schválení s původním Auth/operation.check, oprávněními, HTTP/JSON chybami, cache/UI a doménou. Prepared target zachová jednu credential URL pro schválení GET→PUT; neatomické vícedoménové kroky a úplné serverové user objekty zachovány. Žádné fallbacky, nový Auth provider/role/Rules/schéma/retry/lifecycle nebo změna ostatních writerů.
+Testy:12 nových main/kandidát parity/source/workflow testů (Auth/UID/generace, HTTP401/403/412/network/JSON, částečné schválení, unknown fields, raw Response a pořadí). Existující profilový browser1440/1280/390 PASS, mockované účty/ACK/admin repair/migrační fronta/cache/reload,6 mocked players PUT a0 jiných mutací. Mapping browser1440/390: přesná shoda9 scoped požadavků/payloadů main/kandidát, schválení/odpojení/read a Auth/admin zamítnutí PASS, unknown fields zachována,0 jiných mutací/JS chyb. Produkční978 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz PR. Existující transport/source guards rozlišují schválenou delegaci a nemění historické fixtures ani ostatní assertions.
+Nasazení: Kandidát152 z origin/main3a13a95/v151 (PR103), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Repository neposkytuje novou Auth/generační politiku; kontroly zůstávají v aplikaci, dosavadní optional/null operation chování zachováno. Schválení hráč→user→claim není atomické; již odeslané zápisy se nezneplatněním relace neodvolávají, žádný retry/rollback. Živé Auth/Rules a fyzické telefony neověřeny; historické experimentální/legacy vady neopravovány. Etapa11 nezahájena.
+
 ## Dominik – PresenceRepository, úzká etapa10g4 (v4.51.151)
 Zadavatel: Dominik
 Datum: 10. 12. 2026

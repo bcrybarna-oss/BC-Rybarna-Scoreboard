@@ -1,3 +1,9 @@
+# User mapping HTTP transport — kandidát v4.51.152 /10g5
+
+Jedna app-owned secureUserMapping instance má explicitní url/databaseUrl/now/fetch. claim/user vrací původní raw Response/Promise s původními method/Content-Type/JSON/no-store; readClaims/readUsers zachovávají collection GET včetně timestampu jen u users; removePlayerLink explicitně zachová odlišnou encoded UID/token URL a DELETE bez přidaných headers/cache/body. prepareUser zachytí původní URL/credential pro GET a navazující PUT s odlišnými headers bez cache. Žádná interní Auth, decode, HTTP interpretace, DOM, cache, časovače, retry nebo obecné veřejné REST API.
+
+V aplikaci zůstává autorizace a operation.check před/po HTTP/JSON, všechny chybové kontrakty, admin401/403 fallback/cache/finalizer, role, přiřazování a žádosti. Schválení stále provede původní player write→user GET→doménový merge→user PUT→claim PUT; unknown user/claim pole i částečné úspěchy zachovány. Registrace/login/logout/provider a ostatní repository moduly se nemění. Žádná nová atomická/transakční nebo generační politika. Návrat revertem bez migrace; etapa11 nezahájena.
+
 # Presence HTTP transport — kandidát v4.51.151 /10g4
 
 Jedna app-owned PresenceRepository má pouze explicitní fetch závislost. write(ctx,path,method,body) zachovává původní ctx.db/token URL, Content-Type a JSON body včetně DELETE; read(ctx,signal) původní no-store GET se signálem. Vrací původní Promise/Response a propaguje původní synchronní/network chyby, bez dekódování JSON, interpretace HTTP či nové validace. Token se neukládá ani neloguje. Pouze dva původní fetch adaptéry v presence bootstrapu delegují.

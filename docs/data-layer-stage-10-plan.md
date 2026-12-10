@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —10g5, kandidát v4.51.152
+
+UserMappingRepository přebírá jen HTTP pro users/profileClaims: konkrétní záznamy, collection GET, auxiliary playerId DELETE a připravenou dvojici user GET→PUT se stejnou URL. Public API není obecný REST framework. Jedna instance a explicitní url/databaseUrl/now/fetch; Auth/current/permission/error/decode, přiřazení/schvalování,401/403 fallback, cache/UI a doménová orchestrace nadále v aplikaci. Žádná operace mimo schválený rozsah nepřesunuta; žádný nový retry/Rules/schéma/role nebo Auth provider.
+
+12 parity/source/workflow testů vůči přesnému main3a13a95 a existující profile identity/browser regrese; produkční978 PASS/0 FAIL/3 SKIP, release/diff, profilový browser1440/1280/390 a mapping browser1440/390 s přesnou shodou requestů/payloadů main/kandidát PASS; GitHub CI viz PR. Dosavadní optional-operation/no-context a neatomické player→user→claim limity zachovány, nikoli nově vyřešeny. Živé Auth/Rules a fyzické telefony neověřeny. Historické experimentální/legacy vady odděleně. Bez produkce/merge/deploymentu, PR93 nedotčen; etapa11 nezahájena. Návrat revertem celého PR v dalším vydání bez migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g4, kandidát v4.51.151: pouze presence
 
 Připravená PresenceRepository přebírá jen dva raw HTTP callbacky, jediná instance a explicitní fetch. OnlinePresence lifecycle/render/context, heartbeat30s/render5s/warmup5s, osm listenerů, payloady, visible/admin/neaktivita a pozvánky zůstávají beze změny. Žádný nový Auth provider, cache, retry či prostředek.14 parity/source +10 původních presence Node testů, produkční966 PASS/0 FAIL/3 SKIP, release/diff a browser1440/390 s přesnou PNG shodou main/kandidát PASS; GitHub CI viz PR. Historické experimentální/legacy problémy odděleně.
