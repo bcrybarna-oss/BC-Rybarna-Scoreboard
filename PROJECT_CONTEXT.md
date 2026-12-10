@@ -1,3 +1,9 @@
+# Presence HTTP transport — kandidát v4.51.151 /10g4
+
+Jedna app-owned PresenceRepository má pouze explicitní fetch závislost. write(ctx,path,method,body) zachovává původní ctx.db/token URL, Content-Type a JSON body včetně DELETE; read(ctx,signal) původní no-store GET se signálem. Vrací původní Promise/Response a propaguje původní synchronní/network chyby, bez dekódování JSON, interpretace HTTP či nové validace. Token se neukládá ani neloguje. Pouze dva původní fetch adaptéry v presence bootstrapu delegují.
+
+OnlinePresence a poolPresenceContext stále vlastní Auth, kontext/epoch, UID/profil/role, payloady, visible/admin/inactivity pravidla, UI/pozvánky, storage a všechny listenery/intervaly/timeouty. Žádné runtime změny této implementace. User mapping zahrnuje clearUserPlayerLink, profileClaims, účtovou administraci a userRecordRequest s odlišnými Auth kontrakty; přesun ponechán na samostatnou10g5, zatím nezahájena. Návrat revertem bez migrace.
+
 # Stream/Livescore HTTP transport — kandidát v4.51.150 /10g3
 
 StreamLivescoreRepository je jediný transport pro stream/liveMatches a stream/users. Hlavní aplikace vlastní jednu instanci s explicitními authorize/url/publicDatabaseUrl/fetch; overlay má samostatnou veřejnou instanci bez Auth, používá pouze readPublic. liveRequest zachovává původní Auth/JSON→null, readLive/readCleanup původní chyby a raw JSON. deleteLiveRecord je transport za existujícími Auth/current/permission kontrolami aplikace. writeState/readPublic vracejí Response a nemění app-owned HTTP/JSON/UI rozhodování. clearTarget zachytí jednu původní credential URL a nabízí původní ETag GET a If-Match PUT; kontrola matchId/vlastníka/ETag/payloadu zůstává clearStreamState.

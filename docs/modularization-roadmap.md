@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —10g4, kandidát v4.51.151
+
+Uplatněno povolené rozdělení:10g4 pouze PresenceRepository, user mapping ponechán na10g5 bez zahájení. [Hranice a důvod](data-layer-stage-10-plan.md). Existující OnlinePresence a autorizace/lifecycle zůstávají vlastníky; žádné změny runtime politiky. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen. Návrat revertem bez migrace, starší evidence níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g3, kandidát v4.51.150
 
 Připravena jediná StreamLivescoreRepository pro dosud inline HTTP operace. [Rozsah a původní limity](data-layer-stage-10-plan.md). LivescoreReader a OBS/LIVE doménoví vlastníci, intervaly/cleanup a workflow beze změny; veřejný overlay používá tentýž transportní modul. Bez nových funkcí/Rules/schématu/produkčních operací/merge/deploymentu;10g4 nezahájena. Návrat revertem bez migrace, starší evidence níže zachována.
