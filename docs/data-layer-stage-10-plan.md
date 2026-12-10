@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —10g4, kandidát v4.51.151: pouze presence
+
+Připravená PresenceRepository přebírá jen dva raw HTTP callbacky, jediná instance a explicitní fetch. OnlinePresence lifecycle/render/context, heartbeat30s/render5s/warmup5s, osm listenerů, payloady, visible/admin/neaktivita a pozvánky zůstávají beze změny. Žádný nový Auth provider, cache, retry či prostředek.14 parity/source +10 původních presence Node testů, produkční966 PASS/0 FAIL/3 SKIP, release/diff a browser1440/390 s přesnou PNG shodou main/kandidát PASS; GitHub CI viz PR. Historické experimentální/legacy problémy odděleně.
+
+Hranice podle povoleného rozdělení: user mapping ponechán na10g5. clearUserPlayerLink, profileClaims, admin user read/PUT/collection a vlastní userRecordRequest mají více odlišných Auth/current/error cest a doménových kroků; jejich současný přesun by rozšířil kontrolu mimo malý presence PR. Neimplementováno a nezahájeno; žádné změny přiřazení/rolí/Rules/schématu. Návrat revertem celého PR v dalším vydání bez migrace. Bez produkce/merge/deploymentu, PR93 nedotčen; historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g3, kandidát v4.51.150
 
 StreamLivescoreRepository převzala pouze zbylé HTTP LIVE/stream transporty včetně veřejného overlay GET. LivescoreReader vlastní stávající single-flight, autorizované obnovy a platnost výsledků; nic z něj se nepřesouvá znovu. Aplikace dál řídí publikaci, payloady, oprávnění, stale výběr/cleanup, ETag/matchId rozhodnutí, UI/OBS a všechny prostředky. Repository bez globálního data/credentials/DOM/časovačů; clearTarget zachová credential URL preflightu i conditional clear. Veřejný overlay má vlastní explicitní read-only instanci téhož modulu.

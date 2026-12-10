@@ -1,3 +1,11 @@
+## Dominik – PresenceRepository, úzká etapa10g4 (v4.51.151)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Pouze dva raw presence fetch adaptéry přesunuty do jedné app-owned PresenceRepository. Přesné URL/options, DELETE body, token encoding a raw Response/Promise/error výsledky zachovány. OnlinePresence dál vlastní kontext/autorizaci, payloady, identity, UI/pozvánky, intervaly/listenery a cleanup; samotný modul nezměněn. User mapping ponechán na10g5, žádné změny users/profileClaims/Auth provideru, dalších domén/Rules/schématu nebo sportovní logiky. Bez fallbacku/retry/nových prostředků.
+Testy:14 nových transportních parity a bootstrap source testů vůči main32dbf0d +10 stávajících presence testů PASS. Původní stream transport/cadence guard normalizuje pouze schválené presence adaptéry a aktivní verzi, ostatní assertions zachovány. Browser harness má volitelný aktuální baseline režim; historický default audit zůstává, jeho běh skončil na neviditelném starém offline přihlášení před kandidátní částí. Aktuální main/kandidát browser1440/390: přesná PNG shoda, identity/pozdní odpovědi/viditelnost/neaktivita/admin/reconnect/VYZVAT/cleanup PASS. Produkční966 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz PR.
+Nasazení: Kandidát151 z origin/main32dbf0d/v150 (PR102), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Raw transport nepřidává Auth/generační politiku; tyto kontroly nadále provádí původní vlastník OnlinePresence. Odeslaný zápis se nezneplatněním relace neodvolává. Živé Auth/Rules a fyzické telefony neověřeny; historické experimentální/legacy vady neopravovány.10g5 ani další etapa nezahájena.
+
 ## Dominik – StreamLivescoreRepository, etapa10g3 (v4.51.150)
 Zadavatel: Dominik
 Datum: 10. 12. 2026

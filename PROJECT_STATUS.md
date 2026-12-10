@@ -1,3 +1,7 @@
+# Kandidát v4.51.151 — PresenceRepository /10g4 (Dominik, 10. 12. 2026)
+
+Aktuální verze: **v4.51.151**, nenasazeno, základ origin/main32dbf0d/v150 (PR102). Dokončena pouze presence část10g4: jeden app-owned raw GET/PUT/DELETE transport. OnlinePresence, Auth context, payloady, identity/lifecycle a všechny prostředky beze změny.14 nových transportních parity testů +10 původních presence testů PASS. Produkční966 PASS/0 FAIL/3 SKIP, release/diff a desktop1440/mobil390 browser včetně přesné PNG shody main/kandidát PASS; GitHub CI viz PR. User mapping záměrně ponechán na10g5 kvůli více rozdílným users/profileClaims/admin autorizačním cestám; nezahájen. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen. Historické experimentální/legacy vady odděleně; historie níže zachována.
+
 # Kandidát v4.51.150 — StreamLivescoreRepository /10g3 (Dominik, 10. 12. 2026)
 
 Aktuální verze: **v4.51.150**, nenasazeno, základ origin/main39bbfdf/v149 (PR101). Jediný HTTP transport pro LIVE/stream v aplikaci a veřejný overlay GET; LivescoreReader sdílení/obnovy a veškeré Auth rozhodování, OBS/UI, heartbeat/cleanup a ETag doména zůstávají původním vlastníkům.35 nových parity/source testů vůči main +22 existujících cílených Node testů, browser stream controls/isolation a Livescore PASS; produkční952 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz PR. Nejasný ACK, dosavadní UID-only/no-context hranice nejsou opravovány. Žádné produkční Firebase/Rules/merge/deployment operace, PR93 nedotčen;10g4 nezačata. Historické experimentální/legacy browser vady zůstávají evidované níže.
