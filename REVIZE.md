@@ -1,3 +1,11 @@
+## Dominik – Match Detail Renderer, etapa11b2 (v4.51.155)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Rozšíření jediné ResultsHistoryRenderer o matchDetailHtml, statBox, winnerTableStatsCard, ghostRackTimelineHtml a ghostFullEventLogHtml. Původní renderovací těla odstraněna, bez fallbacku. Explicitní doménové callbacky; DOM/stav/navigace/oprávnění/akce, výpočty a Team rack modely v aplikaci. HTML/CSS/ID/texty a pořadí vyhodnocení zachovány.
+Testy: Přesná main/kandidát HTML/source/callback-order parita a skutečný browser renderer1440/390/320 se stejnými syntetickými vstupy; PNG jednotlivých detailů, výpočty/požadavky/intervaly a opakované otevření/změna UID. Produkční Node998 PASS/0 FAIL/3 SKIP lokálně (CI bez soukromých exportů další1 SKIP), release/diff a detailed-counter desktop/mobil PASS. Pět nových kontraktových testů, přesná HTML a30 párů PNG detailu (10 typů×3 šířky); výpočetní počty shodné, aktivní intervaly5→5, přímé otevření bez GET. CPU součty22 otevření:1440px23,5→24,8ms;390px33,2→29,7ms;320px33,6→30,7ms, bez reprodukovatelné regrese/optimalizačního tvrzení. GitHub CI viz PR; známé experimentální/legacy vady odděleně.
+Nasazení: Kandidát155 z origin/main2bb0b22/v154, bez merge/deploymentu a bez produkčních Firebase operací. PR93 nedotčen.
+Omezení: Komplexní výpočetní karty se nepřesouvají násilně. Browser izolovaný s mockovanou Firebase/Auth, ne fyzický telefon/živé Auth. Akce/PDF se nemění, není to nový exportní audit.11b3/11c nezahájeny. Návrat revertem celého PR v dalším vydání bez migrace.
+
 ## Dominik – ResultsHistoryRenderer, etapa11b1 (v4.51.154)
 Zadavatel: Dominik
 Datum: 10. 12. 2026
