@@ -1,3 +1,7 @@
+## Aktualizace 9. 12. 2026 —10g1, kandidát v4.51.148
+
+Připravena jediná LeagueWriteRepository pro ligové mutace, bez změny chování. READ/bootstrap a ligová doména zůstávají aplikaci. [Rozsah a původní omezení](data-layer-stage-10-plan.md). Bez změn ostatních writerů/Rules/schématu/produkce, bez merge/deploymentu;10g2 nezahájena. Historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 —10f3, kandidát v4.51.147
 
 Připravena jediná produkční TournamentWriteRepository pro běžné mutace a specifický historical CAS transport, bez změny chování. [Rozsah, parita a původní limity](data-layer-stage-10-plan.md). Doménové workflow a read vrstva zachovány; bez změn Rules/schématu/produkce, merge/deploymentu.10g nezahájena. Historie níže zachována.

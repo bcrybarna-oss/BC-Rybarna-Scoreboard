@@ -1,3 +1,11 @@
+## Dominik – LeagueWriteRepository, etapa10g1 (v4.51.148)
+Zadavatel: Dominik
+Datum: 9. 12. 2026
+Změny: Jediná app-owned LeagueWriteRepository převzala pouze mutační větev leagueCloudRequest pro /leagueSever2026. GET včetně timestampu, bootstrap rozhodování, oprávnění, konfigurace/confirmation payloady, proces ligového výsledku, cache a UI zůstávají v aplikaci. Explicitní root/authorize/url/fetch, bez fallbacku, retry, změny lifecycle/Rules/schématu nebo sportovní logiky. Transport není sdílený s turnajovými sériemi.
+Testy:37 nových transportních/source parity a workflow testů PASS vůči přesnému main677fe54; stávajících62 completion testů PASS. Browser1440/390/320: skutečný ligový výsledek úspěch/403, COMMITTED a uzamčení při chybě navazující ligy, dosavadní CAS/UNKNOWN/reload/storage regrese PASS. Produkční866 PASS/0 FAIL/3 SKIP, release/diff PASS; finální CI viz PR. Historické experimentální vady a legacy browser omezení odděleně, neopravovány.
+Nasazení: Kandidát148 z origin/main/v147 (PR99), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Ligový helper nemá generační request context; čistý přesun tuto dosavadní hranici neopravuje. Optimistické ligové změny, nejasný ACK a více-doménové zápisy zachovávají původní kontrakt; žádná nová CAS/idempotentní záruka. Živé Auth/Rules a fyzické telefony neověřeny;10g2 nezahájena.
+
 ## Dominik – TournamentWriteRepository, etapa10f3 (v4.51.147)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

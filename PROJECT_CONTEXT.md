@@ -1,3 +1,9 @@
+# League mutation transport — kandidát v4.51.148 /10g1
+
+Jedna app-owned secureLeagueWriter instance má explicitní root LEAGUE_CLOUD_ROOT, authorize, url a fetch. write zachovává původní authorize→headers/serializace→suffix/credential URL→fetch→HTTP error→JSON posloupnost pro mutace. leagueCloudRequest pro ne-GET pouze deleguje, zatímco původní GET a jeho timestamp/no-store zůstávají v aplikaci. Liga má vlastní /leagueSever2026, nikoli sdílený series write transport.
+
+Repository nemá data, oprávnění/role, doménové rozhodování, cache/UI, polling/listenery ani lifecycle. Bootstrap GET→admin rozhodnutí→PUT, fixture/confirmation/config payloady a MatchCompletion zůstávají původní. Bez nového generačního contextu či CAS: existující ligové identity/optimistické workflow limity jsou samostatná věc. Návrat revertem bez migrace;10g2 nezačata.
+
 # Tournament write transport — kandidát v4.51.147 /10f3
 
 Jedna app-owned secureTournamentWriter instance s explicitním authorize/url/fetch. write vlastní původní Auth→context check→headers/serializace→fetch→HTTP/text error→JSON→context check posloupnost a návrat {value,etag} pouze při withEtag. GET adaptéru zůstává TournamentReadRepository.
