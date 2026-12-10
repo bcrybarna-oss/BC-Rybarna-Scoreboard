@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —11a, kandidát v4.51.153
+
+Etapa10 dokončena v přijatém rozsahu na main po PR104/v152; samostatná serverová/Auth/cache/PDF omezení zůstávají mimo přesuny.11a odděluje šest skutečně sdílených selektorů/agregací do jedné ResultsSelectors s explicitními daty/doménovými pomocníky, bez nového stavu/cache/pollingu a bez zásahu do FederalStatistics. Konzumenti/hranice viz PROJECT_CONTEXT.md; numerická parita, výkonové a regresní výsledky viz PR. Zachování současného chování, nikoli optimalizace nebo sjednocení sportovních definic.
+
+Bez produkčních operací/Rules/merge/deploymentu, PR93 nedotčen;11b/11c nezahájeny. Návrat revertem celého PR v dalším vydání bez datové migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g5, kandidát v4.51.152
 
 Připravena odložená UserMappingRepository pro dosud inline users/profileClaims transport. [Rozsah a dosavadní limity](data-layer-stage-10-plan.md). Auth provider, oprávnění, doménové přiřazování a lifecycle beze změny. Bez produkčních operací/Rules/merge/deploymentu, PR93 nedotčen; etapa11 nezahájena. Návrat revertem bez migrace, historie níže zachována.
