@@ -1,3 +1,7 @@
+# Kandidát v4.51.149 — ReportsWriteRepository /10g2 (Dominik, 10. 12. 2026)
+
+Aktuální verze: **v4.51.149**, nenasazeno, základ origin/main a4968a8/v148 (PR100). Jediný writer pro mutace /reports/{id} a PUT/DELETE /reportIndexByUser/{uid}/{id}; READ, payload whitelist, oprávnění, formuláře, mirror rozhodování a workflow zůstávají aplikaci. 51 nových parity/source/workflow testů +19 existujících own/admin testů PASS. Browser1440/390/320: submit/status/note/delete právě jednou, pořadí mirrorů, neznámá primary pole a žádné JS chyby PASS. Produkční Node917 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz finální PR. Staré own/admin browser sady FAIL na počtu globálních prostředků stejně na baseline i kandidátu (8 vs1, 10 vs3); nenahrazují se tvrzením PASS. Historické experimentální/legacy vady odděleně. Bez produkce/Rules/merge/deploymentu; PR93 nedotčen,10g3 nezačata. Historie níže zachována.
+
 # Kandidát v4.51.148 — LeagueWriteRepository /10g1 (Dominik, 9. 12. 2026)
 
 Aktuální verze: **v4.51.148**, nenasazeno, základ origin/main677fe54/v147. Přesun pouze ligových mutací do jednoho modulu, READ/bootstrap/doména/cache/UI zachovány.37 nových parity/workflow testů a62 stávajících completion testů PASS, browser1440/390/320 PASS; produkční866 PASS/0 FAIL/3 SKIP a release/diff PASS; GitHub CI v PR. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen;10g2 nezačata. Známé experimentální a legacy historical browser vady se neopravují ani nevydávají za PASS. Historie níže zachována.

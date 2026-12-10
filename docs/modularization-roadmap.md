@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —10g2, kandidát v4.51.149
+
+Připravena jediná ReportsWriteRepository pro primary a mirror mutační transport, bez změny chování. [Rozsah a původní generační/neatomické limity](data-layer-stage-10-plan.md). Reportovací workflow, mirror politika a vlastníci prostředků zůstávají v aplikaci/own-admin modulech. Parita main/kandidát a cílený browser1440/390/320 PASS; staré browser/experimentální vady odděleně. Bez produkce/Rules/merge/deploymentu;10g3 nezahájena. Návrat revertem celého PR bez migrace. Historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 —10g1, kandidát v4.51.148
 
 Připravena jediná LeagueWriteRepository pro ligové mutace, bez změny chování. READ/bootstrap a ligová doména zůstávají aplikaci. [Rozsah a původní omezení](data-layer-stage-10-plan.md). Bez změn ostatních writerů/Rules/schématu/produkce, bez merge/deploymentu;10g2 nezahájena. Historie níže zachována.

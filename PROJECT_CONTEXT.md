@@ -1,3 +1,9 @@
+# Reports mutation transport — kandidát v4.51.149 /10g2
+
+Jedna app-owned secureReportsWriter instance má explicitní authorize/url/fetch/currentToken/token/databaseUrl. ReportsWriteRepository vlastní pouze mutační transport /reports/{id}, PUT a DELETE mirroru /reportIndexByUser/{uid}/{id}. reportRequest pro ne-GET deleguje, GET zůstává původní. writeReportUserMirror zachovává validaci vstupu a whitelist v aplikaci; synchronní buildMirror callback běží až po původní autorizaci a výběru tokenu, zachovává tedy původní časování hodnot i datumových defaultů. deleteProblemReportAction nadále řídí GET→primary DELETE→volitelný mirror DELETE→UI.
+
+Repository nevlastní formuláře, oprávnění, mirror politiku, cache, DOM, listenery ani polling. Zachovává volitelný context a signal bez přidávání kontrol po ACK; no-context workflow nemá novou generační záruku. Mutace vrací dosavadní JSON/null, mirror PUT true a mirror DELETE undefined včetně404; žádné nové retry/rollback ani atomické multi-path sliby. Chyba mirroru po úspěšném primary má původní chování. Návrat revertem bez migrace;10g3 nezačata.
+
 # League mutation transport — kandidát v4.51.148 /10g1
 
 Jedna app-owned secureLeagueWriter instance má explicitní root LEAGUE_CLOUD_ROOT, authorize, url a fetch. write zachovává původní authorize→headers/serializace→suffix/credential URL→fetch→HTTP error→JSON posloupnost pro mutace. leagueCloudRequest pro ne-GET pouze deleguje, zatímco původní GET a jeho timestamp/no-store zůstávají v aplikaci. Liga má vlastní /leagueSever2026, nikoli sdílený series write transport.
