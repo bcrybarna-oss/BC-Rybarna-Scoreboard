@@ -1,3 +1,11 @@
+# Results/history rendering — kandidát v4.51.154 /11b1
+
+Jedna app-owned ResultsHistoryRenderer instance vzniká před loadData, závislosti výslovně předané: původní formátovací/domain helpery a živé permission callbacks. historyListHtml dostává již vybraný/řazený seznam; vrací původní HTML bez DOM/data/Firebase/časovačů/listenerů/cache. Tři sdílené HTML helpery (matchFormatBadgesHtml, winnerTableHistoryHtml, winnerTableProgressHtml) mají jediná těla v modulu a původní aplikační adaptéry, takže je stejně používají historie, detail i další stávající konzumenti. Winner-table rows a statistické definice se nepřesouvají ani nekopírují.
+
+Aplikaci zůstávají raw archive filter a sort (historie oprávněně obsahuje i jiné stavy než completedRealMatchFacts), ResultsSelectors výpočty, DOM assignment, aktuální práva, navigace a všechny veřejné inline action handlery. Nový renderer nerozhoduje o serverových oprávněních. canAdminConfirm/canCorrectMatch jsou přesné původní podmínky v aplikaci; isAdmin/canResume i jejich volací pořadí zachovány. Žádný nový přepočet či prostředek.
+
+11b1 je samostatně použitelná. Zbývající11b2 detailové šablony a11b3 další výsledkové/player-history části se zatím neimplementují; controller/zápisy/exporty zůstávají původní.11c nezačata. Návrat revertem bez migrace.
+
 # Results selectors — kandidát v4.51.153 /11a
 
 Jediná app-owned ResultsSelectors instance vzniká před loadData. Metody completedRealMatchFacts(data,forElo), playerMatchHistoryFacts(data,pid), playerAggregate(data,pid), playerAggregateByDiscipline(data,pid,discipline), matchEvidenceMode a aggregateDetailedTags nemají vlastní data/cache/DOM/cloud ani prostředky.13 explicitních závislostí zachovává původní tournament/ELO/handicap/name pravidla; uid zůstává externí legacy fallback pro záznam bez ID. Aplikace dál vlastní modely, filtry/sezóny, UI, render a orchestraci, FederalStatistics zůstává samostatná autorita.
