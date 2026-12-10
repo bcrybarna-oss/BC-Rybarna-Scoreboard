@@ -1,3 +1,11 @@
+## Dominik – ReportsWriteRepository, etapa10g2 (v4.51.149)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Čistý přesun mutací reportRequest a transportu mirror PUT/DELETE do jedné app-owned ReportsWriteRepository. GET a payload whitelist/mirror politika/workflow/oprávnění/UI zůstávají v aplikaci. Zachováno pořadí Auth, context kontrol, serializace a HTTP/JSON výsledků, včetně null při chybě JSON hlavního zápisu a přijatého404 u mirror DELETE. Žádné fallbacky, nové prostředky, retry, Rules/schéma nebo změny ostatních domén.
+Testy:51 nových transportních/source parity testů vůči přesnému main a4968a8 +19 stávajících own/admin testů PASS. Browser1440/390/320: skutečné submit/status/note/delete, právě jeden primary a mirror, pořadí a neznámá pole PASS. Produkční Node917 PASS/0 FAIL/3 SKIP, release/diff PASS; GitHub CI viz finální PR. Dvě staré browser sady potvrzeně FAIL na main i kandidátu na počtu globálních prostředků (own8 vs1, admin10 vs3); další kroky těchto sad neprovedeny. Experimentální/legacy vady se neopravují ani nevydávají za PASS.
+Nasazení: Kandidát149 z origin/main a4968a8/v148 (PR100), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: Volání bez requestContext nezískávají novou generační ochranu. Primary a mirror zůstávají neatomické; již odeslaný zápis se neodvolává a částečný úspěch/reload/error UI zachovává původní kontrakt. Živé Auth/Rules a fyzické telefony neověřeny;10g3 nezahájena.
+
 ## Dominik – LeagueWriteRepository, etapa10g1 (v4.51.148)
 Zadavatel: Dominik
 Datum: 9. 12. 2026

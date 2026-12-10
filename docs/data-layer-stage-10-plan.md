@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —10g2, kandidát v4.51.149
+
+ReportsWriteRepository převzala pouze primary report mutace a mirror PUT/DELETE. Jediná app-owned instance, explicitní závislosti a fail-fast import, žádný fallback. READ/own-admin lifecycle, whitelist payloadu, oprávnění, formuláře a rozhodnutí o mirroru zůstávají aplikaci. Zachována původní Auth/context/credential posloupnost, null při JSON chybě primary, true z mirror PUT a404 úspěch mirror DELETE.51 parity testů vůči main a4968a8 +19 existujících testů, browser1440/390/320 PASS; produkční917 PASS/0 FAIL/3 SKIP a release/diff PASS; finální CI viz PR.
+
+Známá hranice: bez requestContext chybí nová generační ochrana, primary/mirror nejsou atomické. Přesun nepřidává novou politiku, retry ani rollback. Staré own/admin browser sady FAIL na počtu globálních prostředků shodně baseline/kandidát (8 vs1 a10 vs3), zbytek těchto sad neproveden; cílený writer browser odděleně PASS. Živé Auth/Rules a fyzické telefony neověřeny. Návrat revertem v novém vydání bez migrace. Bez produkce/merge/deploymentu, PR93 nedotčen a10g3 nezačata; historie níže zachována.
+
 ## Aktualizace 9. 12. 2026 —10g1, kandidát v4.51.148
 
 LeagueWriteRepository převzala výhradně mutace leagueCloudRequest do /leagueSever2026. Jedna instance a explicitní root/authorize/url/fetch; GET/timestamp a bootstrapové rozhodnutí zůstávají aplikaci. Transport není sdílený s turnajovými sériemi, žádná doménová workflow se nepřesouvají.37 cílených parity/workflow testů plus stávající completion a desktop/mobil regrese; žádné nové funkční opravy, retry, lifecycle, Rules nebo schéma.
