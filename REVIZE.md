@@ -1,3 +1,11 @@
+## Dominik – StatisticsRenderer, etapa11c1 (v4.51.157)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Pět čistých šablon osobních statistik a souhrnných karet vývoje hráče do jediné StatisticsRenderer. Původní těla odstraněna, bez fallbacku. Explicitní helpery a předaná data, žádná duplicita s ResultsHistoryRenderer/ResultsSelectors/FederalStatistics. App nadále vlastní výpočty/filtry/Auth/ELO/profil, DOM/tabs/modal/navigaci.11c záměrně rozdělena; obecné/H2H/turnajové stats a graf/karty v11c2.
+Testy: Šest nových Node kontraktů pro HTML/numerické zobrazení/callback pořadí/empty/Auth/development/source paritu PASS; Produkční Node1010 PASS/0 FAIL/3 SKIP lokálně (CI další1 SKIP soukromých exportů), release/diff a6 nových kontraktů PASS. Přesná numerická/HTML/callback parita; pixelová PNG kontrola zaznamenala nestabilitu reprodukovanou i main→identický main při shodné geometrii (stejné hashe neshody). Není vydávána za PASS ani potvrzenou produkční regresi; Finální browser: numerická/HTML/callback parita všech scénářů1440/390/320 PASS, PNG32/33 shoda; locked320 nesouhlasí. Main→identický main také PNG FAIL (all1440).5→5 intervalů a shodná navigační čtení; žádné JS chyby. Zatím NO MERGE kvůli neuzavřené přesné PNG paritě. GitHub CI viz PR. Historické experimentální/legacy vady odděleně.
+Nasazení: Kandidát157 z origin/maindd39afd/v156, bez merge/deploymentu a bez produkčních Firebase operací. PR93 nedotčen.
+Omezení: Pouze11c1, etapa11 neuzavřena. Izolovaná Firebase/Auth, ne fyzické telefony/živé Rules. Bez nového exportního či archivního benchmarku. Etapa12 nezahájena. Návrat revertem celého PR v dalším vydání bez migrace.
+
 ## Dominik – Results & Player History Renderer, etapa11b3 (v4.51.156)
 Zadavatel: Dominik
 Datum: 10. 12. 2026

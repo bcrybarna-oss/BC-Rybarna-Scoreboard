@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —11c1, kandidát v4.51.157
+
+11c rozdělena podle rizika:11c1 osobní statistiky a souhrnné/locked karty vývoje v jedné StatisticsRenderer, původní těla odstraněna, výpočty/stav/DOM/ELO v aplikaci; shared poslední zápas zůstává v ResultsHistoryRenderer.11c2 dosud neimplementována: obecné statistické tabulky včetně Ghost/14.1, H2H, turnajové statistiky summary/history, SVG graf vývoje a smíšené hráčské karty. Při oddělování ponechat sportovní/geometry výpočty původním vlastníkům. Etapa11 dosud NEUZAVŘENA; etapu12 nezačínat. Parita/regrese viz PR. Bez produkčních operací/merge/deploymentu, PR93 nedotčen. Návrat revertem bez migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —11b3, kandidát v4.51.156
 
 11b dokončena v přijatém prezentačním rozsahu11b1–3. Jediná ResultsHistoryRenderer nyní obsahuje společnou historii, kompozici detailu a čisté výsledkové/player-history šablony včetně historických výsledkových karet/pořadí série. Původní těla odstraněna bez fallbacku; řazení/filtry/sezóny/výpočty/identita/DOM/akce v aplikaci. Komplexní doménové editory a počítané karty zůstávají na místě; statistické obrazovky11c ani doménová etapa12 se nezahajují. Parita a regrese viz PR. Bez produkčních operací/merge/deploymentu, PR93 nedotčen, návrat revertem bez migrace. Historie níže zachována.
