@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —11b2, kandidát v4.51.155
+
+11b2 rozšiřuje stávající ResultsHistoryRenderer o čisté šablony detailu (kompozice title/result/body a čtyři helpery), původní těla odstraněna. openMatchStatsCard nadále vlastní stav/DOM/akce/lifecycle; statistické/row pomocníky, Team modely a ostatní doménové výpočty zůstávají v aplikaci. Žádný nový renderer ani druhá implementace. HTML/PNG parita a regrese viz PR. Zbývá11b3: ostatní výsledkové a hráčské-history šablony.11b3/11c nezahájeny. Bez produkčních operací/merge/deploymentu, PR93 nedotčen, návrat revertem bez migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —11b1, kandidát v4.51.154
 
 11b rozdělená: nyní pouze historie a tři sdílené HTML helpery v jedné ResultsHistoryRenderer. Původní těla odstraněna; raw selection/sort, DOM, oprávnění, event kontrakty a všechny akce/detaily/navigace v aplikaci. ResultsSelectors/FederalStatistics a sportovní pravidla beze změny. HTML/PNG parita1440/390/320, callback/data/action parity a výkonový benchmark viz PR.

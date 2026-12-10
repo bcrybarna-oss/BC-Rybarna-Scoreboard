@@ -1,3 +1,9 @@
+# Match detail presentation — kandidát v4.51.155 /11b2
+
+ResultsHistoryRenderer nadále jediná app-owned instance. Nové matchDetailHtml(m) vrací {title,result,body}; statBox, winnerTableStatsCard, ghostRackTimelineHtml a ghostFullEventLogHtml mají jediná produkční těla v modulu. Původní veřejné helpery jsou tenké adaptéry, takže ostatní konzumenti včetně exportů zachovávají tentýž výstup. Jedenáct výslovných callbacků propojuje původní doménové karty/row helpery/evidence; interní volání mezi přesunutými šablonami jsou přímá. Žádný nový prostředek, listener, data cache či přepočet.
+
+openMatchStatsCard ponechává statsCardMatch/isCurrent, Team rack modely a jejich doménové karty, DOM publikaci, tlačítka, tournamentWouldFinishWithMatch a modal lifecycle. Výpočetní funkce (normal/14.1/Ghost/WT statistiky, historické průměry, momentum a partial/unknown interpretace) zůstávají beze změny aplikaci/ResultsSelectors/FederalStatistics. Nejde o nový statistický model ani optimalizaci. Zbývající výsledkové/player-history šablony patří11b3;11c nezahájena. Návrat revertem celého PR v dalším vydání bez migrace.
+
 # Results/history rendering — kandidát v4.51.154 /11b1
 
 Jedna app-owned ResultsHistoryRenderer instance vzniká před loadData, závislosti výslovně předané: původní formátovací/domain helpery a živé permission callbacks. historyListHtml dostává již vybraný/řazený seznam; vrací původní HTML bez DOM/data/Firebase/časovačů/listenerů/cache. Tři sdílené HTML helpery (matchFormatBadgesHtml, winnerTableHistoryHtml, winnerTableProgressHtml) mají jediná těla v modulu a původní aplikační adaptéry, takže je stejně používají historie, detail i další stávající konzumenti. Winner-table rows a statistické definice se nepřesouvají ani nekopírují.
