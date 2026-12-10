@@ -1,3 +1,11 @@
+# Results selectors — kandidát v4.51.153 /11a
+
+Jediná app-owned ResultsSelectors instance vzniká před loadData. Metody completedRealMatchFacts(data,forElo), playerMatchHistoryFacts(data,pid), playerAggregate(data,pid), playerAggregateByDiscipline(data,pid,discipline), matchEvidenceMode a aggregateDetailedTags nemají vlastní data/cache/DOM/cloud ani prostředky.13 explicitních závislostí zachovává původní tournament/ELO/handicap/name pravidla; uid zůstává externí legacy fallback pro záznam bez ID. Aplikace dál vlastní modely, filtry/sezóny, UI, render a orchestraci, FederalStatistics zůstává samostatná autorita.
+
+Konzumenti: globalEloGames→calculateEloRatings/playerEloTimeline; buildTournamentStats; playerDevelopmentEligibility/playerRollingDevelopment/renderPlayerDevelopment; renderPlayers/renderPlayerMatchHistory; renderMyStats/myStatsForm/myStatsRecentMatches; renderH2H; evidence badge/karty. Původní veřejné funkce delegují se stejnými podpisy. Interní volání mezi přesunutými funkcemi probíhají přímo v modulu, bez druhé implementace či dalších průchodů. Žádné sloučení obecných definic s FC a žádná oprava stávajících sportovních rozdílů.
+
+Etapa10 je po main PR104 dokončena v přijatém rozsahu, nikoli nový serverový protokol/archivní cache/Auth provider či řešení všech dříve evidovaných omezení. Návrat revertem11a bez datové migrace;11b/11c nezačaty.
+
 # User mapping HTTP transport — kandidát v4.51.152 /10g5
 
 Jedna app-owned secureUserMapping instance má explicitní url/databaseUrl/now/fetch. claim/user vrací původní raw Response/Promise s původními method/Content-Type/JSON/no-store; readClaims/readUsers zachovávají collection GET včetně timestampu jen u users; removePlayerLink explicitně zachová odlišnou encoded UID/token URL a DELETE bez přidaných headers/cache/body. prepareUser zachytí původní URL/credential pro GET a navazující PUT s odlišnými headers bez cache. Žádná interní Auth, decode, HTTP interpretace, DOM, cache, časovače, retry nebo obecné veřejné REST API.

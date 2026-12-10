@@ -1,3 +1,11 @@
+## Dominik – ResultsSelectors, etapa11a (v4.51.153)
+Zadavatel: Dominik
+Datum: 10. 12. 2026
+Změny: Jedna produkční ResultsSelectors vlastní completedRealMatchFacts, playerMatchHistoryFacts, playerAggregate, playerAggregateByDiscipline, matchEvidenceMode a aggregateDetailedTags. Explicitní data a13 původních doménových pomocníků; instance před loadData, původní funkce jsou tenké adaptéry, těla odstraněna. Zachovány dedup/pořadí/identity, missing/zero/partial, legacy idless uid callback, odlišnosti all/discipline a ELO. FederalStatistics a definice formátů/sezón/turnajů beze změny. Žádná nová cache, invalidace, globální přepočet či runtime optimalizace. Etapa10 dokončena v přijatém rozsahu po PR104.
+Testy: Sedm nových source/nezávislých numerických/main-kandidát testů, včetně tří soukromých skutečných exportů PASS. ELO referenční testy a detailed/smoke harnessy přepojeny na skutečný produkční modul při zachování původních očekávání. Existující navigační benchmark rozlišuje přesunuté interní výpočty, numerické snapshoty, CPU a layout; Produkční985 PASS/0 FAIL/3 SKIP lokálně; CI bez soukromých exportů očekává další1 SKIP. Benchmark40,4MB/184 zápasů/26 hráčů: hash196 facts/196 ELO facts a všech hráčských/discipline/ELO/form/recent výstupů shodný. Řízená navigace1440:377 facts/360 aggregates před i po,390:402/384 před i po. Přímý střídavý CPU medián164,9→167,4ms (+1,5%) a244,4→217,1ms (−11,2%); bez stabilního zpomalení v rozptýlených vzorcích, nejde o optimalizační tvrzení. Layout58→58 a61→60;0 JS/interakčních chyb. Release/CI viz PR. Historické experimentální/legacy vady odděleně.
+Nasazení: Kandidát153 z origin/main5a346f0/v152 (PR104), bez merge/deploymentu/produkčních Firebase operací. PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace.
+Omezení: U záznamu bez ID zůstává app-owned generátor uid (nejde o nový stabilní identifikátor). Zachovány i dnešní truthy/non-boolean ELO příznaky a odlišnosti staré detailní evidence, nic se nepřepočítává zpětně. Měření v izolovaném Chrome není fyzický telefon ani živé Auth/Rules ověření.11b/11c nezahájeny.
+
 ## Dominik – UserMappingRepository, etapa10g5 (v4.51.152)
 Zadavatel: Dominik
 Datum: 10. 12. 2026

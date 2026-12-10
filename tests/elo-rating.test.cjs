@@ -21,10 +21,12 @@ function app(data){
     source('  function applyCompletedTournamentScoreCorrection(','  // Najdi přesnou cestu'),
     source('  function tournamentEloValue(','  function tournamentIdsSortedByElo(')
   ].join('\n');
+  const selectorWiring=html.slice(html.indexOf('  const resultsSelectors='),html.indexOf('\n  });',html.indexOf('  const resultsSelectors='))+6);
+  const rackHelper=require('./helpers/source-functions.cjs').topFunction(html,'actualRackScores');
   return new Function('data','allTournamentMatches','tournamentPlayerName',
-    'tournamentMatchIsGroupMatch','tournamentStageForMatch',code+
+    'tournamentMatchIsGroupMatch','tournamentStageForMatch','window','uid',code+'\n'+rackHelper+'\n'+selectorWiring+
     '\nreturn {replayElo,eloWinnerGain,calculateEloRatings,completedRealMatchFacts,playerEloTimeline,tournamentEloValue,applyCompletedTournamentScoreCorrection};'
-  )(data,t=>t.matches,id=>id,(_t,m)=>m.group===true,(_t,m)=>m.stage);
+  )(data,t=>t.matches,id=>id,(_t,m)=>m.group===true,(_t,m)=>m.stage,{ResultsSelectors:require('../assets/js/results-selectors.js')},()=> 'elo-fixture-id');
 }
 
 const players=Object.fromEntries(['a','b','c'].map(id=>[id,{id,name:id}]));

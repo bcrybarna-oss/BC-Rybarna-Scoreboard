@@ -7,7 +7,7 @@ function harness(){
  let id=0;
  const ctx={match:{counterMode:'full',discipline:'9-ball',rackNumber:1,turn:0,playerIds:['a','b'],playerNames:['A','B'],stats:[{},{}],rackRemainingBalls:[1,2,3,4,5,6,7,8,9]},
    detailedAction:null,uid:()=>String(++id),cloneForUndo:clone,matchEvidenceMode:f=>f.evidenceMode,logEvent(){},toast(){},$(){return {classList:{toggle(){}},setAttribute(){}}}};
- vm.createContext(ctx);vm.runInContext(['exactBallTrackingDiscipline','detailedCounterActive','ensureDetailedPlay','detailedActor','recordDetailedShot','recordDetailedSafety','resolveDetailedEscape','rotationInference','applyRotationInference','applyFoulPocketedBalls','detailedRatio','aggregateDetailedTags','detailedShotSummary'].map(fn).join('\n'),ctx);
+ ctx.resultsSelectors=require('../assets/js/results-selectors.js').create({});vm.createContext(ctx);vm.runInContext(['exactBallTrackingDiscipline','detailedCounterActive','ensureDetailedPlay','detailedActor','recordDetailedShot','recordDetailedSafety','resolveDetailedEscape','rotationInference','applyRotationInference','applyFoulPocketedBalls','detailedRatio','aggregateDetailedTags','detailedShotSummary'].map(fn).join('\n'),ctx);
  ctx.ensureDetailedPlay(true);return ctx;
 }
 test('inferred pots leave break ball ownership intact and never consume a shot tag',()=>{

@@ -1,3 +1,9 @@
+## Dokončení přijatého rozsahu — 10. 12. 2026
+
+Etapy10a–10g5 jsou po PR104/v4.51.152 na main dokončené v přijatých hranicích. Repositories/read controllery/persistence a malé doménové transporty mají jedinou produkční implementaci. Neznamená to nový Auth provider, transakční/idempotentní serverový protokol, změnu archivní cache/Rules nebo odstranění samostatně evidovaných omezení; tyto úkoly zůstávají oddělené.
+
+Navazuje pouze11a/v4.51.153: obecné ResultsSelectors bez zásahu do datové vrstvy.11b/11c nejsou zahájeny. Produkční data a PR93 nedotčeny. Historická evidence níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g5, kandidát v4.51.152
 
 UserMappingRepository přebírá jen HTTP pro users/profileClaims: konkrétní záznamy, collection GET, auxiliary playerId DELETE a připravenou dvojici user GET→PUT se stejnou URL. Public API není obecný REST framework. Jedna instance a explicitní url/databaseUrl/now/fetch; Auth/current/permission/error/decode, přiřazení/schvalování,401/403 fallback, cache/UI a doménová orchestrace nadále v aplikaci. Žádná operace mimo schválený rozsah nepřesunuta; žádný nový retry/Rules/schéma/role nebo Auth provider.
