@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —10g5, kandidát v4.51.152
+
+Připravena odložená UserMappingRepository pro dosud inline users/profileClaims transport. [Rozsah a dosavadní limity](data-layer-stage-10-plan.md). Auth provider, oprávnění, doménové přiřazování a lifecycle beze změny. Bez produkčních operací/Rules/merge/deploymentu, PR93 nedotčen; etapa11 nezahájena. Návrat revertem bez migrace, historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g4, kandidát v4.51.151
 
 Uplatněno povolené rozdělení:10g4 pouze PresenceRepository, user mapping ponechán na10g5 bez zahájení. [Hranice a důvod](data-layer-stage-10-plan.md). Existující OnlinePresence a autorizace/lifecycle zůstávají vlastníky; žádné změny runtime politiky. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen. Návrat revertem bez migrace, starší evidence níže zachována.

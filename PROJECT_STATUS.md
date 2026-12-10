@@ -1,3 +1,7 @@
+# Kandidát v4.51.152 — UserMappingRepository /10g5 (Dominik, 10. 12. 2026)
+
+Aktuální verze: **v4.51.152**, nenasazeno, základ origin/main3a13a95/v151 (PR103). Jeden raw users/profileClaims transport, explicitní závislosti a prepared GET→PUT URL pro schválení. Oprávnění/Auth/generační kontroly, přiřazení, UI/cache a workflow zůstávají aplikaci.12 nových parity/workflow testů +stávající profilové regrese; produkční978 PASS/0 FAIL/3 SKIP, release/diff a mapping/profile desktop/mobil browser PASS; GitHub CI viz PR. Žádné nové retry/Rules/schéma/role/Auth provider změny ani produkční operace; PR93 nedotčen. Etapa11 nezahájena; historické experimentální/legacy vady odděleně, historie níže zachována.
+
 # Kandidát v4.51.151 — PresenceRepository /10g4 (Dominik, 10. 12. 2026)
 
 Aktuální verze: **v4.51.151**, nenasazeno, základ origin/main32dbf0d/v150 (PR102). Dokončena pouze presence část10g4: jeden app-owned raw GET/PUT/DELETE transport. OnlinePresence, Auth context, payloady, identity/lifecycle a všechny prostředky beze změny.14 nových transportních parity testů +10 původních presence testů PASS. Produkční966 PASS/0 FAIL/3 SKIP, release/diff a desktop1440/mobil390 browser včetně přesné PNG shody main/kandidát PASS; GitHub CI viz PR. User mapping záměrně ponechán na10g5 kvůli více rozdílným users/profileClaims/admin autorizačním cestám; nezahájen. Bez produkce/Rules/merge/deploymentu, PR93 nedotčen. Historické experimentální/legacy vady odděleně; historie níže zachována.
