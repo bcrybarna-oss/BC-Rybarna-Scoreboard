@@ -1,3 +1,9 @@
+## Aktualizace 10. 12. 2026 —11b1, kandidát v4.51.154
+
+11b rozdělená: nyní pouze historie a tři sdílené HTML helpery v jedné ResultsHistoryRenderer. Původní těla odstraněna; raw selection/sort, DOM, oprávnění, event kontrakty a všechny akce/detaily/navigace v aplikaci. ResultsSelectors/FederalStatistics a sportovní pravidla beze změny. HTML/PNG parita1440/390/320, callback/data/action parity a výkonový benchmark viz PR.
+
+Zbývá11b2: čistá kompozice detailu a jeho šablony s controllerem mimo renderer;11b3: zbývající výsledkové a hráčské-history šablony. Samostatně nasaditelná11b1 neobsahuje jejich druhou implementaci; neimplementováno.11c nezačata. Bez produkčních operací/Rules/merge/deploymentu, PR93 nedotčen. Návrat revertem celého PR v dalším vydání bez datové migrace. Historie níže zachována.
+
 ## Aktualizace 10. 12. 2026 —11a, kandidát v4.51.153
 
 Etapa10 dokončena v přijatém rozsahu na main po PR104/v152; samostatná serverová/Auth/cache/PDF omezení zůstávají mimo přesuny.11a odděluje šest skutečně sdílených selektorů/agregací do jedné ResultsSelectors s explicitními daty/doménovými pomocníky, bez nového stavu/cache/pollingu a bez zásahu do FederalStatistics. Konzumenti/hranice viz PROJECT_CONTEXT.md; numerická parita, výkonové a regresní výsledky viz PR. Zachování současného chování, nikoli optimalizace nebo sjednocení sportovních definic.

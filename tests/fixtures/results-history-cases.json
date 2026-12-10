@@ -1,0 +1,501 @@
+{
+  "players": {
+    "a": {
+      "id": "a",
+      "name": "a",
+      "active": true
+    },
+    "b": {
+      "id": "b",
+      "name": "b",
+      "active": true
+    },
+    "c": {
+      "id": "c",
+      "name": "c",
+      "active": true
+    },
+    "d": {
+      "id": "d",
+      "name": "d",
+      "active": true
+    },
+    "sk": {
+      "id": "sk",
+      "name": "sk",
+      "active": true
+    },
+    "cz": {
+      "id": "cz",
+      "name": "cz",
+      "active": true
+    }
+  },
+  "matches": [
+    {
+      "id": "single",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ]
+    },
+    {
+      "id": "double",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa + Gama",
+        "Beta + Delta"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "doublesMode": true,
+      "teamPlayerIds": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "teamPlayerNames": [
+        [
+          "Alfa",
+          "Gama"
+        ],
+        [
+          "Beta",
+          "Delta"
+        ]
+      ],
+      "handicapEnabled": true,
+      "handicapScores": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "team",
+      "playerIds": [
+        "sk",
+        "cz"
+      ],
+      "playerNames": [
+        "SLOVENSKO",
+        "ČESKO"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "federalCupLink": {
+        "type": "team",
+        "teamAName": "SK",
+        "teamBName": "CZ"
+      },
+      "federalTeam": {
+        "racks": []
+      }
+    },
+    {
+      "id": "historical",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "simple",
+      "status": "complete",
+      "startedAt": "2025-01-02T10:00:00Z",
+      "endedAt": "2025-01-02T11:00:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": null,
+      "manualResult": true
+    },
+    {
+      "id": "incomplete",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "incomplete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": null,
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "createdByUid": "A"
+    },
+    {
+      "id": "pending",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "pending_confirmation",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "confirmationRequired": true,
+      "createdByUid": "A",
+      "confirmationUids": [
+        "A",
+        "B"
+      ],
+      "confirmations": {
+        "A": "confirmed",
+        "B": "pending"
+      },
+      "confirmationState": "pending"
+    },
+    {
+      "id": "correction",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "needs_correction",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "confirmationRequired": true,
+      "createdByUid": "A",
+      "confirmationUids": [
+        "A",
+        "B"
+      ],
+      "confirmations": {
+        "A": "confirmed",
+        "B": "rejected"
+      },
+      "confirmationState": "needs_correction"
+    },
+    {
+      "id": "solo",
+      "playerIds": [
+        "a"
+      ],
+      "playerNames": [
+        "Alfa"
+      ],
+      "scores": [
+        33,
+        0
+      ],
+      "winner": 0,
+      "target": 100,
+      "discipline": "14.1",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "highRun14": 13
+        },
+        {}
+      ],
+      "solo14": true,
+      "innings": []
+    },
+    {
+      "id": "ghost",
+      "playerIds": [
+        "a"
+      ],
+      "playerNames": [
+        "Alfa"
+      ],
+      "scores": [
+        2,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "ghostMode": true,
+      "ghostBallCount": 9
+    },
+    {
+      "id": "winner-table",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "complete",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ],
+      "winnerTableMode": true,
+      "winnerTable": {
+        "players": [
+          {
+            "displayName": "Alfa"
+          },
+          {
+            "displayName": "Beta"
+          },
+          {
+            "displayName": "Gama"
+          }
+        ],
+        "wins": [
+          3,
+          2,
+          1
+        ],
+        "rackHistory": [
+          {
+            "winnerIndex": 0,
+            "wins": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "active",
+      "playerIds": [
+        "a",
+        "b"
+      ],
+      "playerNames": [
+        "Alfa <script> & dlouhé jméno",
+        "Beta „Test“"
+      ],
+      "scores": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "target": 5,
+      "discipline": "9-ball",
+      "counterMode": "full",
+      "status": "playing",
+      "startedAt": "2026-01-02T10:00:00Z",
+      "endedAt": "2026-01-02T10:25:00Z",
+      "breakMode": "alternate",
+      "useClock": false,
+      "clock": {
+        "first": 45,
+        "normal": 30
+      },
+      "stats": [
+        {
+          "jumpShotAttempts": 0,
+          "jumpShotSuccessful": 0
+        },
+        {}
+      ]
+    }
+  ]
+}
