@@ -1,3 +1,7 @@
+## Aktualizace 10. 12. 2026 —10g3, kandidát v4.51.150
+
+Připravena jediná StreamLivescoreRepository pro dosud inline HTTP operace. [Rozsah a původní limity](data-layer-stage-10-plan.md). LivescoreReader a OBS/LIVE doménoví vlastníci, intervaly/cleanup a workflow beze změny; veřejný overlay používá tentýž transportní modul. Bez nových funkcí/Rules/schématu/produkčních operací/merge/deploymentu;10g4 nezahájena. Návrat revertem bez migrace, starší evidence níže zachována.
+
 ## Aktualizace 10. 12. 2026 —10g2, kandidát v4.51.149
 
 Připravena jediná ReportsWriteRepository pro primary a mirror mutační transport, bez změny chování. [Rozsah a původní generační/neatomické limity](data-layer-stage-10-plan.md). Reportovací workflow, mirror politika a vlastníci prostředků zůstávají v aplikaci/own-admin modulech. Parita main/kandidát a cílený browser1440/390/320 PASS; staré browser/experimentální vady odděleně. Bez produkce/Rules/merge/deploymentu;10g3 nezahájena. Návrat revertem celého PR bez migrace. Historie níže zachována.

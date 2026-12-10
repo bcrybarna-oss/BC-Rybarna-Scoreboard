@@ -19,7 +19,7 @@ function load(query,store={state:state()},storage=new Map(),options={}){
   async fetch(url){urls.push(String(url));if(store.pending)await store.pending;if(store.error)throw Error('offline');return {ok:!store.status,status:store.status||200,json:async()=>structuredClone(store.state)};}
  };
  sandbox.window={addEventListener(){}};
- vm.createContext(sandbox);vm.runInContext(script+'\nglobalThis.api={poll,rerenderForViewport,get pinned(){return boundMatchId},get last(){return lastState}};',sandbox);
+ vm.createContext(sandbox);vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets/js/stream-livescore-repository.js'),'utf8'),sandbox);vm.runInContext(script+'\nglobalThis.api={poll,rerenderForViewport,get pinned(){return boundMatchId},get last(){return lastState}};',sandbox);
  return {ready:sandbox.initialPoll,api:sandbox.api,frame:overlay,urls,location,storage};
 }
 test('Overlay simple BREAK follows breaker independently of turn; full uses actual turn',async()=>{

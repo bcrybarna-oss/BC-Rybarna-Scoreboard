@@ -110,8 +110,11 @@
     <div id="overlay"><div class="offline">Overlay čeká na aktivní zápas…</div></div>
     <audio id="pauseAudio" src="pause.mp3?v=3" preload="auto" loop playsinline webkit-playsinline></audio>
   </div>
+<script src="assets/js/stream-livescore-repository.js?v=4.51.150"></script>
 <script>
 const FIREBASE_DB='https://bc-rybarna-scrbrd-default-rtdb.europe-west1.firebasedatabase.app';
+if(!window.StreamLivescoreRepository?.create)throw Error('STREAM_LIVESCORE_REPOSITORY_MODULE_UNAVAILABLE');
+const streamLivescoreRepository=window.StreamLivescoreRepository.create({publicDatabaseUrl:()=>FIREBASE_DB,fetch:(...args)=>fetch(...args)});
 const params=new URLSearchParams(location.search);
 const hashParams=new URLSearchParams((location.hash||'').replace(/^#/,''));
 let bindingError='';
@@ -318,7 +321,7 @@ async function poll(){
   pollInFlight=true;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
   try{
-    const res=await fetch(`${FIREBASE_DB}/stream/users/${encodeURIComponent(uid)}.json?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});
+    const res=await streamLivescoreRepository.readPublic(uid,'t',Date.now(),controller.signal);
     if(!res.ok)throw Error('Stream HTTP '+res.status);
     const state=await res.json();
     if(!freshStreamState(state)){unavailable();return;}
