@@ -1,3 +1,11 @@
+## Dominik – incident dokončení a obnovy zápasů (v4.51.157)
+Zadavatel: Dominik
+Datum: 11. 12. 2026
+Změny: Tři úzké ochrany lokálního stavu: nezaměňovat completion edit lock za cizí vlastnictví v renderMatch, pending detach bez mazání diskové kopie, ended kandidát nikdy nepřepisuje resumable active pointer/map. Žádné oslabení journal/readback bariéry, replay UNKNOWN, nový retry/protokol/cache/cleanup/Rules či sportovní změny.
+Testy: Baseline main6 FAIL/3 PASS → kandidát9 PASS/0 FAIL;167 relevantních completion/active/read/recovery/write-state/Livescore testů PASS. Rozšířený skutečný browser1440/390/320 full/denied/readback Winner Table přes finish tlačítko a reload/resume,0 completion PUT při chybě; starší UNKNOWN/export/CAS/league403/tournament412/decode200 scénáře PASS. Produkční Node1013 PASS/0 FAIL/3 SKIP lokálně, release/diff a recovery/manual-auto Auth browser PASS; GitHub CI viz PR.
+Nasazení: Samostatný kandidát157 nad origin/maindd39afd/v156; bez merge/deploymentu nebo produkčních Firebase operací. PR109 a PR93 nedotčeny.
+Omezení: Kapacita Safari a přesná příčina původní chyby nejsou prokázány exportem; první lokální bariéra selhala, ale quota/denied/readback se v něm nerozlišují. Fyzický iPhone ani WebKit engine neověřeny; testy Chromium+mock storage nejsou Safari. Žádná automatická obnova incidentního zápasu ani mazání starých LIVE/recovery. PR109 má kolizi157, později rebase/bump. Návrat novým vydáním/revertem kódu bez datové obnovy; pozor obnovení starého rizika.11c2/12 nezačaty.
+
 ## Dominik – Results & Player History Renderer, etapa11b3 (v4.51.156)
 Zadavatel: Dominik
 Datum: 10. 12. 2026
