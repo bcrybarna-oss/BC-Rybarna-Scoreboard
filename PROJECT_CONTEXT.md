@@ -1,3 +1,9 @@
+# Completion/recovery incident — kandidát v4.51.157
+
+Lokální ukazatel/mapa slouží resumable hře, finální plný model vlastní MatchCompletion. saveDeviceActiveMatch neukládá endedAt kandidáta; poslední bezpečná aktivní kopie proto nezmizí při autosave/logout/cloud refresh před ověřením completion kopie. Nejde o označení serverového úspěchu ani automatické playing obnovení. renderMatch po synchronizaci completion UI skončí u zablokovaného ID, aniž edit lock zamění za foreign owner. discardForeignLocalActiveMatch u pending/inventory error pouze odpojí runtime a zachová disk; běžná Auth/ownership větev je původní.
+
+UNKNOWN/COMMITTED se neodemykají, žádné opakování PUT; při quota/denied/readback zůstává dokončení blokované. Nejnovější stav bez úspěšné lokální persistence může být pouze v RAM/exportu, reload zachovává jen poslední bezpečnou kopii/journal. Staré ended lokální záznamy se nemigrují, nemění ani automaticky nezviditelňují. Kapacita recovery12×full+UNDO a oddělené stale zdroje zůstávají zdokumentovaným starším problémem, žádná automatická redukce/mazání. Viz docs/match-completion-storage-incident.md. PR109 ani11c2/12 se nemění.
+
 # Results/player histories — kandidát v4.51.156 /11b3
 
 ResultsHistoryRenderer je jediná app-owned instance. Nové tournamentResultCardHtml/seriesResultCardHtml dostávají původní předpočítané lokální hodnoty; playerHistoryFilterHtml/playerHistoryCardHtml/myStatsFactLineHtml dostávají existující filter/facts a již vybrané identity/formátované hodnoty. seriesStandingsHtml dostává vypočtené standings, původní default výpočet v adaptéru zachován. historicalSeriesResultHtml má explicitní lazy placementsText callback: původní sort a výběr výsledků zůstávají aplikaci ve stejném pořadí vyhodnocení. Pět explicitních helperů propojuje původní formátování, history notice, evidence badge a živou permission podmínku (canManageSeries). Žádný nový výpočet ani přístup ke globálním datům či prostředkům.
