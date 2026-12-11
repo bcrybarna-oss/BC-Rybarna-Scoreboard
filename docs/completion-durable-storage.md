@@ -45,3 +45,7 @@ Ověřen Chromium se skutečným IDB a simulovanými storage chybami; není to s
 **NO MERGE / draft do uzavření přechodu klientů a návratu.** Skutečná v158 hledá receipts jen v LS a nevidí nový IDB UNKNOWN. Musí být ukončené/reloadované staré otevřené karty stejného prohlížečového profilu před používáním nové evidence; nespoléhat na to, že nové Rules nebo pouhý deploy starou kartu zastaví. Mezi různými zařízeními nebyla ani původní lokální evidence sdílená; serverový souběhový protokol se nemění.
 
 Návrat nesmí být slepý deploy v158 při pending IDB záznamech. Bezpečná varianta je kompatibilní maintenance/read-only klient zachovávající nový inventář, plný export a blokaci UNKNOWN; případně downgrade až po prokazatelném uzavření/exportu všech pending pokusů. Izolovaný test ověřuje starý read-only MatchCompletion nad novým načteným adaptérem, nikoli nezměněný v158 klient. Žádná automatická konverze nejasných záznamů do playing, import, cloudový rollback nebo vracení dat. Před vydáním je nutné schválit a zajistit tento provozní postup; fyzické iPhone ověření doporučeno.
+
+## Doplnění blokujících podmínek PR112
+
+Konkrétní maintenance vstup a skutečné old/new tab důkazy viz [release/rollback runbook](completion-release-rollback.md). Nový readOnly režim stejného repository odmítá obě mutační metody a neinstaluje chybějící databázi. Normální klient nepoužívá tento volitelný režim. Provozně uzavřený cutover zatím není potvrzen, proto zůstává NO MERGE.

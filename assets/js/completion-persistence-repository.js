@@ -18,18 +18,18 @@ function create(o){
     const stop=e=>{problem=e;tx.abort();};try{action(tx.objectStore('receipts'),value=>{result=value;},stop);}catch(e){stop(e);}
   });}
   function open(){return new Promise((resolve,reject)=>{
-    let request,settled=false;const timer=setTimeout(()=>{settled=true;reject(Object.assign(Error(),{name:'TimeoutError'}));},timeout);
+    let request,settled=false,absent=false;const timer=setTimeout(()=>{settled=true;reject(Object.assign(Error(),{name:'TimeoutError'}));},timeout);
     try{request=o.indexedDB().open(o.name||'bc-rybarna-completion-v1',1);}catch(e){clearTimeout(timer);reject(e);return;}
-    request.onupgradeneeded=()=>{const store=request.result.createObjectStore('receipts',{keyPath:'attemptId'});store.createIndex('matchId','matchId',{unique:true});};
-    request.onerror=request.onblocked=()=>{settled=true;clearTimeout(timer);reject(request.error||Object.assign(Error(),{name:'InvalidStateError'}));};
+    request.onupgradeneeded=event=>{if(o.readOnly){absent=event.oldVersion===0;request.transaction.abort();return;}const store=request.result.createObjectStore('receipts',{keyPath:'attemptId'});store.createIndex('matchId','matchId',{unique:true});};
+    request.onerror=request.onblocked=()=>{settled=true;clearTimeout(timer);if(absent){resolve(null);return;}reject(request.error||Object.assign(Error(),{name:'InvalidStateError'}));};
     request.onsuccess=()=>{clearTimeout(timer);if(settled){request.result.close();return;}settled=true;resolve(request.result);};
   });}
   function refresh(){
     if(pending)return pending;const e=epoch;let phase='open';
     const task=(async()=>{try{
-      if(!db){const opened=await open();if(e!==epoch){opened.close();throw Error();}db=opened;db.onversionchange=close;}
+      if(!db){const opened=await open();if(e!==epoch){opened?.close();throw Error();}db=opened;if(db)db.onversionchange=close;}
       if(o.channel&&!channel){channel=o.channel();channel.onmessage=()=>{const observed=epoch;Promise.resolve(pending).catch(()=>{}).then(()=>{if(observed===epoch)return refresh();}).catch(()=>{});};}
-      phase='read';const rows=await transaction('readonly',(s,done)=>{s.getAll().onsuccess=q=>done(q.target.result);});if(e!==epoch)throw Error();
+      phase='read';const rows=db?await transaction('readonly',(s,done)=>{s.getAll().onsuccess=q=>done(q.target.result);}):[];if(e!==epoch)throw Error();
       // An unreadable legacy inventory could hide an old UNKNOWN operation: fail closed.
       local('inventory',()=>legacy.ids());records=new Map(rows.map(r=>[r.attemptId,r]));loaded=true;error=null;
     }catch(err){const problem=err.storage?err:failure(err,'indexedDB',phase);if(e===epoch){loaded=false;error=problem;}throw problem;}
@@ -44,6 +44,7 @@ function create(o){
     return r?r.raw:old;
   }
   async function write(id,raw,current,create=!records.has(id)){
+    if(o.readOnly)throw Error('COMPLETION_MAINTENANCE_READ_ONLY');
     const e=epoch;check(current,e);const entry=JSON.parse(raw);
     if(entry.attemptId!==id||!entry.owner?.uid||!entry.id||entry.snapshot?.id!==entry.id)throw failure({name:'DataError'},'indexedDB','validate',raw.length);
     if(local('read',()=>legacy.read(id))!==null)throw Error('COMPLETION_LOCAL_CONFLICT');
@@ -61,6 +62,7 @@ function create(o){
     }catch(err){if(err.storage||/^MATCHES_|^COMPLETION_/.test(err.message))throw err;throw failure(err,'indexedDB',phase,raw.length);}
   }
   async function remove(id,current){
+    if(o.readOnly)throw Error('COMPLETION_MAINTENANCE_READ_ONLY');
     const e=epoch;check(current,e);const row=records.get(id);
     if(!row){local('remove',()=>legacy.remove(id));if(local('readback',()=>legacy.read(id))!==null)throw failure({name:'ReadbackError'},'localStorage','remove-readback');return;}
     if(local('read',()=>legacy.read(id))!==null)throw Error('COMPLETION_LOCAL_CONFLICT');
