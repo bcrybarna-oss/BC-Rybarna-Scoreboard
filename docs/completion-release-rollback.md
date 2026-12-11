@@ -41,3 +41,5 @@ Pouze schválená izolovaná testovací data, skutečný Safari/profil a připra
 ## Stav důkazů
 
 `tests/completion-cutover-browser.cjs`:1440/390/320px, skutečné dvě karty a nativní úložiště, přesné raw exporty LS+IDB, UNKNOWN/reload/A→B→A, souběh1 PUT, maintenance0 externích requestů/0 mutací, obě API read-only, absence DB bez jejího vytvoření, denied inventory/export failure. Síť pouze mock; neposkytuje technický důkaz uzavření všech klientů nebo Safari durabilitu. Existující nativní storage a completion regrese se používají beze změny očekávání. Provozní potvrzení cutover/maintenance a fyzický checklist stále chybí: **NO MERGE**.
+
+Navazující serverová proveditelnost a alternativa dočasného oboustranného match locku: [gate PoC](completion-server-gate-feasibility.md). Jde pouze o izolovaný návrh; současná159 nemá nový issuer. NO MERGE beze změny.

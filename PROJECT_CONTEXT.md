@@ -1,3 +1,5 @@
+PR112 doplnění server gate (11.12.2026): návrhový oddělený signed write-session gate ověřen pouze v lokálním RTDB Rules enginu (13 scénářů), všechny match/confirmation granty, CAS a historie zachované. Současný klient159 zatím capability nezískává; sdílený Auth token by mohl použít i158. Bez issueru/izolace nebo přijatého provozního cutover zůstává NO MERGE. Návrh/rollback: docs/completion-server-gate-feasibility.md. Produkční kód/Rules/data nezměněny.
+
 Doplnění PR112 (11.12.2026): skutečný souběh karet v158/v159 prokazuje nebezpečný PUT staré karty přes IDB UNKNOWN. Připraven read-only maintenance vstup assets/completion-maintenance.html: LS1+IDB1, plný raw export, žádná Firebase/Auth komunikace, replay ani release. Provozní cutover/maintenance vyžaduje ukončení všech starých karet včetně uspaných/PWA a evidované potvrzení vlastníků zařízení; technický gate není implementován. Runbook a fyzický iPhone checklist: docs/completion-release-rollback.md. NO MERGE do potvrzení provozních podmínek; Safari stále neověřen.
 
 # Durabilní completion — kandidát v4.51.159
