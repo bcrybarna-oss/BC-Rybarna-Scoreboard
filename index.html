@@ -6767,7 +6767,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const completionPersistence=window.CompletionPersistenceRepository.create({
     indexedDB:()=>window.indexedDB,channel:()=>new BroadcastChannel('bc-rybarna-completion-v1'),
     legacy:{ids:()=>localPersistence.listCompletionIds(),read:id=>localPersistence.readCompletionRaw(id),remove:id=>localPersistence.removeCompletion(id)},
-    changed:()=>{matchCompletion.invalidate();syncMatchCompletionUI();if(match&&!match.createdByUid&&!cloudAuthenticated&&!cloudUid&&$('screen-match')?.classList.contains('active')&&!matchCompletionBlocks(match))renderMatch();}
+    changed:()=>{const screen=$('screen-match'),wasLocked=!!screen?.inert;matchCompletion.invalidate();syncMatchCompletionUI();if(wasLocked&&!screen.inert&&match&&!match.createdByUid&&!cloudAuthenticated&&!cloudUid&&screen.classList.contains('active')&&!matchCompletionBlocks(match))renderMatch();}
   });
   window.addEventListener('pagehide',()=>{completionPageActive=false;completionPersistence.close();});
   window.addEventListener('pageshow',e=>{if(e.persisted){completionPageActive=true;completionPersistence.ready().catch(()=>{});}});
