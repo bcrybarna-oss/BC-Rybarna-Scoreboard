@@ -35,7 +35,11 @@ function create(o){
       // A memory/encoding failure must not turn a successful cloud read into a failed load.
       collection=null;
       try{
-        const etag=response.headers?.get('ETag'),json=etag?JSON.stringify(raw):undefined;
+        const etag=response.headers?.get('ETag'),json=etag?JSON.stringify(raw,(key,value)=>{
+          // JSON round-trip must not change any decoded number, including unusual responses.
+          if(typeof value==='number'&&(!Number.isFinite(value)||Object.is(value,-0)))throw Error('UNCACHEABLE_NUMBER');
+          return value;
+        }):undefined;
         if(typeof json==='string')collection={scope,etag,bytes:new TextEncoder().encode(json)};
       }catch(e){}
     }

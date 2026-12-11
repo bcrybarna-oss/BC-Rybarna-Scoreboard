@@ -36,3 +36,7 @@ test('missing ETag does not reuse data; null, empty, arrays and unknown fields r
 test('optional snapshot allocation failure preserves successful reads and never reuses incomplete cache',async()=>{
  const vm=require('node:vm'),fs=require('node:fs'),c={TextEncoder:class{encode(){throw Error('allocation failed');}}};vm.createContext(c);vm.runInContext(fs.readFileSync('assets/js/matches-read-repository.js','utf8'),c);let count=0;const r=c.MatchesReadRepository.create({authorize:async()=>true,authenticated:()=>true,url:()=>'/matches?auth=synthetic',now:()=>1,fetch:async u=>{count++;assert.ok(!u.includes('print=silent'));return {ok:true,headers:{get:()=> '"v1"'},json:async()=>({m:{id:'m',future:42}})};}});for(let i=0;i<2;i++)assert.equal((await r.readCollection({cacheScope:'one',current:()=>true})).m.future,42);assert.equal(count,2);
 });
+
+test('snapshot reuse never changes signed zero or non-finite decoded numbers',async()=>{
+ for(const score of [-0,Infinity,-Infinity,NaN]){let calls=0;const r=repository.create({authorize:async()=>true,authenticated:()=>true,url:()=>'/matches?auth=synthetic',now:()=>1,fetch:async u=>{calls++;assert.ok(!u.includes('print=silent'));return {ok:true,headers:{get:()=> '"v1"'},json:async()=>({m:{score}})};}});for(let i=0;i<2;i++)assert.ok(Object.is((await r.readCollection({cacheScope:'one',current:()=>true})).m.score,score));assert.equal(calls,2);}
+});
