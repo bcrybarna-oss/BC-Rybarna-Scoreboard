@@ -7,12 +7,12 @@ function create(o){
     const identity=JSON.stringify(o.identity()),startedRevision=revision;
     const current=()=>JSON.stringify(o.identity())===identity&&startedRevision===revision;
     const job={current,promise:null};
-    job.promise=Promise.resolve().then(()=>read(current)).finally(()=>{if(pending===job)pending=null;});
+    job.promise=Promise.resolve().then(()=>read(current,JSON.stringify([identity,startedRevision]))).finally(()=>{if(pending===job)pending=null;});
     pending=job;
     return job.promise;
   }
-  async function read(current){
-    const raw=await o.readCollection({current})||{};
+  async function read(current,cacheScope){
+    const raw=await o.readCollection({current,cacheScope})||{};
     if(!current()||!o.authenticated())throw new Error('MATCHES_IDENTITY_CHANGED');
     o.publish(Object.values(raw).filter(Boolean));
     const compatibilityRepaired=o.repair(o.matches());

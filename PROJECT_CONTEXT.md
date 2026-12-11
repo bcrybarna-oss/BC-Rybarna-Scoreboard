@@ -1,3 +1,9 @@
+# Matches download — kandidát v4.51.158
+
+MatchesReadRepository může od MatchesLoadController dostat cacheScope tvořený celou secureSeriesIdentity a write revision. V RAM vlastní nejvýše jeden úplný immutable UTF-8 snapshot původních syrových JSON dat a ETag. Nesdílí mutable publikované modely. Single-flight celé operace, normalizace/repair/confirmation/cache/UI a guardy zůstávají controlleru/aplikaci. Každý opakovaný read autorizuje a ověří aktuální ETag přes GET print=silent s X-Firebase-ETag:true (204, prázdné tělo). Shodný ETag dovolí čerstvé dekódování úplných dat, odlišný/missing ETag vede k plnému GET; HTTP/Auth/JSON chyby se neskrývají starými daty. Chybějící ETag nebo selhání alokace nedovolí použití cache. Žádná perzistence, TTL či nový timer/listener.
+
+Scope zahrnuje relaci i revizi: confirmed match write/delete/confirmation nadále invalidují loader, další read proto načte celý archiv; remote změna se projeví přes ETag každého obnovovacího readu. By-id transport se nemění. První read/reload/změna účtu plný GET; neukládá se credential do scope/diagnostiky. Cache stojí velikost celého JSON v bajtech, nikoli přidané kopie UNDO modelů. Viz docs/matches-download-optimization.md pro měření a omezení. Návrat revertem kódu v novém vydání, bez zásahu do dat. PR109/93 a11c2/12 mimo rozsah.
+
 # Completion/recovery incident — kandidát v4.51.157
 
 Lokální ukazatel/mapa slouží resumable hře, finální plný model vlastní MatchCompletion. saveDeviceActiveMatch neukládá endedAt kandidáta; poslední bezpečná aktivní kopie proto nezmizí při autosave/logout/cloud refresh před ověřením completion kopie. Nejde o označení serverového úspěchu ani automatické playing obnovení. renderMatch po synchronizaci completion UI skončí u zablokovaného ID, aniž edit lock zamění za foreign owner. discardForeignLocalActiveMatch u pending/inventory error pouze odpojí runtime a zachová disk; běžná Auth/ownership větev je původní.
