@@ -1,3 +1,11 @@
+## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
+Zadavatel: Dominik
+Datum: 11. 12. 2026
+Změny: Completion-only IndexedDB repository, strict transaction complete a nezávislý readback před primárním PUT. MatchCompletion čeká na durabilní kroky, writer čeká na sending a zachovává okamžitou ACK invalidaci readů. Whitelist storage diagnostika a dostupný úplný export mimo inert editor. Staré v1 LS receipts čtené, bez automatické migrace; žádné mazání/přesun aktivních a recovery kopií. Žádná změna Firebase/Rules/HTTP payloadů/sportovních výpočtů.
+Testy: Baseline main41e6b06 plná kvóta/425kB Winner Table0 PUT/NOT_COMMITTED → kandidát1 PUT/COMMITTED, shodné40 racků/163events/347kB UNDO. App desktop1440/mobil390, skutečný IDB engine36 recovery kopií/3active, identity/reload/UNKNOWN, quota/abort/readback/export a legacy v1 PASS. Stávající completion/recovery/CAS/league403/tournament412/decode200 browser1440/390/320 PASS, explicitní retry1 PUT a opakování0 dalších. Produkční Node1038 PASS/0 FAIL/3 SKIP lokálně, release/diff a ordinary/manual/automatic Auth recovery browser PASS; finální GitHub CI viz PR a docs/completion-durable-storage.md; historický experiment odděleně.
+Nasazení: Samostatný kandidát159 nad origin/main41e6b06/v158, draft/NO MERGE do schválení přechodu starých karet a kompatibilního rollbacku. Bez merge/deploymentu a bez produkčních Firebase operací. PR109 a jiné větve nedotčeny.
+Omezení: Starý v158 nevidí nový IDB journal; povinný řízený reload klientů, žádný slepý downgrade s pending záznamy. IDB/strict či legacy inventář nedostupné znamená fail-closed/export. Reprodukce nerozlišuje původní konkrétní Safari chybu ve starých exportech. Fyzický iPhone/WebKit, eviction a privátní režim neověřeny; strict/readback není záruka proti pozdějšímu smazání dat. Nezačaty další etapy.
+
 ## Dominik – ověřování nezměněného archivu pomocí ETag (v4.51.158)
 Zadavatel: Dominik
 Datum: 11. 12. 2026

@@ -12,12 +12,16 @@ function create(o){
       opts.headers['If-Match']=readContext.expectedEtag;
     }
     if(body!==null) opts.body=JSON.stringify(body);
-    readContext?.writeEvidence?.sending();
+    await readContext?.writeEvidence?.sending();
+    operation.check();
     const r=await o.fetch(o.url('matches/'+matchId),opts);
-    readContext?.writeEvidence?.responded(r.status||(r.ok?200:0));
-    if(!r.ok)throw new Error('MATCH_SECURE_'+r.status);
+    const evidence=readContext?.writeEvidence?.responded(r.status||(r.ok?200:0));
+    try{
+      if(!r.ok)throw new Error('MATCH_SECURE_'+r.status);
+      operation.check(true);
+      if(!readContext?.readRepair)o.invalidate();
+    }finally{await evidence;}
     operation.check(true);
-    if(!readContext?.readRepair)o.invalidate();
     const value=await r.json();
     operation.check(true);
     return value;
