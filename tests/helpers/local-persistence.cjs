@@ -9,6 +9,9 @@ function install(context,source){
  context.window=context.window||{};context.window.LocalPersistenceRepository=require('../../assets/js/local-persistence-repository.js');
  vm.runInContext(source.slice(start,end+6),context);
  if(source.includes('  const matchCompletion=')){
+  // Node harness keeps its existing in-memory storage; real IndexedDB is exercised in the browser.
+  context.completionPageActive=true;
+  vm.runInContext('const completionPersistence={ready:async()=>{},ids:()=>localPersistence.listCompletionIds(),read:id=>localPersistence.readCompletionRaw(id),write:(id,v)=>localPersistence.writeCompletionRaw(id,v),remove:id=>localPersistence.removeCompletion(id)};',context);
   context.window.MatchCompletion=require('../../assets/js/match-completion.js');context.crypto=context.crypto||require('node:crypto').webcrypto;
   const {topFunction}=require('./source-functions.cjs'),wiring=source.match(/  const matchCompletion=[^\n]+/)[0];
   vm.runInContext(wiring+'\n'+source.match(/  const activeMatchBackupFlights=new Set\(\);/)[0]+'\n'+topFunction(source,'matchCompletionBlocks'),context);

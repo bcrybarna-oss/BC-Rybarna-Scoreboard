@@ -57,14 +57,14 @@ test('receipt reload retains UNKNOWN, full snapshot and owner isolation; no auto
  const reloaded=create({...transport(h.store),identity:()=>who,now:()=>1});assert.equal(reloaded.list().length,0);who={...who,uid:'A'};assert.equal(reloaded.list()[0].primary.state,'UNKNOWN');assert.deepEqual(reloaded.list()[0].snapshot,r.entry.snapshot);let writes=0;const resumed=await reloaded.run(r.entry.snapshot,{current:()=>true,check(){}},async()=>writes++);assert.equal(writes,0);assert.equal(resumed.done,false);assert.equal(JSON.stringify(records(h)),before);
 });
 test('explicit NOT_COMMITTED release preserves unrelated receipts; UNKNOWN cannot be released',async()=>{
- const h=setup();h.response=async()=>({ok:false,status:403});let r=await h.c.persistFinishedMatch();h.c.releaseEntry=r.entry;vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c);assert.equal(records(h).length,0);
- const other=setup();other.response=async()=>{throw Error('ACK_LOST');};r=await other.c.persistFinishedMatch();other.c.releaseEntry=r.entry;assert.throws(()=>vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',other.c),/COMPLETION_RELEASE_FORBIDDEN/);assert.equal(receipt(other).primary.state,'UNKNOWN');
+ const h=setup();h.response=async()=>({ok:false,status:403});let r=await h.c.persistFinishedMatch();h.c.releaseEntry=r.entry;await vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c);assert.equal(records(h).length,0);
+ const other=setup();other.response=async()=>{throw Error('ACK_LOST');};r=await other.c.persistFinishedMatch();other.c.releaseEntry=r.entry;await assert.rejects(vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',other.c),/COMPLETION_RELEASE_FORBIDDEN/);assert.equal(receipt(other).primary.state,'UNKNOWN');
 });
 test('a pending or stale NOT_COMMITTED view cannot release a live/committed attempt',async()=>{
  const h=setup(),gate=deferred();h.c.ensureCloudToken=()=>gate.promise;const task=h.c.persistFinishedMatch();await tick();h.c.releaseEntry=receipt(h);
- assert.throws(()=>vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c),/COMPLETION_RELEASE_FORBIDDEN/);
+ await assert.rejects(vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c),/COMPLETION_RELEASE_FORBIDDEN/);
  h.c.saveSecureTournament=async()=>{throw Error('TOURNAMENT_SECURE_412');};gate.resolve(true);const result=await task;assert.equal(result.entry.primary.state,'COMMITTED');
- assert.throws(()=>vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c),/COMPLETION_RELEASE_FORBIDDEN/);assert.equal(receipt(h).primary.state,'COMMITTED');
+ await assert.rejects(vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c),/COMPLETION_RELEASE_FORBIDDEN/);assert.equal(receipt(h).primary.state,'COMMITTED');
 });
 test('a backup waiting on GET cannot later PUT playing over the completed match',async()=>{
  const h=setup(),gate=deferred();h.c.match.endedAt=null;h.c.match.status='playing';h.response=async(u,o)=>(o.method||'GET')==='GET'?gate.promise:{ok:true,status:200,json:async()=>null};
@@ -90,7 +90,7 @@ test('UNKNOWN account A neither blocks account B nor loses its receipt when B co
 });
 test('healthy receipt lifecycle releases runtime snapshots without timers or unresolved record deletion',async()=>{
  const disk=new Map();const who={uid:'A',profileId:'p1',authenticated:true,emailVerified:true},repo=create({...transport(disk),identity:()=>who,now:()=>1}),op=()=>({current:()=>true,check(){}});
- for(let i=0;i<30;i++){const r=await repo.run(game({id:'m'+i}),op(),async job=>{repo.prepare(job,game({id:'m'+i}));repo.sending(job);repo.responded(job,200);repo.finish(job);});assert.equal(r.done,true);repo.forgetDone(r.entry);assert.equal(repo.diagnostics().jobs,0);assert.equal(disk.size,0);}
+ for(let i=0;i<30;i++){const r=await repo.run(game({id:'m'+i}),op(),async job=>{await repo.prepare(job,game({id:'m'+i}));await repo.sending(job);await repo.responded(job,200);await repo.finish(job);});assert.equal(r.done,true);repo.forgetDone(r.entry);assert.equal(repo.diagnostics().jobs,0);assert.equal(disk.size,0);}
  const pending=await repo.run(game({id:'unknown'}),op(),async job=>repo.sending(job));repo.forgetDone(pending.entry);assert.equal(repo.diagnostics().jobs,1);assert.equal(repo.list()[0].primary.state,'UNKNOWN');
 });
 test('a different profile of the same account cannot bypass an UNKNOWN match receipt',async()=>{
@@ -102,7 +102,7 @@ test('switching account cannot blindly resend the same pending global match ID',
 });
 test('one production completion store before bootstrap, separate raw key, no server transport or credentials in its module',()=>{
  const fs=require('node:fs');assert.equal((source.match(/MatchCompletion.create\(/g)||[]).length,1);assert.ok(source.indexOf('assets/js/match-completion.js')<source.indexOf('const matchCompletion='));assert.ok(source.indexOf('const matchCompletion=')<source.indexOf('let data = loadData()'));
- assert.match(source,/COMPLETION_MODULE_UNAVAILABLE/);assert.match(source,/read:id=>localPersistence.readCompletionRaw\(id\),write:\(id,value\)=>localPersistence.writeCompletionRaw\(id,value\)/);assert.doesNotMatch(fs.readFileSync('assets/js/match-completion.js','utf8'),/fetch\(|localStorage|cloudIdToken|cloudRefreshToken|setInterval|setTimeout/);
+ assert.match(source,/COMPLETION_MODULE_UNAVAILABLE/);assert.match(source,/read:id=>localPersistence.readCompletionRaw\(id\),remove:id=>localPersistence.removeCompletion\(id\)/);assert.doesNotMatch(fs.readFileSync('assets/js/match-completion.js','utf8'),/fetch\(|localStorage\.|cloudIdToken|cloudRefreshToken|setInterval|setTimeout/);
 });
 for(const status of ['complete','incomplete'])test('old completion cannot remove the next match pointer or heartbeat in the same account '+status,async()=>{
  const h=setup(),gate=deferred();h.c.match.status=status;h.response=()=>gate.promise;const task=h.c.autoFinalizeTournamentMatch();await tick();
@@ -116,8 +116,8 @@ test('delayed return-to-tournament navigation respects its finishing view contex
 test('independent app instances never overwrite or delete another attempt copy, even with a stale initial inventory',async()=>{
  const disk=new Map(),who={uid:'A',profileId:'p1',authenticated:true,emailVerified:true},op=()=>({current:()=>true,check(){}});
  const first=create({...transport(disk),ids:()=>[],identity:()=>who,now:()=>1}),second=create({...transport(disk),ids:()=>[],identity:()=>who,now:()=>1});
- const a=await first.run(game(),op(),async job=>{first.prepare(job,game());first.sending(job);});const key='completion:'+a.entry.attemptId,before=disk.get(key);
- const b=await second.run(game({scores:[7,4]}),op(),async job=>{second.prepare(job,game({scores:[7,4]}));second.sending(job);second.responded(job,200);second.finish(job);});assert.equal(b.done,true);assert.equal(disk.get(key),before);assert.equal(disk.size,1);assert.equal(JSON.parse(before).primary.state,'UNKNOWN');
+ const a=await first.run(game(),op(),async job=>{await first.prepare(job,game());await first.sending(job);});const key='completion:'+a.entry.attemptId,before=disk.get(key);
+ const b=await second.run(game({scores:[7,4]}),op(),async job=>{await second.prepare(job,game({scores:[7,4]}));await second.sending(job);await second.responded(job,200);await second.finish(job);});assert.equal(b.done,true);assert.equal(disk.get(key),before);assert.equal(disk.size,1);assert.equal(JSON.parse(before).primary.state,'UNKNOWN');
 });
 test('unavailable UUID source fails before PUT and keeps an exportable in-memory snapshot',async()=>{
  const disk=new Map(),repo=create({...transport(disk),uuid:()=>{throw Error('unavailable');},identity:()=>({uid:'A',authenticated:true,emailVerified:true}),now:()=>1});let writes=0;const r=await repo.run(game(),{current:()=>true,check(){}},async()=>writes++);assert.equal(writes,0);assert.equal(r.entry.primary.state,'NOT_COMMITTED');assert.ok(r.persistenceError);assert.deepEqual(r.entry.snapshot,game());assert.equal(disk.size,0);
@@ -127,7 +127,7 @@ test('a legacy match without createdByUid remains frozen under its global ID aft
 });
 test('a committed incomplete archive can resume explicitly after a receipt-removal failure',async()=>{
  const h=setup();h.c.match.status='incomplete';h.c.match.winner=null;const remove=h.c.localStorage.removeItem;h.c.localStorage.removeItem=k=>{if(k.startsWith('completion:'))throw Error('SecurityError');remove(k);};const r=await h.c.persistFinishedMatch();assert.equal(r.entry.primary.state,'COMMITTED');assert.equal(r.done,false);assert.equal(r.entry.stages.cleanup,'OK');assert.equal(JSON.parse(h.store.get('active'))['audit-match'].status,'playing');
- h.c.localStorage.removeItem=remove;h.c.releaseEntry=r.entry;vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c);assert.equal(records(h).length,0);assert.equal(h.calls.length,1);
+ h.c.localStorage.removeItem=remove;h.c.releaseEntry=r.entry;await vm.runInContext('matchCompletion.release(releaseEntry,matchWriteOperation())',h.c);assert.equal(records(h).length,0);assert.equal(h.calls.length,1);
 });
 
 test('unreadable completion inventory cannot authorize playing recovery or autosave',()=>{
