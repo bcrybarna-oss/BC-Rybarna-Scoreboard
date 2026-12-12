@@ -50,3 +50,5 @@ Soukromý audit obsahuje přesné kopie candidate Rules, původní SHA256, výsl
 **Závěr: NO MERGE.** Rules část gate je prokázaná, skutečný issuer/izolace tokenů není implementovaná ani ověřená a nebylo přijato zbytkové riziko provozního cutover. PR112 zůstává draft, sportovní/Firebase aplikační kód nedotčen. Fyzický iPhone a aktuální živá revize Rules nejsou v tomto PoC ověřené.
 
 Zdroje návrhu: [cascading Rules](https://firebase.google.com/docs/database/security/core-syntax), [Auth/custom claims](https://firebase.google.com/docs/auth/admin/custom-claims), [custom-token sign-in](https://firebase.google.com/docs/auth/admin/create-custom-tokens), [REST Auth](https://firebase.google.com/docs/database/rest/auth). Claim celého uživatele se šíří při obnově tokenů; nenahrazuje izolovanou write-session.
+
+Aktualizace12.12: [konkrétní příprava match-lock/cutover](completion-controlled-cutover.md), čerstvý skutečný Rules GET, kompletní soukromé varianty a24 další lock/restore emulátorové scénáře. Zde popsaný capability issuer zůstává neimplementovaný.

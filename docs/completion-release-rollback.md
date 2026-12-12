@@ -8,7 +8,9 @@ Dvě skutečné stránky v jednom Chrome browser contextu, se společným origin
 
 BroadcastChannel není dálkové zastavení staré aplikace. Deploy, nová karta ani její reload nezmění již načtený v158 JavaScript. Příprava nezavádí serverový version gate ani Rules lock. Technická záruka zastavení všech starých writerů proto **neexistuje**. Případný dočasný serverový lock writerů / version gate vyžaduje samostatný návrh a schválení; Rules samy nezastaví privilegované Admin SDK. Neomezený smíšený provoz v158/v159 není bezpečný.
 
-## Nejkratší kontrolovaný cutover
+## Historický návrh přechodu bez serverového locku (nahrazen12.12.)
+
+**Aktualizace12.12: aktuální závazný návrh řízeného lock/cutover je [GO/STOP postup](completion-controlled-cutover.md). Následující starší kroky bez serverového locku se samostatně nepoužijí.**
 
 1. Vlastník schválí okno a jmenovitě zajistí nepoužívání aplikace na všech zařízeních/profilech (včetně PWA, soukromých a uspaných karet). Administrativní writery zůstanou v klidu. Nelze-li evidovat všechny uživatele/klienty, STOP; vyžádat samostatně schválený technický lock.
 2. **Před zavřením** každé staré karty zachovat případný neuložený zápas/export a dosavadní recovery. UNKNOWN nedokončovat znovu ani neodemykat. Nic nemažeme a neimportujeme. Pokud zachování nelze ověřit, STOP. Poté všechny staré karty/PWA ukončit, nejen přepnout do pozadí nebo obnovit novou kartu.
