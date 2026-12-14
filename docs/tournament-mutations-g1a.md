@@ -9,13 +9,13 @@ Dominik, 14. 12. 2026. Základ main512511f/v159. Bez produkčních operací a be
 - 403/412 zachová potvrzený model a návrh; před novým výslovným pokusem je nutné zkontrolovat cloudový stav. Síťově nejasný výsledek blokuje další mutace daného turnaje v otevřené stránce i po změně účtu; cizí účet nevidí původní návrh. Žádné GET-based „verified“, automatické retry nebo rollback.
 - Návrhy jsou pouze v RAM, s účtovým oddělením a ručním JSON exportem. Reload je nezachová a neruší odeslaný PUT. Nejde o nový persistentní journal ani řešení idempotence serveru.
 - Render normalizuje prezentační kopii. Nespouští serverové opravy ani nepřepisuje potvrzený model. Automatický load-time repair je odložen.
+- Kalendářová vlastní registrace je obnovena: app-owned návrh dovolí pouze přidání propojeného účastníka a updatedAt, kontroluje duplicitu/kapacitu, shodu kompletního základu a CAS. Ostatní mutace dál vyžadují původní oprávnění správce. Cílené registrační/G1A/CAS/score-correction testy 81 PASS/0 FAIL; níže uvedené úplné regrese a incidentní hash patří commitu59bca14 před tímto doplněním a nebyly opakovány.
 
 ## Výslovně odložené cesty
 
 - Rekonstrukce turnaje z archivu a rekonstruovaný historický writer (i kompatibilní režim vypnuté autority sérií).
 - Automatická vícecestná propagace legacy hostů; existující explicitní přiřazení hosta s CAS zůstává.
 - Sloučení profilu, které zasahuje turnaje: blokace před prvním souvisejícím zápisem. Ostatní profilové operace zůstávají.
-- Kalendářová registrace běžného účastníka: dočasně blokovaná před mutací, neobchází kontrolu oprávnění nad čerstvým turnajem.
 
 Jde o blokace nepřevedených writerů, nikoli mazání nebo migraci historie. Start zápasu zachovává existující lokální běh a hlášení chyby cloudové rezervace; není atomickou transakcí zápas+turnaj.
 

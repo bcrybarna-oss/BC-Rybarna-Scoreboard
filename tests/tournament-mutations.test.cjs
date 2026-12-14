@@ -29,7 +29,7 @@ function harness(){
  };
  vm.createContext(c);
  const start=source.indexOf('  const secureTournamentReader='),end=source.indexOf('  async function loadSecureTournament(',start);
- vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament'),c);
+ vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament')+'\n'+topFunction(source,'window.poolTournamentCalendarSnapshot')+'\n'+topFunction(source,'window.registerForTournament'),c);
  return {c,calls,toasts,disk,get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
 }
 test('draft edits remain separate, CAS preserves all unknown fields and cache follows ACK',async()=>{
@@ -120,4 +120,63 @@ test('old owner ACK cannot invalidate or fail the new account collection load',a
 });
 test('old owner finalizer does not invalidate a targeted read in the new session',async()=>{
  const h=harness(),gate=h.hold('PUT'),old=h.write(h.draft()).catch(e=>e);await new Promise(r=>setImmediate(r));h.c.uid='B';h.c.generation++;const fresh=await h.c.readSecureTournament('t');gate.resolve();await old;assert.equal(fresh.current(),true);
+});
+
+function registrant(){
+ const h=harness();h.change(t=>{t.createdByUid='organizer';t.registrations=[];t.publicInfo={capacity:2};});
+ h.c.cloudAuthenticated=true;h.c.data.players={p:{id:'p',ownerUid:'A',name:'Synthetic participant'}};h.c.data.tournaments=[h.server];
+ h.c.window.renderTournamentCalendar=()=>{h.c.calendarRenders=(h.c.calendarRenders||0)+1;};
+ h.register=()=>h.c.window.registerForTournament('t');return h;
+}
+test('calendar participant registers with source CAS, full unknown fields and no manager privilege',async()=>{
+ const h=registrant(),before=h.server,gate=h.hold('PUT'),pending=h.register();await new Promise(r=>setImmediate(r));
+ assert.deepEqual(h.c.data.tournaments[0],before);assert.equal(h.c.canManageTournament(before),false);
+ gate.resolve();assert.equal(await pending,true);assert.equal(h.calls[1].headers['if-match'],'"v2"');
+ assert.deepEqual(h.calls.map(c=>c.method),['GET','PUT']);assert.deepEqual(h.server.unknown,before.unknown);
+ assert.equal(h.server.createdByUid,'organizer');assert.equal(h.server.registrations.length,1);assert.equal(h.server.registrations[0].playerId,'p');assert.equal(h.server.registrations[0].uid,'A');
+ assert.deepEqual(copy(h.c.data.tournaments[0]),h.server);assert.equal(h.c.calendarRenders,1);assert.equal(h.disk.length,1);
+ assert.equal(await h.register(),false);assert.equal(h.calls.length,2,'already registered does not send anything');
+});
+test('calendar preserves linked-player and capacity validation with no cloud mutation',async()=>{
+ const h=registrant();h.c.cloudUid='';assert.equal(await h.register(),false);assert.equal(h.calls.length,0);
+ h.c.cloudUid='A';h.c.data.players={};assert.equal(await h.register(),false);assert.equal(h.calls.length,0);
+ h.c.data.players={p:{id:'p',ownerUid:'A'}};h.change(t=>t.publicInfo.capacity=1);h.change(t=>t.registrations=[{playerId:'other'}]);h.c.data.tournaments=[h.server];
+ assert.equal(await h.register(),false);assert.equal(h.calls.length,0);assert.match(h.toasts.at(-1),/Kapacita/);
+});
+test('calendar cannot claim ownership of a legacy record or authorize a stale logged-out UID',async()=>{
+ const h=registrant();h.change(t=>delete t.createdByUid);h.c.data.tournaments=[h.server];assert.equal(await h.register(),true);assert.equal('createdByUid' in h.server,false);
+ const loggedOut=registrant();loggedOut.c.cloudAuthenticated=false;assert.equal(await loggedOut.register(),false);assert.equal(loggedOut.calls.filter(c=>c.method==='PUT').length,0);
+ const detached=registrant(),gate=detached.hold('GET'),pending=detached.register();await new Promise(r=>setImmediate(r));detached.c.data.players.p.ownerUid='B';gate.resolve();assert.equal(await pending,false);assert.equal(detached.calls.filter(c=>c.method==='PUT').length,0);
+});
+for(const mode of ['403','412','network','lost-ack'])test('calendar '+mode+' keeps confirmed data/proposal and never retries automatically',async()=>{
+ const h=registrant(),before=h.server;h.mode=mode;assert.equal(await h.register(),false);
+ assert.deepEqual(h.c.data.tournaments[0],before);assert.equal(h.disk.length,0);assert.equal(h.state().drafts,1);assert.equal(h.c.calendarRenders||0,0);
+ if(['network','lost-ack'].includes(mode)){assert.equal(await h.register(),false);assert.equal(h.state().jobs,1);assert.match(h.toasts.join(' '),/neznám|nejasn/);}
+ assert.equal(h.calls.filter(c=>c.method==='PUT').length,1);assert.ok(h.calls.every(c=>c.method==='GET'||c.headers['if-match']));
+});
+test('calendar does not overwrite a changed source or start a parallel registration/manager write',async()=>{
+ const stale=registrant();stale.change(t=>t.unknown.concurrent=true);assert.equal(await stale.register(),false);assert.equal(stale.calls.filter(c=>c.method==='PUT').length,0);assert.equal(stale.server.unknown.concurrent,true);
+ const h=registrant(),draft=h.draft(),gate=h.hold('PUT'),pending=h.register();await new Promise(r=>setImmediate(r));
+ assert.equal(await h.register(),false);await assert.rejects(h.write(draft),/BUSY/);gate.resolve();assert.equal(await pending,true);assert.equal(h.calls.filter(c=>c.method==='PUT').length,1);
+});
+for(const phase of ['auth','PUT'])test('calendar A→B→A during '+phase+' has no stale publication, cache or success UI',async()=>{
+ const h=registrant(),before=h.server,gate=h.hold(phase),pending=h.register();await new Promise(r=>setImmediate(r));
+ h.c.uid='B';h.c.cloudUid='B';h.c.generation++;h.c.uid='A';h.c.cloudUid='A';h.c.generation++;
+ gate.resolve();assert.equal(await pending,false);assert.deepEqual(h.c.data.tournaments[0],before);assert.equal(h.disk.length,0);assert.equal(h.c.calendarRenders||0,0);
+ assert.equal(h.toasts.some(t=>t==='Na turnaj jsi byl zaregistrován.'),false);if(phase==='auth')assert.equal(h.calls.length,0);
+});
+test('own-registration allowance cannot change owner/results, delete, register another profile or replace manager authorization',async()=>{
+ for(const change of [t=>t.createdByUid='A',t=>t.value=123,t=>t.registrations[0].playerId='other']){
+  const h=registrant(),draft=h.draft();const registration={playerId:'p',name:'Synthetic participant',uid:'A',registeredAt:'synthetic'};
+  draft.registrations.push({...registration});h.c.draft=draft;h.c.registration=registration;vm.runInContext('tournamentDraftBases.get(draft).registration=registration',h.c);change(draft);
+  await assert.rejects(h.write(draft),/PERMISSION/);assert.equal(h.calls.filter(c=>c.method!=='GET').length,0);
+ }
+ const h=registrant();await assert.rejects(h.write(h.draft()),/PERMISSION/);await assert.rejects(h.c.deleteSecureTournament('t'),/PERMISSION/);assert.equal(h.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('calendar script uses the app-owned bridge, not inaccessible private app globals',async()=>{
+ const h=registrant(),up={innerHTML:''},past={innerHTML:''},button={getAttribute:()=> 't'};
+ h.c.document={getElementById:id=>id==='tournamentUpcomingList'?up:id==='tournamentPastList'?past:null,querySelectorAll:s=>s==='.tournament-register-btn'?[button]:[],addEventListener(){}};
+ const start=source.indexOf('<script id="tournament-community-hub-script">')+'<script id="tournament-community-hub-script">'.length;
+ vm.runInContext(source.slice(start,source.indexOf('</script>',start)),h.c);h.c.window.renderTournamentCalendar();
+ assert.match(up.innerHTML,/REGISTROVAT SE/);assert.equal(await button.onclick(),true);assert.match(up.innerHTML,/REGISTROVÁN/);assert.equal(h.server.registrations.length,1);
 });

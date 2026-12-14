@@ -1,5 +1,7 @@
 # G1A – kandidát v4.51.160 (Dominik, 14. 12. 2026)
 
+Registrační doplnění PR113: obnovena vlastní kalendářová registrace přes omezený CAS návrh, bez širších oprávnění. Cílené registrace/G1A/CAS/opravy skóre 81 PASS/0 FAIL; celá sada a browser audity znovu nespouštěny. Následující souhrn úplných testů patří předchozímu commitu59bca14.
+
 Aktuální verze: **v4.51.160**, lokálně ověřený kandidát, nenasazeno. Základ main512511f/v159. Oddělené turnajové návrhy, registrovaný CAS, single-flight mutace a ochrana publikace starých čtení. Produkční Node1069 PASS/0 FAIL/3 SKIP; čtyři incidentní konzistenční regrese PASS, pátá výkonnostní otevřená; G1A/completion/recovery/stream browser PASS. MatchCompletion/IDB/recovery beze změny. Dočasné blokace a podmínky vydání: docs/tournament-mutations-g1a.md. GitHub CI viz PR. Žádné produkční Firebase/Rules, merge ani deployment; PR109 a PR93 nedotčeny. Historické záznamy níže popisují tehdejší stav.
 
 PR112 (12.12.2026): skutečný autorizovaný GET produkčních Rules/instance potvrzuje nezměněné B; žádná herní data nečtena/nezměněna. Kompletní lock/restore a revizní manifest pouze soukromě; lock blokuje oba match granty včetně confirmations/admin. RTDB engine24 PASS/0 FAIL; aktuální Rules endpoint nemá ETag, nutný čerstvý SHA preflight + klid publisherů + úplný readback. Čtyři samostatné souhlasy a GO/STOP viz docs/completion-controlled-cutover.md. NO MERGE, bez publikace Rules/merge/deploymentu; riziko staré karty po odemčení se musí výslovně přijmout.

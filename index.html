@@ -8300,6 +8300,16 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function tournamentSameModel(a,b){
     return JSON.stringify(window.TournamentSeriesRepository.canonical(a))===JSON.stringify(window.TournamentSeriesRepository.canonical(b));
   }
+  function tournamentOwnRegistration(copy,source,registration){
+    if(!registration||!cloudAuthenticated||!cloudUid||registration.uid!==cloudUid)return false;
+    const player=Object.values(data.players||{}).find(p=>p&&String(p.ownerUid||'')===String(cloudUid));
+    if(!player||String(player.id)!==String(registration.playerId))return false;
+    const registrations=Array.isArray(source?.registrations)?source.registrations:[],capacity=Number(source?.publicInfo?.capacity||0);
+    if(registrations.some(r=>String(r.playerId||'')===String(player.id))||capacity&&registrations.length>=capacity)return false;
+    const expected=JSON.parse(JSON.stringify(source));
+    expected.registrations=[...registrations,registration];expected.updatedAt=copy.updatedAt;
+    return tournamentSameModel(copy,expected);
+  }
   function tournamentMutationNoticeHtml(id){
     const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(!entry)return '';
     const message=entry.state==='COMMITTED'?'Server zápis potvrdil, ale místní následné ověření nebylo dokončeno. Načti aktuální turnaj; zápis neopakuj.':entry.state==='UNKNOWN'?'Výsledek zápisu není známý. Další zápisy jsou v této stránce zablokované; reload již odeslaný zápis neruší.':'Uložení návrhu nebylo potvrzeno. Před novým pokusem načti a zkontroluj cloudový stav.';
@@ -8318,7 +8328,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const scope=JSON.stringify(secureSeriesIdentity()),key=tournamentOwnerKey(t.id),base=tournamentDraftBases.get(t);
     if(!tournamentDraftCurrent(t)||context&&!context.current())throw Error('TOURNAMENT_SESSION_CHANGED');
     if(tournamentMutationBusy(t.id))throw Error('TOURNAMENT_MUTATION_BUSY');
-    const copy=JSON.parse(JSON.stringify(t));if(stamp){if(!copy.createdByUid)copy.createdByUid=cloudUid||'';copy.updatedAt=new Date().toISOString();}
+    const copy=JSON.parse(JSON.stringify(t));if(stamp){if(!copy.createdByUid&&!base?.registration)copy.createdByUid=cloudUid||'';copy.updatedAt=new Date().toISOString();}
     const job={scope,tournamentId:t.id,method,draft:copy,state:'PREPARING',acknowledged:false,sent:false};
     const current=()=>scope===JSON.stringify(secureSeriesIdentity())&&(job.acknowledged||!context||context.current());
     tournamentMutationJobs.set(key,job);
@@ -8331,7 +8341,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
         if(!fresh.etag)throw Error('TOURNAMENT_ETAG_MISSING');
         if(!tournamentSameModel(fresh.value,base.value))throw Error('TOURNAMENT_CONFLICT');
-        if(!canManageTournament(fresh.value))throw Error('TOURNAMENT_PERMISSION');
+        if(!canManageTournament(fresh.value)&&!(method==='PUT'&&tournamentOwnRegistration(copy,fresh.value,base.registration)))throw Error('TOURNAMENT_PERMISSION');
         request.expectedEtag=fresh.etag;
       }
       if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
@@ -8446,6 +8456,30 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     if(!tournament?.id)throw Error('TOURNAMENT_INVALID');
     return commitTournamentMutation(tournament,requestContext);
   }
+
+  window.poolTournamentCalendarSnapshot=function(){
+    return {tournaments:data.tournaments||[],player:cloudUid?Object.values(data.players||{}).find(p=>p&&String(p.ownerUid||'')===String(cloudUid))||null:null};
+  };
+  window.registerForTournament=async function(tid){
+    const scope=JSON.stringify(secureSeriesIdentity()),current=()=>scope===JSON.stringify(secureSeriesIdentity());
+    const player=window.poolTournamentCalendarSnapshot().player;
+    if(!player){toast('Pro registraci se přihlas účtem propojeným s hráčským profilem.');return false;}
+    const draft=tournamentEditableCopy((data.tournaments||[]).find(t=>t.id===tid));if(!draft)return false;
+    if(!Array.isArray(draft.registrations))draft.registrations=[];
+    if(draft.registrations.some(r=>String(r.playerId||'')===String(player.id)))return false;
+    const capacity=Number(draft.publicInfo?.capacity||0);
+    if(capacity&&draft.registrations.length>=capacity){toast('Kapacita turnaje je již naplněna.');return false;}
+    const registration={playerId:player.id,name:player.name||player.nickname||'Hráč',uid:cloudUid||'',registeredAt:new Date().toISOString()};
+    draft.registrations.push(registration);tournamentDraftBases.get(draft).registration=registration;
+    try{
+      await saveSecureTournament(draft);
+      if(!current())return false;
+      window.renderTournamentCalendar?.();toast('Na turnaj jsi byl zaregistrován.');return true;
+    }catch(error){
+      if(current())toast(error?.tournamentWriteState==='UNKNOWN'?'Výsledek registrace není známý. Zápis neopakuj; návrh zůstává v této stránce.':'Registraci se nepodařilo uložit.');
+      return false;
+    }
+  };
 
   async function deleteSecureTournament(tournamentId){
     const draft=tournamentEditableCopy((data.tournaments||[]).find(t=>t.id===tournamentId));
@@ -30754,10 +30788,7 @@ function renderStats(){
     return false;
   }
   function linkedPlayer(){
-    try{
-      if(!cloudUid)return null;
-      return Object.values(data.players||{}).find(function(p){return p&&String(p.ownerUid||'')===String(cloudUid)})||null;
-    }catch(e){return null}
+    return window.poolTournamentCalendarSnapshot().player;
   }
   function card(t,past){
     var pi=t.publicInfo||{};
@@ -30794,7 +30825,7 @@ function renderStats(){
   window.renderTournamentCalendar=function(){
     var up=q('tournamentUpcomingList'),past=q('tournamentPastList');
     if(!up||!past)return;
-    var arr=(data&&Array.isArray(data.tournaments)?data.tournaments:[]).slice();
+    var arr=window.poolTournamentCalendarSnapshot().tournaments.slice();
     arr.sort(function(a,b){
       var ad=String(a?.publicInfo?.date||'9999-12-31'),bd=String(b?.publicInfo?.date||'9999-12-31');
       return ad.localeCompare(bd);
@@ -30812,31 +30843,7 @@ function renderStats(){
     });
     document.querySelectorAll('.tournament-register-btn').forEach(function(btn){
       btn.onclick=async function(){
-        var tid=this.getAttribute('data-tid');
-        var t=tournamentEditableCopy((data.tournaments||[]).find(function(x){return x.id===tid}));
-        if(!t)return;
-        if(!canManageTournament(t)){toast('Kalendářová registrace běžného účastníka je v G1A dočasně zablokovaná; kontaktuj pořadatele.');return;}
-        var p=linkedPlayer();
-        if(!p){
-          try{toast('Pro registraci se přihlas účtem propojeným s hráčským profilem.')}catch(e){}
-          return;
-        }
-        if(!Array.isArray(t.registrations))t.registrations=[];
-        if(t.registrations.some(function(r){return String(r.playerId||'')===String(p.id)}))return;
-        var cap=Number(t.publicInfo?.capacity||0);
-        if(cap&&t.registrations.length>=cap){
-          try{toast('Kapacita turnaje je již naplněna.')}catch(e){}
-          return;
-        }
-        t.registrations.push({playerId:p.id,name:p.name||p.nickname||'Hráč',uid:cloudUid||'',registeredAt:new Date().toISOString()});
-        try{
-          await saveSecureTournament(t);
-          renderTournamentCalendar();
-          toast('Na turnaj jsi byl zaregistrován.');
-        }catch(e){
-          console.error(e);
-          toast('Registraci se nepodařilo uložit.');
-        }
+        return window.registerForTournament(this.getAttribute('data-tid'));
       };
     });
   };
