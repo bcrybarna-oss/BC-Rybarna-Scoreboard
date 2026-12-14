@@ -7,5 +7,6 @@ function install(context,source){
  context.window=context.window||{};
  context.window.PlayersWriteRepository=require('../../assets/js/players-write-repository.js');
  vm.runInContext(source.slice(start,end+6),context);
+  require('./tournament-reader.cjs').installMutations(context,source);
 }
 module.exports={install};

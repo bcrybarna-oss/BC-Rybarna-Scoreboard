@@ -1,0 +1,41 @@
+# G1A – turnajové mutace, kandidát v4.51.160
+
+Dominik, 14. 12. 2026. Základ main512511f/v159. Bez produkčních operací a bez nasazení.
+
+- Ruční skóre, opravy, pravidla, penalty, SKO/DKO nasazení/přenasazení, rozpis, pořadatelé a start používají oddělené návrhy. Výsledek opravy se publikuje až po CAS a ověřovacím čtení.
+- Jediný app-owned `TournamentWriteRepository`; registrace operace a If-Match jsou povinné před každým aktivním tournament PUT/DELETE. Vstupní snapshot musí odpovídat čerstvému serverovému základu, nebo pocházet z již ověřeného cíleného ETag workflow. Nový turnaj používá `null_etag`.
+- Rezervace pro turnaj v celé kartě vzniká před Auth/GET; návrhy jsou oddělené podle UID/profilu. Další zápis stejného turnaje se neřadí do automatické fronty. Role/profil/generace se kontrolují přes existující identitu.
+- HTTP ACK je známý úspěch i při chybě JSON. Starší kolekční/cílené čtení nesmí publikovat přes novější ACK; zastaralá relace nesmí měnit cache ani UI.
+- 403/412 zachová potvrzený model a návrh; před novým výslovným pokusem je nutné zkontrolovat cloudový stav. Síťově nejasný výsledek blokuje další mutace daného turnaje v otevřené stránce i po změně účtu; cizí účet nevidí původní návrh. Žádné GET-based „verified“, automatické retry nebo rollback.
+- Návrhy jsou pouze v RAM, s účtovým oddělením a ručním JSON exportem. Reload je nezachová a neruší odeslaný PUT. Nejde o nový persistentní journal ani řešení idempotence serveru.
+- Render normalizuje prezentační kopii. Nespouští serverové opravy ani nepřepisuje potvrzený model. Automatický load-time repair je odložen.
+
+## Výslovně odložené cesty
+
+- Rekonstrukce turnaje z archivu a rekonstruovaný historický writer (i kompatibilní režim vypnuté autority sérií).
+- Automatická vícecestná propagace legacy hostů; existující explicitní přiřazení hosta s CAS zůstává.
+- Sloučení profilu, které zasahuje turnaje: blokace před prvním souvisejícím zápisem. Ostatní profilové operace zůstávají.
+- Kalendářová registrace běžného účastníka: dočasně blokovaná před mutací, neobchází kontrolu oprávnění nad čerstvým turnajem.
+
+Jde o blokace nepřevedených writerů, nikoli mazání nebo migraci historie. Start zápasu zachovává existující lokální běh a hlášení chyby cloudové rezervace; není atomickou transakcí zápas+turnaj.
+
+## Evidence a ověření
+
+Původní soukromá evidence 2 PASS/5 FAIL zůstává mimo Git. Čtyři konzistenční reprodukce mají kandidátní kontrolu; pátá (závislost kritického úseku na velké serializaci) zůstává otevřená pro další etapu. Z toho neplyne odstranění původního incidentního zamrznutí.
+
+Nové Node testy (včetně HTTP408 a zachování DELETE kontraktu): oddělení návrhu, Auth/role/profil/A→B→A, zpožděný JSON/ACK, ztracené ACK po skutečné mock serverové změně, dva writery, správný základ ETag, 403/412, starý collection GET, nulové neautorizované raw mutace. Browser používá celou aplikaci, syntetický turnaj a mock všech spojení na 1440/390 px: výsledek, nasazení, odmítnuté přenasazení, render, UNKNOWN bez retry.
+
+Produkční Node1069 PASS/0 FAIL/3 SKIP (nová G1A sada29 PASS). G1A browser osm scénářů PASS; completion/recovery1440/390/320, strict IDB a stream browser PASS. Soukromý incidentní replay se zdrojem SHA256 `f6400b2e32262edd41599891eab5519ad49f125ccf2b928b58c6524503cf0bcb` potvrzuje čtyři konzistenční opravy a nula nepodmíněných turnajových mutací; velké serializace stále nastávají. Legacy tournament-transfer browser selhává na main i kandidátu stejným zastaralým očekáváním `false` místo strukturovaného completion výsledku; neopravuje se zde.
+
+Stávající dokončení/recovery, opravy skóre, přiřazení hosta, datové/HTML a transportní kontroly zůstávají aktivní. Historické neměnné hash kontroly odstraňují pouze přesně vymezené nové G1A bloky a dál ověřují původní SHA; původní fixtures nejsou přepsané. GitHub CI patří do předání PR. Experimentální vady a historický audit žurnálu nejsou výsledkem aktuálních produkčních testů.
+
+## Cutover a návrat – podmínka vydání
+
+1. Zelené produkční CI/release a cílené browserové regrese; samostatná kontrola dočasných blokací.
+2. Schválené údržbové okno, záloha a doložené ukončení starých karet/PWA/vydavatelů. Tento PR nepublikuje Rules ani lock.
+3. Pokud se má použít serverový maintenance lock, musí být samostatně připraven a schválen **pro tournament granty včetně rodičovských cest a administrátorů**. Starý match-only lock nestačí.
+4. Teprve samostatně schválený merge/deployment, kontrola publikovaného commitu, read-only smoke a načtení nového klienta před uvolněním uživatelů.
+5. Starší klient může po odemčení stále odeslat nepodmíněný PUT. Bez serverového gate nelze slibovat jeho technické zablokování; nutný schválený provozní cutover a přijetí zbytkového rizika, nebo samostatná serverová ochrana. Zde žádná změna Rules.
+6. Návrat novým vydáním kódu, bez vracení herních dat. Zachovat v159 kompatibilitu LS/IDB completion a maintenance export; před reloadem exportovat neuložené turnajové návrhy. Žádné automatické přehrání UNKNOWN.
+
+MatchCompletion, completion IDB, recovery, ELO, sportovní pravidla, serverové formáty a archiv/UNDO se nemění. Živé Auth/Rules, skutečná vícezařízení síť a fyzický Safari nejsou mocky ověřené.

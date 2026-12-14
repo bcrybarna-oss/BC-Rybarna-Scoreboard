@@ -1,3 +1,11 @@
+## Dominik – bezpečné turnajové mutace G1A (v4.51.160)
+Zadavatel: Dominik
+Datum: 14. 12. 2026
+Změny: Oddělené turnajové návrhy, jediný registrovaný CAS zápis pro turnaj a vlastníka, ochrana identity a publikace ACK/GET včetně kolekce. Ruční výsledky, opravy a nasazení/přenasazení mění potvrzený model až po uložení; UNKNOWN se v otevřené stránce neopakuje. Render provádí pouze prezentační normalizaci. Původní MatchCompletion, completion IDB, recovery a sportovní pravidla beze změny. Nepřevedené historické/reconstruction cesty, automatická propagace hostů, sloučení profilů zasahující turnaje a veřejná registrace jsou výslovně blokované.
+Testy: Produkční Node 1069 PASS/0 FAIL/3 SKIP, z toho nová G1A sada 29 PASS. Browser 1440/390 osm scénářů PASS včetně skutečného exportu návrhu; completion/recovery 1440/390/320, strict IDB a stream PASS. Čtyři původní konzistenční FAIL → PASS na přesném kandidátním zdroji; pátá výkonnostní FAIL zůstává mimo G1A. Legacy transfer browser má stejné zastaralé očekávání návratové hodnoty i na main. Release/GitHub CI viz předání PR; historické experimenty odděleně.
+Nasazení: Samostatný kandidát nad main512511f/v159; bez merge, deploymentu a produkčních Firebase operací.
+Omezení: Starý klient může dál odeslat nepodmíněný PUT; nutný schválený provozní cutover nebo budoucí serverová ochrana. Návrhy a blokace turnajového UNKNOWN žijí pouze v otevřené stránce, export dostupný. Neřeší se 47MB cache/UNDO ani atomická transakce zápas+turnaj. Podrobnosti docs/tournament-mutations-g1a.md.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026
