@@ -6,6 +6,8 @@ Staré klienty tento klientský kód nezastaví. Detail hranic, dočasných blok
 
 Kalendář používá úzký app-owned bridge pro čtení a vlastní registraci. Výjimka z manažerské kontroly dovoluje jen přidání právě propojeného účastníka do registrations (plus updatedAt), při shodě celého zdrojového modelu a ETag; neumožňuje jiné úpravy ani DELETE.
 
+Výslovná rekonstrukce z archivu čte MatchesReadRepository bez repair/publication vedlejších účinků, mění pouze oddělený turnajový návrh a ukládá jej jedním G1A CAS. Automatické render/load volání reconcile nic neopravuje. Samostatný editor historicalStructure zůstává blokovaný; vytvoření může vyžadovat i zápis vazby do série.
+
 PR112 (12.12.2026): skutečný autorizovaný GET produkčních Rules/instance potvrzuje nezměněné B; žádná herní data nečtena/nezměněna. Kompletní lock/restore a revizní manifest pouze soukromě; lock blokuje oba match granty včetně confirmations/admin. RTDB engine24 PASS/0 FAIL; aktuální Rules endpoint nemá ETag, nutný čerstvý SHA preflight + klid publisherů + úplný readback. Čtyři samostatné souhlasy a GO/STOP viz docs/completion-controlled-cutover.md. NO MERGE, bez publikace Rules/merge/deploymentu; riziko staré karty po odemčení se musí výslovně přijmout.
 
 PR112 doplnění server gate (11.12.2026): návrhový oddělený signed write-session gate ověřen pouze v lokálním RTDB Rules enginu (13 scénářů), všechny match/confirmation granty, CAS a historie zachované. Současný klient159 zatím capability nezískává; sdílený Auth token by mohl použít i158. Bez issueru/izolace nebo přijatého provozního cutover zůstává NO MERGE. Návrh/rollback: docs/completion-server-gate-feasibility.md. Produkční kód/Rules/data nezměněny.

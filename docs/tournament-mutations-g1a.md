@@ -10,10 +10,11 @@ Dominik, 14. 12. 2026. Základ main512511f/v159. Bez produkčních operací a be
 - Návrhy jsou pouze v RAM, s účtovým oddělením a ručním JSON exportem. Reload je nezachová a neruší odeslaný PUT. Nejde o nový persistentní journal ani řešení idempotence serveru.
 - Render normalizuje prezentační kopii. Nespouští serverové opravy ani nepřepisuje potvrzený model. Automatický load-time repair je odložen.
 - Kalendářová vlastní registrace je obnovena: app-owned návrh dovolí pouze přidání propojeného účastníka a updatedAt, kontroluje duplicitu/kapacitu, shodu kompletního základu a CAS. Ostatní mutace dál vyžadují původní oprávnění správce. Cílené registrační/G1A/CAS/score-correction testy 81 PASS/0 FAIL; níže uvedené úplné regrese a incidentní hash patří commitu59bca14 před tímto doplněním a nebyly opakovány.
+- REKONSTRUKCE Z ARCHIVU obnovena 15. 12.: souhlas s velkým GET, oprávnění čerstvého turnaje, oddělený návrh, původní pravidla výsledků/ručních oprav a jeden CAS. Raw archive GET nespouští match repair ani nemění lokální recovery. Souběžný zápis, novější GET nebo změna relace zneplatní přípravu; 403/412 zachová potvrzená data, UNKNOWN blokuje další zápis bez replay. Cílené regrese 96 PASS/0 FAIL, bez celé CI/browser sady.
 
 ## Výslovně odložené cesty
 
-- Rekonstrukce turnaje z archivu a rekonstruovaný historický writer (i kompatibilní režim vypnuté autority sérií).
+- Editor rekonstruovaných historických struktur a jeho writer (i kompatibilní režim vypnuté autority sérií): vytvoření může navázat nezávislým zápisem vazby do série, tento protokol se zde nemění.
 - Automatická vícecestná propagace legacy hostů; existující explicitní přiřazení hosta s CAS zůstává.
 - Sloučení profilu, které zasahuje turnaje: blokace před prvním souvisejícím zápisem. Ostatní profilové operace zůstávají.
 

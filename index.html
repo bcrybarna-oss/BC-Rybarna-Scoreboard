@@ -20612,14 +20612,61 @@ function renderSKOTournament(t){
 
 
 
-  function reconcileTournamentResultsFromMatches(targetTournamentId=null){
-    // G1A: legacy archive repair is deferred; confirmed tournament state comes from its own server record.
-    return false;
+  function reconcileTournamentResultsFromMatches(targetTournamentId=null,tournamentDraft=null,archiveMatches=null){
+    // Only an explicit reconstruction may repair a detached draft. Render/load callers remain read-only.
+    if(!tournamentDraft||tournamentDraft.id!==targetTournamentId||!Array.isArray(archiveMatches)||tournamentDraft.historicalStructure)return false;
+    const t=tournamentDraft;let changed=false;
+    const completed=archiveMatches.filter(m=>m&&m.tournamentLink&&m.tournamentLink.tournamentId&&m.tournamentLink.tournamentMatchId&&m.endedAt&&(m.winner===0||m.winner===1));
+    completed.filter(sm=>sm.tournamentLink.tournamentId===t.id).forEach(sm=>{
+      const tm=findTournamentMatch(t,sm.tournamentLink.tournamentMatchId);
+      if(!tm||tm.scoreCorrection?.at)return;
+      const winnerId=sm.playerIds?.[sm.winner]||null,loserId=sm.playerIds?.[1-sm.winner]||null;
+      const needsUpdate=tm.status!=='done'||tm.scoreboardMatchId!==sm.id||tm.score1!==sm.scores?.[0]||tm.score2!==sm.scores?.[1]||tm.winnerId!==winnerId||tm.loserId!==loserId;
+      if(!needsUpdate)return;
+      tm.status='done';tm.tableNumber=null;tm.resumable=false;tm.finishedAt=sm.endedAt;tm.scoreboardMatchId=sm.id;
+      tm.score1=sm.scores?.[0]??tm.score1;tm.score2=sm.scores?.[1]??tm.score2;tm.winnerId=winnerId;tm.loserId=loserId;changed=true;
+    });
+    if(changed&&t.dko){
+      const losses={};(t.playerIds||[]).forEach(id=>losses[id]=0);
+      (t.dko.rounds||[]).forEach(r=>(r.matches||[]).forEach(tm=>{if(tm.status==='done'&&tm.loserId)losses[tm.loserId]=(losses[tm.loserId]||0)+1;}));
+      t.dko.losses=losses;repairDKOInvalidFutureMatches(t);assignTournamentTables(t);
+    }else if(changed&&tournamentHasGroups(t))assignTournamentTables(t);
+    if(forceFinalizeTournamentIfResolved(t))changed=true;
+    return changed;
   }
 
   async function refreshTournamentFromCloud(tid,reconstruct=false){
-    if(reconstruct){toast('Rekonstrukce z archivu je v G1A dočasně zablokovaná. Použij načtení uloženého turnaje; výsledky ani archiv se nemění.');return;}
     const scope=JSON.stringify(secureSeriesIdentity()),current=()=>scope===JSON.stringify(secureSeriesIdentity());
+    if(reconstruct){
+      if(tournamentMutationBusy(tid)){toast('Turnaj má probíhající nebo nejasný zápis.');return;}
+      if(!confirm('Rekonstrukce stáhne celý archiv zápasů (může mít desítky MB). Pokračovat?'))return;
+      try{
+        const before=JSON.stringify((data.tournaments||[]).find(t=>t.id===tid)||null);
+        const fresh=await readSecureTournament(tid);
+        if(!current()||!fresh.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+        if(!fresh.etag)throw Error('TOURNAMENT_ETAG_MISSING');
+        if(!canManageTournament(fresh.value))throw Error('TOURNAMENT_PERMISSION');
+        if(fresh.value.historicalStructure)throw Error('HISTORICAL_G1A_BLOCKED: Editor rekonstruované struktury zůstává pouze pro čtení.');
+        const draft=tournamentEditableCopy(fresh.value);if(!draft)return;
+        const readCurrent=()=>current()&&fresh.current()&&before===JSON.stringify((data.tournaments||[]).find(t=>t.id===tid)||null);
+        const valid=()=>readCurrent()&&!tournamentMutationBusy(tid);
+        // Raw GET avoids match-loader repair PUTs and never publishes an archive over local recovery.
+        const raw=await secureMatchesReader.readCollection({current:valid});
+        if(!valid())throw Error('TOURNAMENT_SESSION_CHANGED');
+        let changed=reconcileTournamentResultsFromMatches(tid,draft,Object.values(raw||{}).filter(Boolean));
+        if(rebuildSKOStateFromFinishedMatches(draft))changed=true;
+        if(changed)await saveSecureTournament(draft,{current:readCurrent,expectedEtag:fresh.etag});
+        else{
+          const index=(data.tournaments||[]).findIndex(t=>t.id===tid);
+          if(index<0)data.tournaments.push(fresh.value);else data.tournaments[index]=fresh.value;
+          tournamentCloudModels.add(fresh.value);
+        }
+        if(!current())return;
+        renderHistory();renderStats();renderPlayers();renderTournament();if(selectedTournamentId===tid)renderTournamentDetail();
+        toast(changed?'Turnaj obnoven podle odehraných zápasů.':'Turnaj je aktuální.');
+      }catch(e){if(current())toast(e?.tournamentWriteState==='UNKNOWN'?'Výsledek rekonstrukčního zápisu není známý. Zápis neopakuj; návrh zůstává v této stránce.':'Turnaj se nepodařilo obnovit: '+String(e.message||e));}
+      return;
+    }
     try{await loadSecureTournament(tid);if(!current())return;renderTournament();if(selectedTournamentId===tid)renderTournamentDetail();toast('Turnaj načten z cloudu.');}
     catch(e){if(current())toast('Aktuální turnaj nelze načíst. Místní data nemusí být aktuální.');}
   }

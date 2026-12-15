@@ -1,5 +1,7 @@
 # G1A – kandidát v4.51.160 (Dominik, 14. 12. 2026)
 
+15. 12. 2026: obnovena výslovná rekonstrukce z archivu přes G1A návrh/CAS, 96 cílených PASS/0 FAIL; bez zápisů do archivu. Vícecestný editor rekonstruovaných historických struktur zůstává blokovaný. Kompletní CI a browser audity neopakovány, nenasazeno.
+
 Registrační doplnění PR113: obnovena vlastní kalendářová registrace přes omezený CAS návrh, bez širších oprávnění. Cílené registrace/G1A/CAS/opravy skóre 81 PASS/0 FAIL; celá sada a browser audity znovu nespouštěny. Následující souhrn úplných testů patří předchozímu commitu59bca14.
 
 Aktuální verze: **v4.51.160**, lokálně ověřený kandidát, nenasazeno. Základ main512511f/v159. Oddělené turnajové návrhy, registrovaný CAS, single-flight mutace a ochrana publikace starých čtení. Produkční Node1069 PASS/0 FAIL/3 SKIP; čtyři incidentní konzistenční regrese PASS, pátá výkonnostní otevřená; G1A/completion/recovery/stream browser PASS. MatchCompletion/IDB/recovery beze změny. Dočasné blokace a podmínky vydání: docs/tournament-mutations-g1a.md. GitHub CI viz PR. Žádné produkční Firebase/Rules, merge ani deployment; PR109 a PR93 nedotčeny. Historické záznamy níže popisují tehdejší stav.

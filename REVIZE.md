@@ -6,6 +6,8 @@ Testy: Registrační doplnění 81 cílených PASS/0 FAIL a release gate PASS, b
 Nasazení: Samostatný kandidát nad main512511f/v159; bez merge, deploymentu a produkčních Firebase operací.
 Omezení: Starý klient může dál odeslat nepodmíněný PUT; nutný schválený provozní cutover nebo budoucí serverová ochrana. Návrhy a blokace turnajového UNKNOWN žijí pouze v otevřené stránce, export dostupný. Neřeší se 47MB cache/UNDO ani atomická transakce zápas+turnaj. Podrobnosti docs/tournament-mutations-g1a.md.
 
+Doplnění 15. 12. 2026 (Dominik): Výslovná REKONSTRUKCE Z ARCHIVU obnovena nad odděleným návrhem a ETag čerstvého turnaje; raw MatchesReadRepository pouze čte, nespouští opravné match PUT ani nepublikuje archiv do recovery. Renderové volání rekonstrukce zůstává bez účinků. Editor rekonstruovaných struktur zůstává blokovaný kvůli navazující vazbě na sérii. Cílené rekonstrukční/G1A/CAS/score-correction regrese 96 PASS/0 FAIL; bez kompletní CI/browser sady a produkčních operací.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026
