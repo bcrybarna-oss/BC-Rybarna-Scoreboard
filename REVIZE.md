@@ -1,3 +1,13 @@
+## Dominik – bezpečné turnajové mutace G1A (v4.51.160)
+Zadavatel: Dominik
+Datum: 14. 12. 2026
+Změny: Oddělené turnajové návrhy, jediný registrovaný CAS zápis pro turnaj a vlastníka, ochrana identity a publikace ACK/GET včetně kolekce. Ruční výsledky, opravy a nasazení/přenasazení mění potvrzený model až po uložení; UNKNOWN se v otevřené stránce neopakuje. Render provádí pouze prezentační normalizaci. Původní MatchCompletion, completion IDB, recovery a sportovní pravidla beze změny. Nepřevedené historické/reconstruction cesty, automatická propagace hostů a sloučení profilů zasahující turnaje jsou výslovně blokované. Doplnění registrace: propojený účastník může stejným CAS přidat pouze sebe; původní kontrola správce pro ostatní mutace zůstává.
+Testy: Registrační doplnění 81 cílených PASS/0 FAIL a release gate PASS, bez opakování celé sady. Předchozí commit59bca14: produkční Node 1069 PASS/0 FAIL/3 SKIP, z toho nová G1A sada 29 PASS; browser 1440/390 osm scénářů PASS včetně skutečného exportu návrhu; completion/recovery 1440/390/320, strict IDB a stream PASS. Čtyři původní konzistenční FAIL → PASS na tomto zdroji; pátá výkonnostní FAIL zůstává mimo G1A. Legacy transfer browser má stejné zastaralé očekávání návratové hodnoty i na main. GitHub CI viz předání PR; historické experimenty odděleně.
+Nasazení: Samostatný kandidát nad main512511f/v159; bez merge, deploymentu a produkčních Firebase operací.
+Omezení: Starý klient může dál odeslat nepodmíněný PUT; nutný schválený provozní cutover nebo budoucí serverová ochrana. Návrhy a blokace turnajového UNKNOWN žijí pouze v otevřené stránce, export dostupný. Neřeší se 47MB cache/UNDO ani atomická transakce zápas+turnaj. Podrobnosti docs/tournament-mutations-g1a.md.
+
+Doplnění 15. 12. 2026 (Dominik): Výslovná REKONSTRUKCE Z ARCHIVU obnovena nad odděleným návrhem a ETag čerstvého turnaje; raw MatchesReadRepository pouze čte, nespouští opravné match PUT ani nepublikuje archiv do recovery. Renderové volání rekonstrukce zůstává bez účinků. Editor rekonstruovaných struktur zůstává blokovaný kvůli navazující vazbě na sérii. Cílené rekonstrukční/G1A/CAS/score-correction regrese 96 PASS/0 FAIL; bez kompletní CI/browser sady a produkčních operací.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026

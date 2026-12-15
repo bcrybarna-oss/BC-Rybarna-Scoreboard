@@ -1,3 +1,13 @@
+# G1A – turnajové mutace v4.51.160 (kandidát)
+
+Aplikace vlastní tournamentMutationJobs/Drafts a vstupní kopie s generační identitou; TournamentWriteRepository zůstává transport a před JSON oznamuje přímý HTTP ACK. Všechny aktivní tournament PUT/DELETE musí mít registrovanou operaci a If-Match. Kolekční a cílené read publication kontrolují write revision; samotný render neopravuje serverový model. Známý ACK neznamená neúspěšný zápis kvůli pozdějšímu JSON/cache selhání. UNKNOWN blokuje další zápis pro daný turnaj v aktuální stránce; návrhy jsou oddělené podle UID/profilu, bez replay či nového persistentního žurnálu. Návrhy lze exportovat; reload není zrušení PUT.
+
+Staré klienty tento klientský kód nezastaví. Detail hranic, dočasných blokací a cutover: docs/tournament-mutations-g1a.md. Původní MatchCompletion, IDB v1, LS v1 a recovery zůstávají autoritativní pro dokončování zápasů. Nejde o atomickou změnu zápasu a turnaje. Optimalizace velké globální cache je samostatná etapa.
+
+Kalendář používá úzký app-owned bridge pro čtení a vlastní registraci. Výjimka z manažerské kontroly dovoluje jen přidání právě propojeného účastníka do registrations (plus updatedAt), při shodě celého zdrojového modelu a ETag; neumožňuje jiné úpravy ani DELETE.
+
+Výslovná rekonstrukce z archivu čte MatchesReadRepository bez repair/publication vedlejších účinků, mění pouze oddělený turnajový návrh a ukládá jej jedním G1A CAS. Automatické render/load volání reconcile nic neopravuje. Samostatný editor historicalStructure zůstává blokovaný; vytvoření může vyžadovat i zápis vazby do série.
+
 PR112 (12.12.2026): skutečný autorizovaný GET produkčních Rules/instance potvrzuje nezměněné B; žádná herní data nečtena/nezměněna. Kompletní lock/restore a revizní manifest pouze soukromě; lock blokuje oba match granty včetně confirmations/admin. RTDB engine24 PASS/0 FAIL; aktuální Rules endpoint nemá ETag, nutný čerstvý SHA preflight + klid publisherů + úplný readback. Čtyři samostatné souhlasy a GO/STOP viz docs/completion-controlled-cutover.md. NO MERGE, bez publikace Rules/merge/deploymentu; riziko staré karty po odemčení se musí výslovně přijmout.
 
 PR112 doplnění server gate (11.12.2026): návrhový oddělený signed write-session gate ověřen pouze v lokálním RTDB Rules enginu (13 scénářů), všechny match/confirmation granty, CAS a historie zachované. Současný klient159 zatím capability nezískává; sdílený Auth token by mohl použít i158. Bez issueru/izolace nebo přijatého provozního cutover zůstává NO MERGE. Návrh/rollback: docs/completion-server-gate-feasibility.md. Produkční kód/Rules/data nezměněny.

@@ -1,3 +1,7 @@
+# 14. 12. 2026 – G1A, samostatná stabilizace před další modularizací
+
+Kandidát160 nad main512511f/v159: per-tournament návrh/CAS/identity/write revision, žádné automatické serverové opravy z renderu. Nejde o další modularizační etapu. Omezení, testy a dočasné blokace viz tournament-mutations-g1a.md. Bez merge/deploymentu; optimalizace archivu/LS/UNDO i další modularizace nezahájeny.
+
 ## Aktualizace 10. 12. 2026 —11b3, kandidát v4.51.156
 
 11b dokončena v přijatém prezentačním rozsahu11b1–3. Jediná ResultsHistoryRenderer nyní obsahuje společnou historii, kompozici detailu a čisté výsledkové/player-history šablony včetně historických výsledkových karet/pořadí série. Původní těla odstraněna bez fallbacku; řazení/filtry/sezóny/výpočty/identita/DOM/akce v aplikaci. Komplexní doménové editory a počítané karty zůstávají na místě; statistické obrazovky11c ani doménová etapa12 se nezahajují. Parita a regrese viz PR. Bez produkčních operací/merge/deploymentu, PR93 nedotčen, návrat revertem bez migrace. Historie níže zachována.
