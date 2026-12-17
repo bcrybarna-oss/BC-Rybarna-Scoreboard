@@ -4,14 +4,14 @@ const {topFunction}=require('./helpers/source-functions.cjs'),{create}=require('
 const source=fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n');
 const baseline=require('./fixtures/cloud-poll-series-cache-baseline.json');
 function harness(html=source){
- const nodes=new Map(),messages=[],writes=[];let failure=null,list=[{id:'s',name:'Series'}];
+ const nodes=new Map(),messages=[],writes=[],disk=new Map();let failure=null,list=[{id:'s',name:'Series'}];
  function element(){return {children:[],style:{},setAttribute(){},append(...children){this.children.push(...children);},prepend(child){nodes.set(child.id,child);},remove(){nodes.delete(this.id);}};}
  const panel=element();nodes.set('tournamentSeriesPanel',panel);
  const c={SERIES_AUTHORITY_ENABLED:true,secureSeriesLoaded:false,selectedSeriesId:null,DB_KEY:'db',data:{tournamentSeries:[]},
   $:id=>nodes.get(id),document:{createElement:element},toast:text=>messages.push(text),seriesPersistenceMessage:text=>messages.push(text),
   syncSecureSeriesIdentity(){},secureSeriesIdentity:()=>({uid:'A'}),secureSeriesRepository:{readAll:async()=>list},
   window:{TournamentSeriesRepository:{canonical:x=>x}},renderSeriesList(){},renderTournamentSeriesSelect(){},renderResultsSeries(){},
-  localStorage:{setItem(key,value){writes.push({key,value});if(failure)throw failure;}}};
+  localStorage:{getItem:key=>disk.get(key)??null,setItem(key,value){writes.push({key,value});if(failure)throw failure;disk.set(key,value);},removeItem:key=>disk.delete(key)}};
  vm.createContext(c);require('./helpers/local-persistence.cjs').install(c,source);vm.runInContext((html.includes('function persistSecureSeriesCache')?'let seriesCacheUnavailable=false;\n'+topFunction(html,'persistSecureSeriesCache')+'\n':'')+topFunction(html,'loadSecureSeries'),c);
  return {c,nodes,messages,writes,set failure(x){failure=x},set list(x){list=x}};
 }

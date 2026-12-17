@@ -1,3 +1,14 @@
+## Dominik – G2: turnajová cache mimo historický archiv (v4.51.160)
+Zadavatel: Dominik
+Datum: 17. 12. 2026
+Změny: Ruční nový výsledek a následné rendery používají malou turnajovou cache přes existující LocalPersistenceRepository; reload ji načte, úspěšný úplný zápis ji zneplatní, selhaný zápis ji ponechá. DELETE udržuje stejnou cache; úspěšný úplný cache refresh ji zneplatní. Archiv, původní DB, active/recovery/completion a serverové protokoly beze změny.
+Testy: Původní izolovaný Chrome reproduktor47,07MB: 3→0 úplných serializací i selhaných plných cache zápisů,935→396ms,400→57ms nejdelší longtask; žádné JS chyby. Cílené produkční Node92 PASS/0 FAIL. Původní ruční workflow v Chrome PASS/0 page errors, nová regresní kontrola baseline FAIL3 vs0 → candidate PASS. Starý tournament-transfer-browser má na main i kandidátu stejnou chybu očekávání false místo completion outcome objektu; neopravována. Release/diff PASS.
+Nasazení: Draft, bez merge/deploymentu a bez produkčních Firebase operací.
+Omezení: Jednorázové lokální měření není fyzický Safari test; malé cache může také selhat, původní bezpečné kopie zůstanou. G1A konzistenční závody se zde neopravují. Ostatní plné cache cesty ponechány. Kandidát160 koliduje s PR113/114, nutná koordinace před merge.
+
+Doplnění: CI repair PR116 (17.12.2026): přesně12 původních selhání reprodukováno FAIL→PASS;5 neúplných Storage/UI harnessů doplněno,7 source kontrol používá přesnou G2 reverzní výjimku a původní neměnné hashe. Produkční index/overlay/assets jsou bitově stejné jako a40af06, včetně0 serializací archivu a recovery. Cílené cache/recovery80 PASS/0 FAIL. GitHub úplná produkční/mobilní/streamová CI se ověří na novém commitu. Lokální plný běh Windows/CRLF nelze zaměnit za Linux CI; nesouvisející LF source kontrakty nebyly upravovány.
+
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026
