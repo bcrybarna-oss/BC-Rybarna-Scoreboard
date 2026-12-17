@@ -2,9 +2,10 @@
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.TournamentLoadController=api;})(typeof window==='object'?window:globalThis,function(){'use strict';
 function create(o){
   async function load(){
+    const revision=o.revision?.();
     const scope=JSON.stringify(o.identity()),identityCurrent=()=>scope===JSON.stringify(o.identity());
     const evidence=o.authorityEnabled()?o.coverage():null,sequence=evidence?++evidence.latest:0;
-    const current=()=>identityCurrent()&&(!evidence||(evidence===o.coverage()&&sequence===evidence.latest));
+    const current=()=>identityCurrent()&&revision===o.revision?.()&&(!evidence||(evidence===o.coverage()&&sequence===evidence.latest));
     if(evidence){evidence.pending++;evidence.failed=false;o.notices();}
     try{
       const raw=await o.readCollection({current})||{};
@@ -35,7 +36,7 @@ function create(o){
       }
     }
   }
-  return Object.freeze({load});
+  return Object.freeze({load,writeRevisionVersion:1});
 }
 return Object.freeze({create});
 });

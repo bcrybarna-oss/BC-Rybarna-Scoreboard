@@ -92,11 +92,11 @@ test('delete stale ACK does not remove a current profile; successful delete keep
  const task=h.deleteSecurePlayer('p').catch(e=>e);await tick();change({uid:'B',generation:2});const fresh={id:'p',name:'B'};h.data.players.p=fresh;gate.resolve({ok:true,json:async()=>null});const result=await task;
  assert.equal(result.serverWriteConfirmed,true);assert.equal(h.data.players.p,fresh);assert.deepEqual(ui,[]);await h.deleteSecurePlayer('p');assert.equal(h.data.players.p,undefined);assert.equal(calls.length,2);assert.equal(calls[0].opts.method,'DELETE');assert.equal(calls[0].opts.body,undefined);
 });
-test('legacy promotion cannot delete another session placeholder, continue its queue or clear a newer busy owner',async()=>{
- const {h,change,ui}=harness(),gate=deferred();Object.assign(h,{legacyGuestPromotionInProgress:false,cloudAuthenticated:true,currentUserIsSystemAdmin:()=>true});h.data.tournaments=[{id:'t',guests:{g:{name:'First'},h:{name:'Second'}}}];
- let sent=0;h.fetch=()=>{sent++;return gate.promise;};vm.runInContext(topFunction(html,'promoteLegacyTournamentGuestsToProfiles'),h);const work=h.promoteLegacyTournamentGuestsToProfiles().catch(e=>e);await tick();assert.equal(sent,1);change({uid:'B',generation:2});const fresh={id:'placeholder',name:'B'};h.data.players={placeholder:fresh};const busy={current:()=>true};h.legacyGuestPromotionInProgress=busy;
- gate.resolve({ok:false,status:403});const error=await work;assert.equal(error.message,'PLAYER_SECURE_403');assert.equal(sent,1);assert.equal(h.data.players.placeholder,fresh);assert.equal(h.legacyGuestPromotionInProgress,busy);assert.deepEqual(ui,[]);
+test('uncoordinated automatic guest promotion is explicitly deferred without profile/match/tournament writes',async()=>{
+ const {h,ui}=harness();Object.assign(h,{legacyGuestPromotionInProgress:false,cloudAuthenticated:true,currentUserIsSystemAdmin:()=>true});h.data.tournaments=[{id:'t',guests:{g:{name:'First'},h:{name:'Second'}}}];
+ const before=JSON.stringify(h.data);let sent=0;h.fetch=async()=>{sent++;throw Error('must not dispatch');};vm.runInContext(topFunction(html,'promoteLegacyTournamentGuestsToProfiles'),h);assert.equal(await h.promoteLegacyTournamentGuestsToProfiles(),0);assert.equal(sent,0);assert.equal(JSON.stringify(h.data),before);assert.equal(h.legacyGuestPromotionInProgress,false);assert.deepEqual(ui,[]);
 });
+
 test('identity UI sync releases the old busy control without letting its finalizer enable a new operation',()=>{
  const {h,change,nodes}=harness();vm.runInContext(topFunction(html,'syncProfileOperationUI'),h);
  const old=h.playerOperationContext().busy(nodes.migratePlayersBtn);assert.equal(nodes.migratePlayersBtn.disabled,true);change({uid:'B',generation:2});h.syncProfileOperationUI();assert.equal(nodes.migratePlayersBtn.disabled,false);

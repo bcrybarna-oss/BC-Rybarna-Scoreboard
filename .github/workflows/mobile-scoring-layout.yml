@@ -5,6 +5,7 @@ on:
       - 'index.html'
       - 'tests/*mobile-layout-browser.cjs'
       - 'tests/mobile-preview-browser.cjs'
+      - 'tests/tournament-mutations-browser.cjs'
       - 'test/mobile-other-disciplines-preview.html'
       - '.github/workflows/mobile-scoring-layout.yml'
   workflow_dispatch:
@@ -25,3 +26,5 @@ jobs:
           node tests/other-disciplines-mobile-layout-browser.cjs
           node tests/solo14-mobile-layout-browser.cjs
           node tests/mobile-preview-browser.cjs
+      - name: Run guarded tournament mutations on desktop and mobile
+        run: node tests/tournament-mutations-browser.cjs
