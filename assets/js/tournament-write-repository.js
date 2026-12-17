@@ -7,11 +7,13 @@ function create(o){
     if(requestContext?.withEtag)opts.headers['X-Firebase-ETag']='true';
     if(requestContext?.expectedEtag)opts.headers['if-match']=requestContext.expectedEtag;
     if(body!==null) opts.body=JSON.stringify(body);
+    requestContext?.sending?.();
     const r=await o.fetch(o.url('tournaments/'+tournamentId),opts);
     if(!r.ok){
       const response=await r.text().catch(()=> '');
       throw new Error('TOURNAMENT_SECURE_'+r.status+(response?': '+response.slice(0,160):''));
     }
+    await requestContext?.acknowledged?.();
     const value=await r.json();
     if(requestContext&&!requestContext.current())throw Error('TOURNAMENT_SESSION_CHANGED');
     return requestContext?.withEtag?{value,etag:r.headers.get('ETag')}:value;
@@ -28,7 +30,7 @@ function create(o){
       if(!saved.ok)throw Error(saved.status===412?'Souběžná změna turnaje; načti aktuální stav.':'Uložení turnaje selhalo.');
     }};
   }
-  return Object.freeze({write,readHistoricalForWrite});
+  return Object.freeze({write,readHistoricalForWrite,writeEvidenceVersion:2});
 }
 return Object.freeze({create});
 });

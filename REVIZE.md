@@ -1,3 +1,11 @@
+## Dominik – integrace G1A, persistentního UNKNOWN a G2 (v4.51.160)
+Zadavatel: Dominik
+Datum: 17. 12. 2026
+Změny: Integrační kandidát PR113/93f795c + PR114/5e47940 + PR116/a40af06 nad main512511f. Zachován G1A CAS/draft/identity/read revision, samostatná IDB evidence UNKNOWN a ruční uzavření s povinným novým načtením. Malá turnajová cache následuje potvrzenou publikaci i aktuální cílený GET; návrh/porovnání ani render ji nepublikují. Žádné změny sportovních pravidel, MatchCompletion, recovery, Firebase schématu či Rules.
+Testy: Společné cílené Node208 PASS/0 FAIL. Původní čtyři incidentní konzistenční FAIL → PASS a výkonová kontrola3→0 plných serializací i selhaných plných cache zápisů;47,07MB archiv,935ms baseline→609ms integrační kandidát, nejdelší longtask400→63ms,0 page errors (jedno izolované Chrome měření). Browser1440/390: deset G1A/UNKNOWN/403/412/storage scénářů PASS, skutečný IDB restart, dvojí rezervace a lokální CAS uzavření PASS. Kompletní CI dle zadání nespouštěna; GitHub povinné kontroly musí být provedeny před případným merge. Release/diff PASS.
+Nasazení: Samostatný Draft integrační PR; původní PR113/114/115/116 neměněny. Bez merge do main, deploymentu a produkčních Firebase operací.
+Omezení: Staré klienty tento klientský CAS nezablokuje; nutný schválený cutover/ochrana writerů. Pending turnajová IDB vyžaduje kompatibilní rollback, žádný automatický replay/odblokování. Plošné archivy/cache mimo ruční výsledek zůstávají. Fyzický Safari a skutečná produkční Auth/Rules nejsou zde ověřeny.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026
