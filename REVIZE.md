@@ -1,3 +1,11 @@
+## Dominik – Tournament Write Gateway fáze1 (izolovaná příprava, bez vydání)
+Zadavatel: Dominik
+Datum: 17. 12. 2026
+Změny: Test-only Node22/HTTP Functions v2 balíček pro aktualizaci existujícího turnaje, serverové ověření Firebase ID tokenu a delegace původní autorizace do RTDB Rules pod stejnou identitou. Povinný ETag/If-Match, nedestruktivní merge a zákaz změny vlastníka/ACL; bez create/delete/klientských změn.
+Testy:24 cílených mock testů PASS/0 FAIL na Node22 i26, včetně souběžného konfliktu, odebraného oprávnění, HTTP/JSON/network a lost-ACK/UNKNOWN bez replay. Oficiální zakázaný Functions binding načten bez Auth/RTDB volání. Žádné živé Auth/Rules ověření ani kompletní CI.
+Nasazení: Žádné; main512511f a klientská v4.51.159 zachovány. Balíček není registrovaný do root deployment konfigurace, produkční projekt nepovoluje; PR113/114 neměněny.
+Omezení: Nejde o hotovou legacy-client ochranu; při zákazu přímých uživatelských zápisů by byl zamítnut i token-forwarding transport. Gateway-only oprávnění, aktuální Rules/živé izolované Auth testy, IAM, klientská integrace a povolení deploymentu jsou samostatné kroky. Strukturální změny a ACL editace nejsou v první fázi podporovány. Budoucí cloudový provoz vyžaduje Blaze/billing, nyní nevznikly cloudové prostředky.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026
