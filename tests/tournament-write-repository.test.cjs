@@ -1,6 +1,11 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {topFunction}=require('./helpers/source-functions.cjs'),source=fs.readFileSync('index.html','utf8'),baseline=require('./fixtures/tournament-write-main-e30f806.json'),copy=x=>JSON.parse(JSON.stringify(x));
+test('HTTP ACK hook finishes before JSON without delaying the acknowledgement evidence itself',async()=>{
+ let release;const gate=new Promise(r=>release=r),events=[];
+ const writer=require('../assets/js/tournament-write-repository.js').create({authorize:async()=>true,url:()=>'/synthetic',fetch:async()=>({ok:true,json:async()=>{events.push('json');return {};}})});
+ const pending=writer.write('t','PUT',{}, {current:()=>true,acknowledged:()=>{events.push('ack');return gate;}});await new Promise(setImmediate);assert.deepEqual(events,['ack']);release();await pending;assert.deepEqual(events,['ack','json']);
+});
 function harness(old=false,mode='ok'){
  const calls=[],events=[];let valid=true,token='before',remote=null,written=null;
  const c={window:{},SERIES_AUTHORITY_ENABLED:mode==='blocked',Date:class extends Date{constructor(){super('2026-12-09T12:00:00Z');}},
@@ -34,6 +39,6 @@ test('one production writer, thin adapters and identical historical domain orche
  assert.doesNotMatch(topFunction(source,'secureTournamentRequest'),/fetch\(|ensureCloudToken|JSON.stringify/);assert.doesNotMatch(topFunction(source,'historicalPersist'),/fetch\(/);
  const original=baseline.functions.historicalPersist;const a=original.indexOf("    const url=cloudUrl("),b=original.indexOf('    // Retry after'),c=original.indexOf('    const saved=await fetch(url,'),d=original.indexOf('    const verified=await secureTournamentRequest');const expected=original.slice(0,a)+"    const prepared=await secureTournamentWriter.readHistoricalForWrite(next.id),remote=prepared.value;\n"+original.slice(b,c)+"    await prepared.write(next);\n"+original.slice(d);assert.equal(topFunction(require('./helpers/tournament-mutation-source.cjs').restore(source),'historicalPersist'),expected);
  assert.match(topFunction(source,'historicalPersist'),/HISTORICAL_G1A_BLOCKED/);
- const fn=topFunction(fs.readFileSync('assets/js/tournament-write-repository.js','utf8'),'write').replace('async function write(','async function secureTournamentRequest(').replaceAll('o.authorize(requestContext)','ensureCloudToken(requestContext)').replaceAll("o.fetch(o.url('tournaments/'+tournamentId),opts)","fetch(cloudUrl('tournaments/'+tournamentId),opts)").replace('    requestContext?.sending?.();\n','').replace('    requestContext?.acknowledged?.();\n','');assert.equal(fn,baseline.functions.secureTournamentRequest.replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",''));
+ const fn=topFunction(fs.readFileSync('assets/js/tournament-write-repository.js','utf8'),'write').replace('async function write(','async function secureTournamentRequest(').replaceAll('o.authorize(requestContext)','ensureCloudToken(requestContext)').replaceAll("o.fetch(o.url('tournaments/'+tournamentId),opts)","fetch(cloudUrl('tournaments/'+tournamentId),opts)").replace('    requestContext?.sending?.();\n','').replace('    await requestContext?.acknowledged?.();\n','');assert.equal(fn,baseline.functions.secureTournamentRequest.replace("    if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);\n",''));
  assert.doesNotMatch(fs.readFileSync('assets/js/tournament-write-repository.js','utf8'),/localStorage|document\.|setInterval|setTimeout|data\.tournaments|historicalRemember|historicalFingerprint/);
 });

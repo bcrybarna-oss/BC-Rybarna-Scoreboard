@@ -5,6 +5,7 @@ function installMutations(context,source){
  if(start<0||context.__tournamentMutationsInstalled)return;
  context.window=context.window||{};
  context.window.TournamentSeriesRepository=require('../../assets/js/tournament-series-repository.js');
+ require('./tournament-persistence.cjs').install(context);
  vm.runInContext(source.slice(start,source.indexOf('  const tournamentReads=',start)),context);
  context.__tournamentMutationsInstalled=true;
 }
