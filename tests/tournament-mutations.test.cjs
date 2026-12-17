@@ -30,7 +30,7 @@ function harness(storage){
  const persistence=require('./helpers/tournament-persistence.cjs').install(c,storage);
  vm.createContext(c);
  const start=source.indexOf('  const secureTournamentReader='),end=source.indexOf('  async function loadSecureTournament(',start);
- vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament')+'\n'+topFunction(source,'window.poolTournamentCalendarSnapshot')+'\n'+topFunction(source,'window.registerForTournament'),c);
+ vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'loadSecureTournament')+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament')+'\n'+topFunction(source,'window.poolTournamentCalendarSnapshot')+'\n'+topFunction(source,'window.registerForTournament'),c);
  return {c,calls,toasts,disk,persistence,ready:()=>vm.runInContext('tournamentMutationReady',c),get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
 }
 test('draft edits remain separate, CAS preserves all unknown fields and cache follows ACK',async()=>{
@@ -207,4 +207,41 @@ test('known ACK closes durability before delayed JSON; no credentials enter the 
  const h=harness(),draft=h.draft(),gate=h.hold('write-json');draft.value=1;h.c.cloudIdToken='SECRET_ID_TOKEN';h.c.cloudRefreshToken='SECRET_REFRESH_TOKEN';const pending=h.write(draft);await new Promise(r=>setImmediate(r));
  assert.equal(h.persistence.rows.size,0,'ACK closes before response JSON');assert.equal(h.state().jobs,1);gate.resolve();await pending;
  const unknown=harness(),proposal=unknown.draft();unknown.mode='network';unknown.c.cloudIdToken='SECRET_ID_TOKEN';unknown.c.cloudRefreshToken='SECRET_REFRESH_TOKEN';await assert.rejects(unknown.write(proposal));assert.doesNotMatch(JSON.stringify([...unknown.persistence.rows.values()]),/SECRET_ID_TOKEN|SECRET_REFRESH_TOKEN|cloudIdToken|cloudRefreshToken/);
+});
+async function unknownReview(storage){
+ const h=harness(storage);await h.ready();vm.runInContext('renderTournamentUnknown=()=>{}',h.c);
+ if(!h.persistence.rows.size){const draft=h.draft();draft.value=42;h.mode='network';await assert.rejects(h.write(draft));h.mode='';}
+ await h.c.window.openTournamentUnknown('t');h.review=()=>vm.runInContext('tournamentUnknownReview',h.c);return h;
+}
+test('UNKNOWN review reload, difference and export never confirm or unlock the operation',async()=>{
+ const h=await unknownReview(),r=h.review();await h.c.compareTournamentUnknown(r);assert.equal(r.comparison.value.value,0);assert.ok(h.c.tournamentUnknownDiff(r.receipt.draft,r.comparison.value).some(d=>d.path.includes('value')));
+ assert.equal(h.c.tournamentUnknownDiff({missing:null},{}).length,1);assert.equal(h.c.tournamentMutationBusy('t'),true);assert.equal(h.persistence.rows.size,1);
+ let exported;h.c.Blob=class{constructor(parts){exported=JSON.parse(parts[0]);}};h.c.URL={createObjectURL:()=>'/synthetic',revokeObjectURL(){}};h.c.setTimeout=()=>{};h.c.document={createElement:()=>({click(){},remove(){}}),body:{appendChild(){}}};h.c.window.exportTournamentMutationDraft('t');
+ assert.equal(exported.operation.operationId,r.receipt.operationId);assert.equal(exported.comparison.value.value,0);assert.equal(exported.tournament.value,42);assert.equal(h.c.tournamentMutationBusy('t'),true);
+ const reload=await unknownReview(h.persistence);assert.equal(reload.review().receipt.operationId,r.receipt.operationId);assert.equal(reload.calls.length,0);
+ const match=await unknownReview();match.change(t=>Object.assign(t,match.review().receipt.draft));await match.c.compareTournamentUnknown(match.review());assert.equal(match.c.tournamentUnknownDiff(match.review().receipt.draft,match.review().comparison.value).length,0);assert.equal(match.persistence.rows.get('t').state,'UNRESOLVED');assert.equal(match.c.tournamentMutationBusy('t'),true,'GET match is never operation proof');
+});
+test('explicit resolution keeps a persistent fresh-load gate and never replays the proposal',async()=>{
+ const h=await unknownReview(),r=h.review(),putCount=h.calls.filter(c=>c.method==='PUT').length;await h.c.compareTournamentUnknown(r);await h.c.resolveTournamentUnknown(r,false);assert.equal(h.persistence.rows.get('t').state,'UNRESOLVED');
+ await h.c.resolveTournamentUnknown(r,true);assert.equal(h.persistence.rows.get('t').state,'RELOAD_REQUIRED');assert.equal(h.c.tournamentMutationBusy('t'),true);await assert.rejects(h.write({id:'t'}),/BUSY/);
+ const reloaded=harness(h.persistence);await reloaded.ready();assert.equal(reloaded.c.tournamentMutationBusy('t'),true);await reloaded.c.loadSecureTournament('t');assert.equal(h.persistence.rows.size,0);assert.equal(reloaded.c.tournamentMutationBusy('t'),false);assert.equal(reloaded.calls.every(c=>c.method==='GET'),true);
+ assert.equal(h.calls.filter(c=>c.method==='PUT').length,putCount);assert.equal(reloaded.c.data.tournaments[0].value,0,'fresh server state, never replay42');
+});
+test('two cards can resolve an operation only once; IDB/permission/state conflicts remain blocked',async()=>{
+ const a=await unknownReview(),b=await unknownReview(a.persistence);await a.c.compareTournamentUnknown(a.review());await b.c.compareTournamentUnknown(b.review());await Promise.all([a.c.resolveTournamentUnknown(a.review(),true),b.c.resolveTournamentUnknown(b.review(),true)]);
+ assert.equal(a.persistence.rows.get('t').state,'RELOAD_REQUIRED');assert.equal([a.review(),b.review()].filter(r=>r.receipt.state==='RELOAD_REQUIRED').length,1);
+ for(const fault of ['resolve','permission','source','record']){const h=await unknownReview(),r=h.review();await h.c.compareTournamentUnknown(r);if(fault==='resolve')h.persistence.fault='resolve';if(fault==='permission')h.c.canManageTournament=()=>false;if(fault==='source')h.change(t=>t.value=7);if(fault==='record')h.persistence.rows.get('t').operationId='different';await h.c.resolveTournamentUnknown(r,true);assert.equal(h.c.tournamentMutationBusy('t'),true);assert.equal(h.persistence.rows.get('t').state,'UNRESOLVED');assert.equal(r.comparison,null);}
+});
+test('review A→B→A and delayed authorization cannot close or expose the old operation',async()=>{
+ const h=await unknownReview(),r=h.review();await h.c.compareTournamentUnknown(r);const gate=h.hold('GET'),pending=h.c.resolveTournamentUnknown(r,true);await new Promise(r=>setImmediate(r));h.c.uid='B';h.c.generation++;h.c.uid='A';h.c.generation++;gate.resolve();await pending;
+ assert.equal(h.persistence.rows.get('t').state,'UNRESOLVED');h.c.document={getElementById:()=>({classList:{remove(){}}})};h.c.syncTournamentUnknownIdentity();assert.equal(h.review(),null);assert.equal(h.c.tournamentUnknownCurrent(r),false);
+});
+test('late ACK after manual close cannot delete the refresh gate or publish an old draft',async()=>{
+ const h=harness(),draft=h.draft(),gate=h.hold('PUT');draft.value=9;const write=h.write(draft).catch(e=>e);await new Promise(r=>setImmediate(r));
+ const other=await unknownReview(h.persistence),r=other.review();await other.c.compareTournamentUnknown(r);await other.c.resolveTournamentUnknown(r,true);assert.equal(h.persistence.rows.get('t').state,'RELOAD_REQUIRED');gate.resolve();const error=await write;
+ assert.match(error.message,/SUPERSEDED/);assert.equal(h.c.data.tournaments[0].value,0);assert.equal(h.disk.length,0);assert.equal(h.persistence.rows.get('t').state,'RELOAD_REQUIRED');
+});
+test('old GET cannot satisfy reload gate; a failed refresh keeps the gate and CAS intact',async()=>{
+ const h=await unknownReview(),r=h.review();await h.c.compareTournamentUnknown(r);let release;const original=h.c.fetch;h.c.fetch=async(...args)=>{if((args[1]?.method||'GET')==='GET')await new Promise(resolve=>{release=resolve;});return original(...args);};const old=h.c.loadSecureTournament('t').catch(e=>e);await new Promise(r=>setImmediate(r));h.c.fetch=original;
+ await h.c.resolveTournamentUnknown(r,true);release();assert.match((await old).message,/SESSION|SUPERSEDED/);assert.equal(h.persistence.rows.get('t').state,'RELOAD_REQUIRED');h.persistence.fault='refresh';await assert.rejects(h.c.loadSecureTournament('t'));assert.equal(h.c.tournamentMutationBusy('t'),true);
 });

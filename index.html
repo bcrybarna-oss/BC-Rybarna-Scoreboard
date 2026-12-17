@@ -8297,7 +8297,9 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   function tournamentMutationBusy(id){return tournamentPersistentPending.has(id)||[...tournamentMutationJobs.values()].some(job=>job.tournamentId===id);}
   function tournamentMutationEntry(id){
     const who=secureSeriesIdentity();if(!who.authenticated||!who.uid)return null;
-    const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(entry)return entry;
+    const pending=tournamentPersistentPending.get(id);
+    if(pending?.state==='RELOAD_REQUIRED'&&pending.owner.uid===who.uid&&pending.owner.profileId===(who.profileId||''))return {state:'RELOAD_REQUIRED',method:pending.method,draft:pending.draft};
+    const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(entry&&(!pending||pending.owner.uid!==who.uid||pending.owner.profileId!==(who.profileId||'')||entry.receipt?.operationId===pending.operationId))return entry;
     const r=tournamentPersistentPending.get(id);
     return r&&r.owner.uid===who.uid&&r.owner.profileId===(who.profileId||'')?{state:'UNKNOWN',method:r.method,draft:r.draft,error:'TOURNAMENT_WRITE_UNKNOWN'}:null;
   }
@@ -8323,21 +8325,78 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return tournamentSameModel(copy,expected);
   }
   function tournamentMutationNoticeHtml(id){
-    const entry=tournamentMutationEntry(id),exportAction=entry?'<br><button class="btn" onclick="exportTournamentMutationDraft('+esc(JSON.stringify(id))+')">EXPORT NÁVRHU</button>':'';
+    const entry=tournamentMutationEntry(id),exportAction=entry?'<br><button class="btn" onclick="exportTournamentMutationDraft('+esc(JSON.stringify(id))+')">EXPORT NÁVRHU</button>'+(tournamentPersistentPending.has(id)?'<button class="btn" onclick="openTournamentUnknown('+esc(JSON.stringify(id))+')">NEJASNÁ OPERACE</button>':''):'';
     if(!tournamentPersistenceReady||tournamentPersistenceFailed)return '<div class="subpanel" role="status">'+(tournamentPersistenceFailed?'Trvalá ochrana turnajových zápisů není dostupná. Zápisy nelze odeslat.':'Načítám trvalou evidenci turnajových zápisů…')+exportAction+'</div>';
     if(!entry)return tournamentPersistentPending.has(id)?'<div class="subpanel" role="status">Turnaj má nevyřešenou místní operaci. Další zápis je zablokovaný.</div>':'';
-    const message=entry.state==='COMMITTED'?'Server zápis potvrdil, ale místní následné ověření nebylo dokončeno. Načti aktuální turnaj; zápis neopakuj.':entry.state==='UNKNOWN'?'Výsledek zápisu není známý. Další zápisy jsou zablokované; reload již odeslaný zápis neruší.':'Uložení návrhu nebylo potvrzeno. Před novým pokusem načti a zkontroluj cloudový stav.';
+    const message=entry.state==='RELOAD_REQUIRED'?'Místní UNKNOWN byl ručně uzavřen, původní PUT tím nebyl odvolán ani potvrzen. Před další změnou použij OBNOVIT TURNAJ.':entry.state==='COMMITTED'?'Server zápis potvrdil, ale místní následné ověření nebylo dokončeno. Načti aktuální turnaj; zápis neopakuj.':entry.state==='UNKNOWN'?'Výsledek zápisu není známý. Další zápisy jsou zablokované; reload již odeslaný zápis neruší.':'Uložení návrhu nebylo potvrzeno. Před novým pokusem načti a zkontroluj cloudový stav.';
     return '<div class="subpanel" role="status">'+message+(tournamentPersistentPending.has(id)?' Trvalá evidence zůstává zachovaná i po obnovení stránky.':' Návrh je zachován pouze v otevřené stránce.')+exportAction+'</div>';
   }
   window.exportTournamentMutationDraft=function(id){
     const entry=tournamentMutationEntry(id);if(!entry)return;
     try{
-      const blob=new Blob([JSON.stringify({version:1,kind:'tournament-proposal',method:entry.method,state:entry.state,error:entry.error,tournament:entry.draft},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+      const candidate=tournamentPersistentPending.get(id),who=secureSeriesIdentity(),r=candidate&&candidate.owner.uid===who.uid&&candidate.owner.profileId===(who.profileId||'')?candidate:null,review=tournamentUnknownReview;
+      const operation=r?{operationId:r.operationId,tournamentId:r.tournamentId,owner:{uid:r.owner.uid,profileId:r.owner.profileId},method:r.method,state:r.state,createdAt:r.createdAt,expectedEtag:r.expectedEtag,manuallyClosedAt:r.manuallyClosedAt}:undefined;
+      const comparison=review&&tournamentUnknownCurrent(review)&&review.receipt.operationId===r?.operationId&&review.comparison?{etag:review.comparison.etag,value:review.comparison.value}:undefined;
+      const blob=new Blob([JSON.stringify({version:1,kind:'tournament-proposal',method:entry.method,state:entry.state,error:entry.error,tournament:entry.draft,operation,comparison},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
       link.href=url;link.download='Poolcitadlo-tournament-proposal.json';document.body.appendChild(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
       toast('Export návrhu byl vyžádán. Ověř skutečné uložení a čitelnost souboru; návrh zůstává v této stránce.');
     }catch(e){toast('Export se nezdařil. Návrh není potvrzeně uložený; stránku nezavírej.');}
   };
+  let tournamentUnknownReview=null;
+  function tournamentUnknownCurrent(review){
+    return tournamentUnknownReview===review&&review.scope===JSON.stringify(secureSeriesIdentity())&&tournamentPersistentPending.get(review.receipt.tournamentId)?.operationId===review.receipt.operationId&&!!tournamentMutationEntry(review.receipt.tournamentId);
+  }
+  function tournamentUnknownDiff(proposal,server,path='$'){
+    if(Object.is(proposal,server))return [];
+    if(proposal&&server&&typeof proposal==='object'&&typeof server==='object'&&Array.isArray(proposal)===Array.isArray(server))return [...new Set([...Object.keys(proposal),...Object.keys(server)])].flatMap(k=>tournamentUnknownDiff(proposal[k],server[k],path+'['+JSON.stringify(k)+']'));
+    return [{path,proposal:proposal===undefined?'(chybí)':JSON.stringify(proposal),server:server===undefined?'(chybí)':JSON.stringify(server)}];
+  }
+  function renderTournamentUnknown(review){
+    if(!tournamentUnknownCurrent(review))return;
+    let modal=document.getElementById('tournamentUnknownModal');
+    if(!modal){modal=document.createElement('div');modal.id='tournamentUnknownModal';modal.className='modal';document.body.appendChild(modal);}
+    const r=review.receipt,diff=review.comparison?tournamentUnknownDiff(r.method==='DELETE'?null:r.draft,review.comparison.value):null;
+    modal.innerHTML='<div class="modal-card" style="max-width:780px;max-height:85dvh;overflow:auto;overflow-wrap:anywhere"><h2>Nejasná operace turnaje</h2><p>'+esc(r.draft.name||r.tournamentId)+'<br>'+esc(r.operationId)+' • '+esc(r.method)+' • '+esc(r.createdAt)+'</p><p>Shoda dat sama o sobě nedokazuje úspěch původního PUT. Porovnání nic neodblokuje. Původní požadavek mohl uspět a ruční uzavření jej neodvolává.</p>'+(diff===null?'':diff.length?diff.slice(0,100).map(d=>'<div class="subpanel"><strong>'+esc(d.path)+'</strong><pre style="white-space:pre-wrap">Návrh: '+esc(d.proposal)+'\nServer: '+esc(d.server)+'</pre></div>').join('')+(diff.length>100?'<p>Další rozdíly jsou v exportu úplných dat.</p>':''):'<p>Data se nyní shodují. Nejde o potvrzení konkrétní operace.</p>')+'<p role="status">'+esc(review.message||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="tournamentUnknownCompare">POROVNAT SE SERVEREM</button><button class="btn" id="tournamentUnknownExport">EXPORT NÁVRHU A OPERACE</button></div><label style="display:block;margin:12px 0"><input type="checkbox" id="tournamentUnknownConsent"> Vědomě uzavírám pouze místní UNKNOWN. Původní zápis může být provedený; návrh se neopakuje.</label><button class="btn danger" id="tournamentUnknownResolve" '+(!review.comparison||r.state!=='UNRESOLVED'?'disabled':'')+'>RUČNĚ UZAVŘÍT UNKNOWN</button><button class="btn" id="tournamentUnknownClose">ZAVŘÍT</button></div>';
+    modal.classList.add('show');
+    document.getElementById('tournamentUnknownCompare').onclick=()=>compareTournamentUnknown(review);
+    document.getElementById('tournamentUnknownExport').onclick=()=>window.exportTournamentMutationDraft(r.tournamentId);
+    document.getElementById('tournamentUnknownResolve').onclick=()=>resolveTournamentUnknown(review,document.getElementById('tournamentUnknownConsent').checked);
+    document.getElementById('tournamentUnknownResolve').disabled=true;
+    document.getElementById('tournamentUnknownConsent').onchange=e=>{document.getElementById('tournamentUnknownResolve').disabled=!(e.target.checked&&review.comparison&&r.state==='UNRESOLVED'&&canManageTournament(review.comparison.value));};
+    document.getElementById('tournamentUnknownClose').onclick=()=>{modal.classList.remove('show');if(tournamentUnknownReview===review)tournamentUnknownReview=null;};
+  }
+  window.openTournamentUnknown=async function(id){
+    const scope=JSON.stringify(secureSeriesIdentity());if(!tournamentMutationEntry(id))return;
+    try{
+      const r=(await tournamentMutationPersistence.pending()).find(r=>r.tournamentId===id);
+      if(scope!==JSON.stringify(secureSeriesIdentity())||!r||r.owner.uid!==secureSeriesIdentity().uid||r.owner.profileId!==(secureSeriesIdentity().profileId||''))return;
+      if(tournamentPersistentPending.get(id)?.state!==r.state)advanceTournamentWriteRevision(id);
+      tournamentPersistentPending.set(id,r);tournamentUnknownReview={scope,receipt:r,comparison:null,message:r.state==='RELOAD_REQUIRED'?'Ručně uzavřeno. Před další mutací obnov uložený turnaj.':''};renderTournamentUnknown(tournamentUnknownReview);
+    }catch(e){if(scope===JSON.stringify(secureSeriesIdentity()))toast('Trvalou operaci nelze bezpečně načíst; zápisy zůstávají blokované.');}
+  };
+  function syncTournamentUnknownIdentity(){
+    if(tournamentUnknownReview&&!tournamentUnknownCurrent(tournamentUnknownReview)){tournamentUnknownReview=null;document.getElementById('tournamentUnknownModal')?.classList.remove('show');}
+  }
+  async function compareTournamentUnknown(review){
+    if(!tournamentUnknownCurrent(review)||review.busy)return;review.busy=true;
+    try{const compared=await secureTournamentReader.readById(review.receipt.tournamentId,null,{current:()=>tournamentUnknownCurrent(review),withEtag:true});if(!tournamentUnknownCurrent(review))return;review.comparison={value:compared.value,etag:compared.etag};review.message=canManageTournament(compared.value)?'Pouze porovnání; žádný zápis ani odblokování.':'Aktuální oprávnění správce nelze doložit. Ruční uzavření zůstává blokované.';}
+    catch(e){if(tournamentUnknownCurrent(review)){review.comparison=null;review.message='Porovnání selhalo. Operace zůstává blokovaná.';}}
+    finally{review.busy=false;renderTournamentUnknown(review);}
+  }
+  async function resolveTournamentUnknown(review,confirmed){
+    if(!tournamentUnknownCurrent(review)||review.busy||!review.comparison||!confirmed)return;review.busy=true;
+    try{
+      const current=()=>tournamentUnknownCurrent(review),id=review.receipt.tournamentId;
+      if([...tournamentMutationJobs.values()].some(j=>j.tournamentId===id&&j.state!=='UNKNOWN'&&!j.unresolved))throw Error('TOURNAMENT_MUTATION_BUSY');
+      const fresh=await secureTournamentReader.readById(id,null,{current,withEtag:true});
+      if(!current()||!canManageTournament(fresh.value)||!fresh.etag)throw Error('TOURNAMENT_PERMISSION');
+      if(fresh.etag!==review.comparison.etag||!tournamentSameModel(fresh.value,review.comparison.value))throw Error('TOURNAMENT_COMPARISON_CHANGED');
+      const closed=await tournamentMutationPersistence.resolve(review.receipt,current);
+      if(!current())return;tournamentPersistentPending.set(id,closed);advanceTournamentWriteRevision(id);review.receipt=closed;review.message='Místní UNKNOWN byl ručně uzavřen. Původní PUT není potvrzený ani odvolaný. Použij OBNOVIT TURNAJ; do té doby zůstávají zápisy blokované.';
+    }catch(e){if(tournamentUnknownCurrent(review)){review.comparison=null;review.message='Uzavření nebylo dokončeno: změna operace, oprávnění nebo úložiště. Blokace zůstává; znovu načti informace o operaci.';}}
+    finally{review.busy=false;renderTournamentUnknown(review);}
+  }
   async function commitTournamentMutation(t,context=null,method='PUT',stamp=true){
     const scope=JSON.stringify(secureSeriesIdentity()),key=tournamentOwnerKey(t.id),base=tournamentDraftBases.get(t);
     if(!tournamentDraftCurrent(t)||context&&!context.current())throw Error('TOURNAMENT_SESSION_CHANGED');
@@ -8347,7 +8406,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const current=()=>scope===JSON.stringify(secureSeriesIdentity())&&(job.acknowledged||!context||context.current());
     const closeReceipt=async()=>{
       try{await tournamentMutationPersistence.finish(job.receipt);if(tournamentPersistentPending.get(t.id)?.operationId===job.receipt.operationId)tournamentPersistentPending.delete(t.id);}
-      catch(e){job.unresolved=true;tournamentPersistentPending.set(t.id,job.receipt);tournamentMutationDrafts.set(key,job);if(current())try{toast('Zápis má neuzavřenou trvalou evidenci. Další změny turnaje jsou blokované; nic neopakuj.');}catch(e){}}
+      catch(e){job.unresolved=true;if(e.message==='TOURNAMENT_DURABLE_PENDING')job.suppressPublication=true;let actual;try{actual=(await tournamentMutationPersistence.pending()).find(r=>r.tournamentId===t.id);}catch(e){}tournamentPersistentPending.set(t.id,actual||job.receipt);tournamentMutationDrafts.set(key,job);if(current())try{toast('Zápis má neuzavřenou trvalou evidenci. Další změny turnaje jsou blokované; nic neopakuj.');}catch(e){}}
     };
     tournamentMutationJobs.set(key,job);
     const request={current:()=>current()&&tournamentMutationJobs.get(key)===job,mutation:job,expectedEtag:context?.expectedEtag,
@@ -8380,6 +8439,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       try{await secureTournamentRequest(t.id,method,method==='DELETE'?null:copy,request);}
       catch(error){if(!job.acknowledged)throw error;}
       if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+      if(job.suppressPublication)throw Error('TOURNAMENT_PUBLICATION_SUPERSEDED');
       if(context?.deferPublication){tournamentMutationDrafts.set(key,job);return copy;}
       const index=(data.tournaments||[]).findIndex(x=>x.id===t.id);
       if(method==='DELETE'){if(index>=0)data.tournaments.splice(index,1);}
@@ -8425,13 +8485,25 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return job.promise;
   }
   async function loadSecureTournament(tid){
+    const reloadRequired=tournamentPersistentPending.get(tid)?.state==='RELOAD_REQUIRED';
     const result=await readSecureTournament(tid);
     const t=result.value;if(!result.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+    const closed=tournamentPersistentPending.get(tid);
+    if(closed?.state==='RELOAD_REQUIRED'){
+      if(!reloadRequired)throw Error('TOURNAMENT_READ_SUPERSEDED');
+      const who=secureSeriesIdentity();
+      if(!who.authenticated||closed.owner.uid!==who.uid||closed.owner.profileId!==(who.profileId||'')||!canManageTournament(t))throw Error('TOURNAMENT_PERMISSION');
+      await tournamentMutationPersistence.refreshed(closed,result.current);
+      if(!result.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+      if(tournamentPersistentPending.get(tid)?.operationId===closed.operationId)tournamentPersistentPending.delete(tid);
+      for(const [key,job] of tournamentMutationJobs)if(job.receipt?.operationId===closed.operationId&&(job.state==='UNKNOWN'||job.unresolved))tournamentMutationJobs.delete(key);
+      const key=tournamentOwnerKey(tid);if(tournamentMutationDrafts.get(key)?.receipt?.operationId===closed.operationId)tournamentMutationDrafts.delete(key);
+    }
     if(tournamentMutationBusy(tid))throw Error('TOURNAMENT_MUTATION_BUSY');
     if(!t.managerUids||typeof t.managerUids!=='object'||Array.isArray(t.managerUids))t.managerUids={};
     const i=data.tournaments.findIndex(x=>x.id===tid);
     if(i<0)data.tournaments.push(t);else data.tournaments[i]=t;
-    tournamentCloudModels.add(t);return t;
+    tournamentCloudModels.add(t);if(closed?.state==='RELOAD_REQUIRED')advanceTournamentWriteRevision(tid);return t;
   }
   async function refreshTournamentScreenData(){
     const screen=document.querySelector('.screen.active')?.id||'';
@@ -9549,6 +9621,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   }
 
   function refreshAccountUI(){
+    syncTournamentUnknownIdentity();
     window.syncNotificationIdentity?.();
     syncProfileOperationUI();
     syncMatchWriteUI();

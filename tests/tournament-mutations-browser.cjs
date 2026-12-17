@@ -46,6 +46,19 @@ const html=source.replace(/(<script>\s*\(\(\) => \{)([\s\S]*?)(\}\)\(\);\s*<\/sc
   await p.reload();await p.waitForFunction(()=>window.mutationProbe);await p.locator('#cloudOfflineBtn').click();await p.evaluate(()=>mutationProbe.setup());assert.deepEqual(await p.evaluate(()=>mutationProbe.pending()),{busy:true,own:true});
   await p.evaluate(()=>mutationProbe.setup('B'));assert.deepEqual(await p.evaluate(()=>mutationProbe.pending()),{busy:true,own:false});await p.evaluate(()=>mutationProbe.setup('A'));assert.deepEqual(await p.evaluate(()=>mutationProbe.pending()),{busy:true,own:true});
   await p.evaluate(id=>mutationProbe.score(id),setup.last);await p.evaluate(()=>mutationProbe.save());assert.equal(calls.filter(c=>c.method==='PUT'&&c.path.startsWith('/tournaments/')).length,count,'reload/A-B-A does not replay UNKNOWN');
+  await p.evaluate(async()=>{document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show'));await openTournamentUnknown('t');});
+  assert.equal(await p.locator('#tournamentUnknownModal').isVisible(),true);assert.equal(await p.locator('#tournamentUnknownResolve').isDisabled(),true);
+  await p.locator('#tournamentUnknownCompare').click();await p.waitForFunction(()=>document.querySelector('#tournamentUnknownModal').textContent.includes('Pouze porovnání;'));assert.equal((await p.evaluate(()=>mutationProbe.durable()))[0].state,'UNRESOLVED');
+  const exportedReport=p.waitForEvent('download');await p.locator('#tournamentUnknownExport').click();const reportDownload=await exportedReport,report=JSON.parse(fs.readFileSync(await reportDownload.path(),'utf8'));assert.ok(report.operation.operationId);assert.deepEqual(report.comparison.value,server);assert.ok(report.tournament.groups);
+  if(width===1440){
+   await p.evaluate(()=>{const put=IDBObjectStore.prototype.put;window.restoreResolutionPut=()=>IDBObjectStore.prototype.put=put;IDBObjectStore.prototype.put=function(value,...args){if(this.name==='operations'&&value.state==='RELOAD_REQUIRED')throw new DOMException('synthetic denied','SecurityError');return put.call(this,value,...args);};});
+   await p.locator('#tournamentUnknownConsent').check();await p.locator('#tournamentUnknownResolve').click();await p.waitForFunction(()=>document.querySelector('#tournamentUnknownModal').textContent.includes('Uzavření nebylo dokončeno'));assert.equal((await p.evaluate(()=>mutationProbe.durable()))[0].state,'UNRESOLVED');await p.evaluate(()=>restoreResolutionPut());
+   await p.locator('#tournamentUnknownCompare').click();await p.waitForFunction(()=>document.querySelector('#tournamentUnknownModal').textContent.includes('Pouze porovnání;'));
+  }
+  await p.locator('#tournamentUnknownConsent').check();await p.locator('#tournamentUnknownResolve').click();await p.waitForFunction(()=>document.querySelector('#tournamentUnknownModal').textContent.includes('Místní UNKNOWN byl ručně uzavřen.'));
+  assert.equal((await p.evaluate(()=>mutationProbe.durable()))[0].state,'RELOAD_REQUIRED');assert.equal((await p.evaluate(()=>mutationProbe.pending())).busy,true);
+  await p.reload();await p.waitForFunction(()=>window.mutationProbe);await p.locator('#cloudOfflineBtn').click();await p.evaluate(()=>mutationProbe.setup());assert.equal((await p.evaluate(()=>mutationProbe.pending())).busy,true);
+  await p.evaluate(()=>refreshTournamentFromCloud('t'));assert.equal((await p.evaluate(()=>mutationProbe.durable())).length,0);assert.equal((await p.evaluate(()=>mutationProbe.pending())).busy,false);assert.equal(calls.filter(c=>c.method==='PUT'&&c.path.startsWith('/tournaments/')).length,count,'resolution and required fresh read never PUT');
  }
  assert.deepEqual(errors,[]);console.log(JSON.stringify({width,mode,result:'PASS',tournamentPUTs:count,scope:'all Firebase/Auth simulated, no external connection'}));await context.close();
 }
@@ -64,7 +77,9 @@ for(const restart of [false,true]){
     const rows=await a.pending();return {wins:results.filter(x=>x.status==='fulfilled').length,count:rows.length,secretStored:JSON.stringify(rows).includes('DO_NOT_STORE')};
    }
    const rows=await a.pending();let wrongBlocked=false;try{await b.finish({...rows[0],operationId:'wrong'});}catch(e){wrongBlocked=true;}
-   const preserved=(await a.pending())[0];await a.finish(rows[0]);return {count:rows.length,wrongBlocked,unknown:preserved.draft.unknown.keep,closed:(await a.pending()).length===0};
+   const preserved=(await a.pending())[0];const resolves=await Promise.allSettled([a.resolve(rows[0],()=>true),b.resolve(rows[0],()=>true)]);if(resolves.filter(x=>x.status==='fulfilled').length!==1)throw Error('Two resolution winners');
+   const marker=(await a.pending())[0];if(marker.state!=='RELOAD_REQUIRED')throw Error('Missing reload gate');let lateAckBlocked=false;try{await a.finish(rows[0]);}catch(e){lateAckBlocked=true;}if(!lateAckBlocked)throw Error('Late ACK bypassed reload gate');
+   await a.refreshed(marker,()=>true);return {count:rows.length,wrongBlocked,unknown:preserved.draft.unknown.keep,closed:(await a.pending()).length===0};
   },restart);
   assert.deepEqual(result,restart?{count:1,wrongBlocked:true,unknown:42,closed:true}:{wins:1,count:1,secretStored:false});
  }finally{await persisted.close();}

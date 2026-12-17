@@ -1,5 +1,7 @@
 # G1A – kandidát v4.51.160 (Dominik, 14. 12. 2026)
 
+PR114 – Controlled UNKNOWN Resolution (17. 12. 2026): vlastní operace v modálním přehledu, read-only porovnání a export metadat/návrhu. Ruční uzavření vyžaduje souhlas, čerstvé oprávnění správce a atomickou shodu celé IDB operace; zůstává trvalý RELOAD_REQUIRED do nového cíleného serverového načtení. Shoda GET není potvrzení PUT, žádný retry/rollback. Cílené Node107 PASS/0 FAIL, Chrome1440/390 UNKNOWN dialog/export/IDB selhání i dvě IDB řešení PASS, release gate PASS; celá CI nespouštěna. Bez nasazení a produkčních operací.
+
 17. 12. 2026 – navazující draft, Persistent Tournament UNKNOWN část1: závisí na PR113/head93f795c, sdílí dosud nevydanou v4.51.160 nad main512511f/v159. Samostatná IDB evidence před každým G1A PUT/DELETE; strict commit + readback, obnovitelná blokace a vlastní návrh po restartu. Žádné automatické vyhodnocení/retry ani zásah do MatchCompletion. Cílené Node101 PASS/0 FAIL, Chrome10 scénářů1440/390 + skutečný restart prohlížeče/IDB rezervace PASS, release gate PASS; celá CI nespouštěna. Žádný merge/deployment. Před vydáním ověřit verzi podle tehdejšího main a zajistit cutover i rollback s novou čtečkou.
 
 15. 12. 2026: obnovena výslovná rekonstrukce z archivu přes G1A návrh/CAS, 96 cílených PASS/0 FAIL; bez zápisů do archivu. Vícecestný editor rekonstruovaných historických struktur zůstává blokovaný. Kompletní CI a browser audity neopakovány, nenasazeno.

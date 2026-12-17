@@ -25,7 +25,7 @@ function create(o){
     });
   }
   function validate(r){
-    if(r?.version!==1||r.state!=='UNRESOLVED'||typeof r.operationId!=='string'||!r.operationId||typeof r.tournamentId!=='string'||!r.tournamentId||typeof r.owner?.uid!=='string'||!r.owner.uid||typeof r.owner.profileId!=='string'||!['PUT','PATCH','DELETE'].includes(r.method)||typeof r.expectedEtag!=='string'||!r.expectedEtag||typeof r.createdAt!=='string'||r.draft?.id!==r.tournamentId)throw error();
+    if(r?.version!==1||!['UNRESOLVED','RELOAD_REQUIRED'].includes(r.state)||typeof r.operationId!=='string'||!r.operationId||typeof r.tournamentId!=='string'||!r.tournamentId||typeof r.owner?.uid!=='string'||!r.owner.uid||typeof r.owner.profileId!=='string'||!['PUT','PATCH','DELETE'].includes(r.method)||typeof r.expectedEtag!=='string'||!r.expectedEtag||typeof r.createdAt!=='string'||r.draft?.id!==r.tournamentId)throw error();
     return r;
   }
   async function pending(){return (await transaction('readonly',(s,done)=>{s.getAll().onsuccess=e=>done(e.target.result);})).map(validate);}
@@ -40,13 +40,26 @@ function create(o){
   }
   async function finish(r){
     await transaction('readwrite',(s,done,stop)=>{s.get(r.tournamentId).onsuccess=e=>{
-      const old=e.target.result;if(!old)return;
-      if(old.operationId!==r.operationId||old.owner?.uid!==r.owner.uid||old.owner?.profileId!==r.owner.profileId){stop(Error('TOURNAMENT_DURABLE_PENDING'));return;}s.delete(r.tournamentId);
+      const old=e.target.result;
+      if(!old||old.state!=='UNRESOLVED'||old.operationId!==r.operationId||old.owner?.uid!==r.owner.uid||old.owner?.profileId!==r.owner.profileId){stop(Error('TOURNAMENT_DURABLE_PENDING'));return;}s.delete(r.tournamentId);
     };});
     const remaining=await transaction('readonly',(s,done)=>{s.get(r.tournamentId).onsuccess=e=>done(e.target.result);});
     if(remaining?.operationId===r.operationId)throw error();
   }
-  return Object.freeze({pending,prepare,finish});
+  async function resolutionTransition(r,state,current){
+    validate(r);const expected=state==='RELOAD_REQUIRED'?'UNRESOLVED':'RELOAD_REQUIRED';
+    const next=state?{version:1,state,operationId:r.operationId,tournamentId:r.tournamentId,owner:{uid:r.owner.uid,profileId:r.owner.profileId},method:r.method,expectedEtag:r.expectedEtag,createdAt:r.createdAt,draft:r.draft,manuallyClosedAt:new Date().toISOString()}:null;
+    await transaction('readwrite',(s,done,stop)=>{s.get(r.tournamentId).onsuccess=e=>{
+      try{
+        if(!current()||r.state!==expected||JSON.stringify(e.target.result)!==JSON.stringify(r)){stop(Error('TOURNAMENT_RESOLUTION_CHANGED'));return;}
+        if(next)s.put(next);else s.delete(r.tournamentId);
+      }catch(e){stop(error());}
+    };});
+    const saved=await transaction('readonly',(s,done)=>{s.get(r.tournamentId).onsuccess=e=>done(e.target.result);});
+    if(!current()||(next?JSON.stringify(saved)!==JSON.stringify(next):saved!==undefined))throw Error('TOURNAMENT_RESOLUTION_CHANGED');
+    return next;
+  }
+  return Object.freeze({pending,prepare,finish,resolve:(r,current)=>resolutionTransition(r,'RELOAD_REQUIRED',current),refreshed:(r,current)=>resolutionTransition(r,null,current)});
 }
 return Object.freeze({create});
 });
