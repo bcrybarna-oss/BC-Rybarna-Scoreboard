@@ -2,12 +2,12 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const {topFunction}=require('./helpers/source-functions.cjs'),source=fs.readFileSync('index.html','utf8');
 const copy=x=>JSON.parse(JSON.stringify(x)),deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
-function harness(){
+function harness(storage){
  let server={id:'t',createdByUid:'A',managerUids:{},value:0,unknown:{keep:[0,false,'future']}},version=1,mode='',hold=null;
  const calls=[],toasts=[],disk=[];
  const c={window:{TournamentReadRepository:require('../assets/js/tournament-read-repository.js'),TournamentWriteRepository:require('../assets/js/tournament-write-repository.js'),TournamentSeriesRepository:require('../assets/js/tournament-series-repository.js')},
   uid:'A',profileId:'p',generation:1,role:'player',data:{tournaments:[copy(server)]},cloudUid:'A',
-  secureSeriesIdentity:()=>({uid:c.uid,profileId:c.profileId,generation:c.generation,role:c.role}),
+  secureSeriesIdentity:()=>({uid:c.uid,authenticated:c.cloudAuthenticated!==false,profileId:c.profileId,generation:c.generation,role:c.role}),
   canManageTournament:t=>t?.createdByUid===c.uid,toast:m=>toasts.push(m),
   esc:x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k])),
   ensureCloudToken:async context=>{if(hold?.phase==='auth')await hold.promise;return !context||context.current();},cloudUrl:p=>'/'+p,
@@ -27,10 +27,11 @@ function harness(){
    return {ok:true,status:200,headers:{get:()=>etag},json:async()=>{if(hold?.phase==='json'||method!=='GET'&&hold?.phase==='write-json')await hold.promise;if(method!=='GET'&&mode==='decode')throw SyntaxError('INVALID_JSON');return method==='GET'?snapshot:copy(server);}};
   }
  };
+ const persistence=require('./helpers/tournament-persistence.cjs').install(c,storage);
  vm.createContext(c);
  const start=source.indexOf('  const secureTournamentReader='),end=source.indexOf('  async function loadSecureTournament(',start);
  vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament')+'\n'+topFunction(source,'window.poolTournamentCalendarSnapshot')+'\n'+topFunction(source,'window.registerForTournament'),c);
- return {c,calls,toasts,disk,get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
+ return {c,calls,toasts,disk,persistence,ready:()=>vm.runInContext('tournamentMutationReady',c),get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
 }
 test('draft edits remain separate, CAS preserves all unknown fields and cache follows ACK',async()=>{
  const h=harness(),draft=h.draft();draft.value=1;assert.equal(h.c.data.tournaments[0].value,0);
@@ -90,8 +91,9 @@ test('a post-write targeted read never joins the stale in-flight GET or its old 
 test('unrelated tournament revisions do not invalidate a valid targeted read',async()=>{
  const h=harness(),fresh=await h.c.readSecureTournament('t');vm.runInContext("advanceTournamentWriteRevision('another')",h.c);assert.equal(fresh.current(),true);
 });
-test('proposal export action safely preserves an untrusted ID without executing it',()=>{
+test('proposal export action safely preserves an untrusted ID without executing it',async()=>{
  const h=harness(),id="t');throw Error('injected');('";h.c.syntheticId=id;vm.runInContext("tournamentMutationDrafts.set(tournamentOwnerKey(syntheticId),{state:'UNKNOWN'})",h.c);
+ await h.ready();
  const html=h.c.tournamentMutationNoticeHtml(id),action=html.match(/onclick="([^"]*)"/)[1].replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');let exported;
  vm.runInNewContext(action,{exportTournamentMutationDraft:value=>exported=value});assert.equal(exported,id);
 });
@@ -179,4 +181,30 @@ test('calendar script uses the app-owned bridge, not inaccessible private app gl
  const start=source.indexOf('<script id="tournament-community-hub-script">')+'<script id="tournament-community-hub-script">'.length;
  vm.runInContext(source.slice(start,source.indexOf('</script>',start)),h.c);h.c.window.renderTournamentCalendar();
  assert.match(up.innerHTML,/REGISTROVAT SE/);assert.equal(await button.onclick(),true);assert.match(up.innerHTML,/REGISTROVÁN/);assert.equal(h.server.registrations.length,1);
+});
+
+test('UNKNOWN reload restores the block and owner-only proposal without GET reconciliation or replay',async()=>{
+ const h=harness(),draft=h.draft();draft.value=42;h.mode='lost-ack';await assert.rejects(h.write(draft));assert.equal(h.persistence.rows.size,1);
+ const reload=harness(h.persistence);await reload.ready();assert.equal(reload.c.tournamentMutationBusy('t'),true);assert.equal(reload.c.tournamentMutationEntry('t').draft.value,42);assert.equal(reload.calls.length,0);
+ reload.c.uid='B';reload.c.generation++;assert.equal(reload.c.tournamentMutationEntry('t'),null);assert.equal(reload.c.tournamentMutationBusy('t'),true);
+ await assert.rejects(reload.write({id:'t'}),/BUSY/);reload.c.uid='A';reload.c.generation++;assert.equal(reload.c.tournamentMutationEntry('t').draft.value,42);assert.equal(reload.calls.length,0);
+ reload.c.cloudAuthenticated=false;assert.equal(reload.c.tournamentMutationEntry('t'),null,'stale logged-out UID cannot export');reload.c.cloudAuthenticated=true;reload.c.profileId='other';assert.equal(reload.c.tournamentMutationEntry('t'),null,'another profile cannot export');
+});
+for(const mode of ['', 'decode','403','412'])test('durable receipt closes only after known '+(mode||'ACK'),async()=>{
+ const h=harness(),draft=h.draft();draft.value=1;h.mode=mode;const promise=h.write(draft);if(['403','412'].includes(mode))await assert.rejects(promise);else await promise;
+ assert.equal(h.persistence.rows.size,0);const reloaded=harness(h.persistence);await reloaded.ready();assert.equal(reloaded.c.tournamentMutationBusy('t'),false);
+});
+for(const fault of ['open','write','readback'])test('durable '+fault+' failure cannot send a PUT or update confirmed state',async()=>{
+ const storage=require('./helpers/tournament-persistence.cjs').memory();storage.fault=fault;const h=harness(storage),draft=h.draft();draft.value=1;await assert.rejects(h.write(draft),/DURABLE/);
+ assert.equal(h.calls.filter(c=>c.method!=='GET').length,0);assert.equal(h.c.data.tournaments[0].value,0);assert.equal(h.disk.length,0);await assert.rejects(h.write(draft),/DURABLE|BUSY/);assert.equal(h.calls.filter(c=>c.method!=='GET').length,0);
+});
+test('durable reservation serializes two tabs and failed closing does not turn an ACK into failure',async()=>{
+ const storage=require('./helpers/tournament-persistence.cjs').memory(),a=harness(storage),b=harness(storage);await Promise.all([a.ready(),b.ready()]);const draft=a.draft(),other=b.draft(),gate=a.hold('PUT');draft.value=1;
+ const pending=a.write(draft);await new Promise(r=>setImmediate(r));await assert.rejects(b.write(other),/DURABLE_PENDING/);assert.equal(b.calls.filter(c=>c.method==='PUT').length,0);gate.resolve();await pending;
+ const c=harness();c.persistence.fault='finish';const next=c.draft();next.value=2;await c.write(next);assert.equal(c.c.data.tournaments[0].value,2);assert.equal(c.c.tournamentMutationEntry('t').state,'COMMITTED');assert.equal(c.c.tournamentMutationBusy('t'),true);
+});
+test('known ACK closes durability before delayed JSON; no credentials enter the receipt',async()=>{
+ const h=harness(),draft=h.draft(),gate=h.hold('write-json');draft.value=1;h.c.cloudIdToken='SECRET_ID_TOKEN';h.c.cloudRefreshToken='SECRET_REFRESH_TOKEN';const pending=h.write(draft);await new Promise(r=>setImmediate(r));
+ assert.equal(h.persistence.rows.size,0,'ACK closes before response JSON');assert.equal(h.state().jobs,1);gate.resolve();await pending;
+ const unknown=harness(),proposal=unknown.draft();unknown.mode='network';unknown.c.cloudIdToken='SECRET_ID_TOKEN';unknown.c.cloudRefreshToken='SECRET_REFRESH_TOKEN';await assert.rejects(unknown.write(proposal));assert.doesNotMatch(JSON.stringify([...unknown.persistence.rows.values()]),/SECRET_ID_TOKEN|SECRET_REFRESH_TOKEN|cloudIdToken|cloudRefreshToken/);
 });

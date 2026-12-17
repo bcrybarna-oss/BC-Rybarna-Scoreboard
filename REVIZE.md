@@ -8,6 +8,8 @@ Omezení: Starý klient může dál odeslat nepodmíněný PUT; nutný schválen
 
 Doplnění 15. 12. 2026 (Dominik): Výslovná REKONSTRUKCE Z ARCHIVU obnovena nad odděleným návrhem a ETag čerstvého turnaje; raw MatchesReadRepository pouze čte, nespouští opravné match PUT ani nepublikuje archiv do recovery. Renderové volání rekonstrukce zůstává bez účinků. Editor rekonstruovaných struktur zůstává blokovaný kvůli navazující vazbě na sérii. Cílené rekonstrukční/G1A/CAS/score-correction regrese 96 PASS/0 FAIL; bez kompletní CI/browser sady a produkčních operací.
 
+Navazující draft 17. 12. 2026 (Dominik), závislý na PR113/93f795c: část1 Persistent Tournament UNKNOWN, součást stejného nevydaného kandidáta160. Vlastní IDB databáze; identifikátor operace/turnaje, UID/profil, ETag a přesný návrh, bez Auth tokenů. Strict transakce a readback před odesláním, podmíněné místní uzavření při ACK před JSON nebo při prokazatelném odmítnutí. Neuzavřené záznamy po restartu blokují stejný turnaj i jiné relaci, návrh vidí jen jeho vlastník. Při chybě evidence žádný nechráněný PUT. Cílené Node/G1A101 PASS/0 FAIL, izolovaný Chrome1440/390 deset scénářů + skutečný restart browseru a atomická IDB rezervace PASS, release gate PASS; žádná úplná CI/browser sada. MatchCompletion/recovery/Rules/serverová data beze změny. Bez merge/deploye, samostatné vyřešení UNKNOWN není implementováno; návrat na klienta bez nové čtečky s pending záznamy je nebezpečný.
+
 ## Dominik – durabilní evidence dokončení zápasů (v4.51.159)
 Zadavatel: Dominik
 Datum: 11. 12. 2026

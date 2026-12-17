@@ -1092,6 +1092,7 @@
 <script src="assets/js/reports-write-repository.js?v=4.51.160"></script>
 <script src="assets/js/league-write-repository.js?v=4.51.160"></script>
 <script src="assets/js/tournament-write-repository.js?v=4.51.160"></script>
+<script src="assets/js/tournament-mutation-persistence.js?v=4.51.160"></script>
 <script src="assets/js/tournament-read-repository.js?v=4.51.160"></script>
 <script src="assets/js/tournament-load-controller.js?v=4.51.160"></script>
 <script src="assets/js/match-challenges.js?v=4.51.160"></script>
@@ -8275,7 +8276,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const secureTournamentWriter=window.TournamentWriteRepository.create({
     authorize:context=>ensureCloudToken(context),url:resource=>cloudUrl(resource),fetch:(...args)=>fetch(...args)
   });
-  if(secureTournamentWriter.writeEvidenceVersion!==1)throw Error('TOURNAMENT_WRITER_VERSION_MISMATCH');
+  if(secureTournamentWriter.writeEvidenceVersion!==2)throw Error('TOURNAMENT_WRITER_VERSION_MISMATCH');
   async function secureTournamentRequest(tournamentId,method,body=null,requestContext=null){
     if(method==='GET')return secureTournamentReader.readById(tournamentId,body,requestContext);
     if(!requestContext?.mutation||!requestContext.expectedEtag||tournamentMutationJobs.get(tournamentOwnerKey(tournamentId))!==requestContext.mutation)throw Error('TOURNAMENT_MUTATION_CONTEXT_REQUIRED');
@@ -8284,11 +8285,22 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   // App-owned, per-owner tournament operations. No persistent journal or replay.
   const tournamentMutationJobs=new Map(),tournamentMutationDrafts=new Map(),tournamentDraftBases=new WeakMap(),tournamentWriteRevisions=new Map(),tournamentScopeRevisions=new Map();
+  if(!window.TournamentMutationPersistence?.create)throw Error('TOURNAMENT_DURABLE_MODULE_UNAVAILABLE');
+  const tournamentMutationPersistence=window.TournamentMutationPersistence.create({indexedDB:()=>window.indexedDB});
+  const tournamentPersistentPending=new Map();let tournamentPersistenceReady=false,tournamentPersistenceFailed=false;
+  const tournamentMutationReady=tournamentMutationPersistence.pending().then(rows=>{rows.forEach(r=>tournamentPersistentPending.set(r.tournamentId,r));tournamentPersistenceReady=true;},()=>{tournamentPersistenceFailed=true;throw Error('TOURNAMENT_DURABLE_STORAGE_UNAVAILABLE');});
+  tournamentMutationReady.then(()=>{try{renderTournamentDetail();}catch(e){}},()=>{try{renderTournamentDetail();}catch(e){}});
   let tournamentWriteRevision=0;
   function advanceTournamentWriteRevision(id,scope=JSON.stringify(secureSeriesIdentity())){const key=JSON.stringify([scope,id]);tournamentWriteRevision++;tournamentWriteRevisions.set(key,(tournamentWriteRevisions.get(key)||0)+1);tournamentScopeRevisions.set(scope,(tournamentScopeRevisions.get(scope)||0)+1);}
   function tournamentCollectionRevision(){const scope=JSON.stringify(secureSeriesIdentity());return (tournamentScopeRevisions.get(scope)||0)+':'+[...tournamentMutationJobs.values()].filter(job=>job.scope===scope).length;}
   function tournamentOwnerKey(id){const who=secureSeriesIdentity();return JSON.stringify([who.uid,who.profileId||'',id]);}
-  function tournamentMutationBusy(id){return [...tournamentMutationJobs.values()].some(job=>job.tournamentId===id);}
+  function tournamentMutationBusy(id){return tournamentPersistentPending.has(id)||[...tournamentMutationJobs.values()].some(job=>job.tournamentId===id);}
+  function tournamentMutationEntry(id){
+    const who=secureSeriesIdentity();if(!who.authenticated||!who.uid)return null;
+    const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(entry)return entry;
+    const r=tournamentPersistentPending.get(id);
+    return r&&r.owner.uid===who.uid&&r.owner.profileId===(who.profileId||'')?{state:'UNKNOWN',method:r.method,draft:r.draft,error:'TOURNAMENT_WRITE_UNKNOWN'}:null;
+  }
   function tournamentDraftCurrent(t){const base=tournamentDraftBases.get(t);return !base||base.scope===JSON.stringify(secureSeriesIdentity());}
   function tournamentEditableCopy(t){
     if(!t)return null;
@@ -8311,12 +8323,14 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     return tournamentSameModel(copy,expected);
   }
   function tournamentMutationNoticeHtml(id){
-    const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(!entry)return '';
-    const message=entry.state==='COMMITTED'?'Server zápis potvrdil, ale místní následné ověření nebylo dokončeno. Načti aktuální turnaj; zápis neopakuj.':entry.state==='UNKNOWN'?'Výsledek zápisu není známý. Další zápisy jsou v této stránce zablokované; reload již odeslaný zápis neruší.':'Uložení návrhu nebylo potvrzeno. Před novým pokusem načti a zkontroluj cloudový stav.';
-    return '<div class="subpanel" role="status">'+message+' Návrh je zachován pouze v otevřené stránce.<br><button class="btn" onclick="exportTournamentMutationDraft('+esc(JSON.stringify(id))+')">EXPORT NÁVRHU</button></div>';
+    const entry=tournamentMutationEntry(id),exportAction=entry?'<br><button class="btn" onclick="exportTournamentMutationDraft('+esc(JSON.stringify(id))+')">EXPORT NÁVRHU</button>':'';
+    if(!tournamentPersistenceReady||tournamentPersistenceFailed)return '<div class="subpanel" role="status">'+(tournamentPersistenceFailed?'Trvalá ochrana turnajových zápisů není dostupná. Zápisy nelze odeslat.':'Načítám trvalou evidenci turnajových zápisů…')+exportAction+'</div>';
+    if(!entry)return tournamentPersistentPending.has(id)?'<div class="subpanel" role="status">Turnaj má nevyřešenou místní operaci. Další zápis je zablokovaný.</div>':'';
+    const message=entry.state==='COMMITTED'?'Server zápis potvrdil, ale místní následné ověření nebylo dokončeno. Načti aktuální turnaj; zápis neopakuj.':entry.state==='UNKNOWN'?'Výsledek zápisu není známý. Další zápisy jsou zablokované; reload již odeslaný zápis neruší.':'Uložení návrhu nebylo potvrzeno. Před novým pokusem načti a zkontroluj cloudový stav.';
+    return '<div class="subpanel" role="status">'+message+(tournamentPersistentPending.has(id)?' Trvalá evidence zůstává zachovaná i po obnovení stránky.':' Návrh je zachován pouze v otevřené stránce.')+exportAction+'</div>';
   }
   window.exportTournamentMutationDraft=function(id){
-    const entry=tournamentMutationDrafts.get(tournamentOwnerKey(id));if(!entry)return;
+    const entry=tournamentMutationEntry(id);if(!entry)return;
     try{
       const blob=new Blob([JSON.stringify({version:1,kind:'tournament-proposal',method:entry.method,state:entry.state,error:entry.error,tournament:entry.draft},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
       link.href=url;link.download='Poolcitadlo-tournament-proposal.json';document.body.appendChild(link);link.click();link.remove();
@@ -8331,10 +8345,18 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const copy=JSON.parse(JSON.stringify(t));if(stamp){if(!copy.createdByUid&&!base?.registration)copy.createdByUid=cloudUid||'';copy.updatedAt=new Date().toISOString();}
     const job={scope,tournamentId:t.id,method,draft:copy,state:'PREPARING',acknowledged:false,sent:false};
     const current=()=>scope===JSON.stringify(secureSeriesIdentity())&&(job.acknowledged||!context||context.current());
+    const closeReceipt=async()=>{
+      try{await tournamentMutationPersistence.finish(job.receipt);if(tournamentPersistentPending.get(t.id)?.operationId===job.receipt.operationId)tournamentPersistentPending.delete(t.id);}
+      catch(e){job.unresolved=true;tournamentPersistentPending.set(t.id,job.receipt);tournamentMutationDrafts.set(key,job);if(current())try{toast('Zápis má neuzavřenou trvalou evidenci. Další změny turnaje jsou blokované; nic neopakuj.');}catch(e){}}
+    };
     tournamentMutationJobs.set(key,job);
     const request={current:()=>current()&&tournamentMutationJobs.get(key)===job,mutation:job,expectedEtag:context?.expectedEtag,
-      sending:()=>{job.sent=true;job.state='SENDING';},acknowledged:()=>{job.acknowledged=true;job.state='COMMITTED';advanceTournamentWriteRevision(t.id,scope);}};
+      sending:()=>{job.sent=true;job.state='SENDING';},acknowledged:async()=>{job.acknowledged=true;job.state='COMMITTED';advanceTournamentWriteRevision(t.id,scope);await closeReceipt();}};
     try{
+      await tournamentMutationReady;
+      if(tournamentPersistenceFailed)throw Error('TOURNAMENT_DURABLE_STORAGE_UNAVAILABLE');
+      if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+      if(tournamentPersistentPending.has(t.id))throw Error('TOURNAMENT_DURABLE_PENDING');
       if(!request.expectedEtag){
         if(!base)throw Error('TOURNAMENT_BASE_REQUIRED');
         const fresh=await secureTournamentReader.readById(t.id,null,{current:request.current,withEtag:true});
@@ -8344,6 +8366,16 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         if(!canManageTournament(fresh.value)&&!(method==='PUT'&&tournamentOwnRegistration(copy,fresh.value,base.registration)))throw Error('TOURNAMENT_PERMISSION');
         request.expectedEtag=fresh.etag;
       }
+      if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
+      const who=secureSeriesIdentity();
+      const receipt={operationId:window.crypto.randomUUID(),tournamentId:t.id,owner:{uid:who.uid,profileId:who.profileId||''},method,expectedEtag:request.expectedEtag,createdAt:new Date().toISOString(),draft:copy};
+      try{await tournamentMutationPersistence.prepare(receipt);}
+      catch(error){
+        if(error.message==='TOURNAMENT_DURABLE_PENDING')try{(await tournamentMutationPersistence.pending()).forEach(r=>tournamentPersistentPending.set(r.tournamentId,r));}catch(e){tournamentPersistenceFailed=true;}
+        else tournamentPersistenceFailed=true;
+        throw error;
+      }
+      job.receipt=receipt;tournamentPersistentPending.set(t.id,receipt);
       if(!request.current())throw Error('TOURNAMENT_SESSION_CHANGED');
       try{await secureTournamentRequest(t.id,method,method==='DELETE'?null:copy,request);}
       catch(error){if(!job.acknowledged)throw error;}
@@ -8367,8 +8399,11 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       if(current())try{renderTournamentDetail();}catch(e){}
       throw error;
     }finally{
+      if(job.receipt&&!job.acknowledged&&job.state!=='UNKNOWN')await closeReceipt();
+      if(job.unresolved)tournamentMutationDrafts.set(key,job);
       advanceTournamentWriteRevision(t.id,scope);
-      if(tournamentMutationJobs.get(key)===job&&job.state!=='UNKNOWN')tournamentMutationJobs.delete(key);
+      if(tournamentMutationJobs.get(key)===job&&job.state!=='UNKNOWN'&&!job.unresolved)tournamentMutationJobs.delete(key);
+      if((job.state!=='COMMITTED'||job.unresolved)&&scope===JSON.stringify(secureSeriesIdentity()))try{renderTournamentDetail();}catch(e){}
     }
   }
 

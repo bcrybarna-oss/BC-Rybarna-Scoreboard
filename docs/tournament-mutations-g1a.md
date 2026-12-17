@@ -2,6 +2,12 @@
 
 Dominik, 14. 12. 2026. Základ main512511f/v159. Bez produkčních operací a bez nasazení.
 
+Navazující draft, 17. 12. 2026: Persistent UNKNOWN část1 nad PR113/93f795c, stejný dosud nevydaný kandidát160. `tournament-mutation-persistence.js` ukládá rezervaci s operationId, turnajem, vlastníkem UID/profil, metodou, ETag a úplným návrhem do vlastní IDB. Strict commit + oddělený readback před PUT/DELETE; na jeden turnaj nejvýš jedna neuzavřená rezervace i mezi kartami. Známý ACK uzavírá pouze odpovídající operationId před JSON, prokázané odmítnutí rovněž uzavírá; UNKNOWN zůstává. Zavření před odesláním může zanechat konzervativní blokaci, která se sama neodemyká. Místní chyba uzavření po ACK neznamená neúspěšný serverový zápis. Nepřístupná nebo poškozená evidence blokuje všechny mutace; návrh lze exportovat i při chybě úložiště.
+
+Po restartu se načte neuzavřená evidence, návrh/export je přístupný jen shodnému UID/profilu, jiný účet vidí pouze obecnou blokaci stejného turnaje. Bez tokenů, automatického retry/reconcile, nového serverového formátu nebo zásahu do completion DB. Čistě odmítnuté návrhy po úspěšném místním uzavření zůstávají pouze v RAM. Zbytek staršího RAM-only popisu níže popisuje základ PR113.
+
+Omezení navazujícího draftu: fyzický Safari/OS crash a vymazání/evikce browser storage nejsou prokázanou durabilitou; strict/readback je klientská záruka za podpory prohlížeče. Vyřešení či uvolnění UNKNOWN není součástí. Staré klienty PR113/v159 nová lokální evidence nezastaví a při rollbacku ji neumějí číst: před nasazením nutný schválený cutover a návrat zachovávající nový modul/čtečku, žádný slepý downgrade s pending záznamy. NO MERGE/DEPLOY zatím. Žádné produkční Firebase/Rules ani migrace.
+
 - Ruční skóre, opravy, pravidla, penalty, SKO/DKO nasazení/přenasazení, rozpis, pořadatelé a start používají oddělené návrhy. Výsledek opravy se publikuje až po CAS a ověřovacím čtení.
 - Jediný app-owned `TournamentWriteRepository`; registrace operace a If-Match jsou povinné před každým aktivním tournament PUT/DELETE. Vstupní snapshot musí odpovídat čerstvému serverovému základu, nebo pocházet z již ověřeného cíleného ETag workflow. Nový turnaj používá `null_etag`.
 - Rezervace pro turnaj v celé kartě vzniká před Auth/GET; návrhy jsou oddělené podle UID/profilu. Další zápis stejného turnaje se neřadí do automatické fronty. Role/profil/generace se kontrolují přes existující identitu.
