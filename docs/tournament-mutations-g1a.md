@@ -48,3 +48,9 @@ Stávající dokončení/recovery, opravy skóre, přiřazení hosta, datové/HT
 6. Návrat novým vydáním kódu, bez vracení herních dat. Zachovat v159 kompatibilitu LS/IDB completion a maintenance export; před reloadem exportovat neuložené turnajové návrhy. Žádné automatické přehrání UNKNOWN.
 
 MatchCompletion, completion IDB, recovery, ELO, sportovní pravidla, serverové formáty a archiv/UNDO se nemění. Živé Auth/Rules, skutečná vícezařízení síť a fyzický Safari nejsou mocky ověřené.
+
+## Izolovaná integrace G1A + UNKNOWN + G2 (17. 12. 2026)
+
+Přesné kandidáty93f795c/5e47940/a40af06 tvoří jedinou nevydanou verzi160. Konfliktní staré PUT tělo ani renderový cache zápis se nevrací: malá cache následuje až commitTournamentMutation publikaci a aktuální loadSecureTournament. Porovnání/uzavření UNKNOWN necachuje návrh, nový GET po RELOAD_REQUIRED přepíše starou cache potvrzeným modelem. MatchCompletion/recovery a jeho IDB transport se nemění.
+
+Společné cílené Node208 PASS/0 FAIL. Původní čtyři incidentní konzistenční FAIL → PASS a výkonová kontrola3→0 plných serializací i selhaných plných cache zápisů;47,07MB archiv,935ms baseline→609ms integrační kandidát, nejdelší longtask400→63ms,0 page errors (jedno izolované Chrome měření). Browser1440/390: deset G1A/UNKNOWN/403/412/storage scénářů PASS, skutečný IDB restart, dvojí rezervace a lokální CAS uzavření PASS. Kompletní CI dle zadání nespouštěna; GitHub povinné kontroly musí být provedeny před případným merge. Release/diff PASS. Před nasazením zůstává nutný schválený cutover starých writerů a kompatibilní rollback s pending turnajovou IDB; gateway115 není integrována. Žádné produkční Firebase operace.

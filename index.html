@@ -6759,9 +6759,18 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const LOCAL_ACTIVE_MATCHES_KEY = 'bc_rybarna_device_active_matches_v2';
   const LOCAL_ACTIVE_MATCH_RECOVERY_KEY = 'bc_rybarna_device_active_match_recovery_v1';
   const LOCAL_MATCH_COMPLETION_KEY='bc_rybarna_match_completion_v1';
-  const localPersistence=window.LocalPersistenceRepository.create({
+  const TOURNAMENT_CACHE_KEY=DB_KEY+'_tournaments_v1';
+  let tournamentCacheUnavailable=false;
+  const tournamentCache=window.LocalPersistenceRepository.create({storage:()=>localStorage,keys:{data:TOURNAMENT_CACHE_KEY}});
+  const dataPersistence=window.LocalPersistenceRepository.create({
     storage:()=>localStorage,keys:{data:DB_KEY,revision:CLOUD_LOCAL_TS_KEY,backup:CLOUD_BACKUP_KEY,activePointer:LOCAL_ACTIVE_MATCH_KEY,activeMatches:LOCAL_ACTIVE_MATCHES_KEY,activeRecovery:LOCAL_ACTIVE_MATCH_RECOVERY_KEY,completion:LOCAL_MATCH_COMPLETION_KEY}
   });
+  const localPersistence=Object.freeze({...dataPersistence,writeDataRaw:raw=>{
+    const saved=dataPersistence.writeDataRaw(raw);
+    // A successful complete cache supersedes the tournament-only overlay.
+    localStorage.removeItem(TOURNAMENT_CACHE_KEY);
+    return saved;
+  }});
   if(!window.MatchCompletion?.create)throw Error('MATCH_COMPLETION_MODULE_UNAVAILABLE');
   if(!window.CompletionPersistenceRepository?.create)throw Error('COMPLETION_PERSISTENCE_MODULE_UNAVAILABLE');
   let completionPageActive=true;
@@ -7342,9 +7351,27 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     try{
       const raw = window.localStorage ? localPersistence.readDataRaw() : null;
       const parsed = raw ? JSON.parse(raw) : defaultData();
+      try{
+        const cached=JSON.parse(tournamentCache.readDataRaw()||'null');
+        if(cached?.version===1 && Array.isArray(cached.tournaments) && Array.isArray(cached.deletedTournamentIds)){
+          return normalizeDataObject({...parsed,tournaments:cached.tournaments,deletedTournamentIds:cached.deletedTournamentIds});
+        }
+      }catch(e){} // An unavailable overlay must not discard the existing complete cache.
       return normalizeDataObject(parsed);
     }catch(e){
       return defaultData();
+    }
+  }
+  function persistTournamentCache(){
+    try{
+      const raw=JSON.stringify({version:1,tournaments:data.tournaments||[],deletedTournamentIds:data.deletedTournamentIds||[]});
+      if(tournamentCache.readDataRaw()!==raw)tournamentCache.writeDataRaw(raw);
+      tournamentCacheUnavailable=false;
+      return true;
+    }catch(e){
+      if(!tournamentCacheUnavailable)toast('Turnajová místní cache není dostupná. Po reloadu ověř výsledky načtením z cloudu.');
+      tournamentCacheUnavailable=true;
+      return false;
     }
   }
   function cloneForBackup(obj){
@@ -8446,7 +8473,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       else{if(index>=0)data.tournaments[index]=copy;else data.tournaments.push(copy);tournamentCloudModels.add(copy);}
       if(base)tournamentDraftBases.set(t,{scope,value:JSON.parse(JSON.stringify(copy))});
       tournamentMutationDrafts.delete(key);
-      try{localPersistence.writeDataRaw(JSON.stringify(data));}catch(e){}
+      persistTournamentCache();
       try{window.renderModernHome?.();}catch(e){}
       return copy;
     }catch(error){
@@ -8503,7 +8530,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     if(!t.managerUids||typeof t.managerUids!=='object'||Array.isArray(t.managerUids))t.managerUids={};
     const i=data.tournaments.findIndex(x=>x.id===tid);
     if(i<0)data.tournaments.push(t);else data.tournaments[i]=t;
-    tournamentCloudModels.add(t);if(closed?.state==='RELOAD_REQUIRED')advanceTournamentWriteRevision(tid);return t;
+    tournamentCloudModels.add(t);persistTournamentCache();if(closed?.state==='RELOAD_REQUIRED')advanceTournamentWriteRevision(tid);return t;
   }
   async function refreshTournamentScreenData(){
     const screen=document.querySelector('.screen.active')?.id||'';

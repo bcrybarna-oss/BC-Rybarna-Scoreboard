@@ -4,14 +4,14 @@ const {topFunction}=require('./helpers/source-functions.cjs'),source=fs.readFile
 const copy=x=>JSON.parse(JSON.stringify(x)),deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 function harness(storage){
  let server={id:'t',createdByUid:'A',managerUids:{},value:0,unknown:{keep:[0,false,'future']}},version=1,mode='',hold=null;
- const calls=[],toasts=[],disk=[];
+ const calls=[],toasts=[],disk=[],cacheDisk=new Map();
  const c={window:{TournamentReadRepository:require('../assets/js/tournament-read-repository.js'),TournamentWriteRepository:require('../assets/js/tournament-write-repository.js'),TournamentSeriesRepository:require('../assets/js/tournament-series-repository.js')},
   uid:'A',profileId:'p',generation:1,role:'player',data:{tournaments:[copy(server)]},cloudUid:'A',
   secureSeriesIdentity:()=>({uid:c.uid,authenticated:c.cloudAuthenticated!==false,profileId:c.profileId,generation:c.generation,role:c.role}),
   canManageTournament:t=>t?.createdByUid===c.uid,toast:m=>toasts.push(m),
   esc:x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k])),
   ensureCloudToken:async context=>{if(hold?.phase==='auth')await hold.promise;return !context||context.current();},cloudUrl:p=>'/'+p,
-  localPersistence:{writeDataRaw:v=>disk.push(v)},
+  localStorage:{getItem:k=>cacheDisk.get(k)??null,setItem:(k,v)=>{cacheDisk.set(k,v);disk.push(v);},removeItem:k=>cacheDisk.delete(k)},
   fetch:async(url,o={})=>{
    const method=o.method||'GET';calls.push({method,url,headers:o.headers,body:o.body});
    const snapshot=copy(server),etag='"v'+version+'"';
@@ -28,10 +28,10 @@ function harness(storage){
   }
  };
  const persistence=require('./helpers/tournament-persistence.cjs').install(c,storage);
- vm.createContext(c);
+ vm.createContext(c);require('./helpers/local-persistence.cjs').install(c,source);
  const start=source.indexOf('  const secureTournamentReader='),end=source.indexOf('  async function loadSecureTournament(',start);
  vm.runInContext(source.slice(start,end)+'\n'+topFunction(source,'loadSecureTournament')+'\n'+topFunction(source,'saveSecureTournament')+'\n'+topFunction(source,'deleteSecureTournament')+'\n'+topFunction(source,'window.poolTournamentCalendarSnapshot')+'\n'+topFunction(source,'window.registerForTournament'),c);
- return {c,calls,toasts,disk,persistence,ready:()=>vm.runInContext('tournamentMutationReady',c),get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
+ return {c,calls,toasts,disk,cacheDisk,persistence,ready:()=>vm.runInContext('tournamentMutationReady',c),get server(){return copy(server)},change(fn){fn(server);version++;},set mode(v){mode=v},hold(phase){hold={phase,...deferred()};return hold;},draft:()=>c.tournamentEditableCopy(c.data.tournaments[0]),write:(t,ctx)=>c.saveSecureTournament(t,ctx),state:()=>vm.runInContext('({revision:tournamentWriteRevision,jobs:tournamentMutationJobs.size,drafts:tournamentMutationDrafts.size})',c)};
 }
 test('draft edits remain separate, CAS preserves all unknown fields and cache follows ACK',async()=>{
  const h=harness(),draft=h.draft();draft.value=1;assert.equal(h.c.data.tournaments[0].value,0);
@@ -222,10 +222,10 @@ test('UNKNOWN review reload, difference and export never confirm or unlock the o
  const match=await unknownReview();match.change(t=>Object.assign(t,match.review().receipt.draft));await match.c.compareTournamentUnknown(match.review());assert.equal(match.c.tournamentUnknownDiff(match.review().receipt.draft,match.review().comparison.value).length,0);assert.equal(match.persistence.rows.get('t').state,'UNRESOLVED');assert.equal(match.c.tournamentMutationBusy('t'),true,'GET match is never operation proof');
 });
 test('explicit resolution keeps a persistent fresh-load gate and never replays the proposal',async()=>{
- const h=await unknownReview(),r=h.review(),putCount=h.calls.filter(c=>c.method==='PUT').length;await h.c.compareTournamentUnknown(r);await h.c.resolveTournamentUnknown(r,false);assert.equal(h.persistence.rows.get('t').state,'UNRESOLVED');
+ const h=await unknownReview(),r=h.review(),putCount=h.calls.filter(c=>c.method==='PUT').length;h.c.persistTournamentCache();const confirmedCache=h.cacheDisk.get('db_tournaments_v1');await h.c.compareTournamentUnknown(r);assert.equal(h.cacheDisk.get('db_tournaments_v1'),confirmedCache,'comparison never caches the UNKNOWN proposal');await h.c.resolveTournamentUnknown(r,false);assert.equal(h.persistence.rows.get('t').state,'UNRESOLVED');
  await h.c.resolveTournamentUnknown(r,true);assert.equal(h.persistence.rows.get('t').state,'RELOAD_REQUIRED');assert.equal(h.c.tournamentMutationBusy('t'),true);await assert.rejects(h.write({id:'t'}),/BUSY/);
- const reloaded=harness(h.persistence);await reloaded.ready();assert.equal(reloaded.c.tournamentMutationBusy('t'),true);await reloaded.c.loadSecureTournament('t');assert.equal(h.persistence.rows.size,0);assert.equal(reloaded.c.tournamentMutationBusy('t'),false);assert.equal(reloaded.calls.every(c=>c.method==='GET'),true);
- assert.equal(h.calls.filter(c=>c.method==='PUT').length,putCount);assert.equal(reloaded.c.data.tournaments[0].value,0,'fresh server state, never replay42');
+ assert.equal(h.cacheDisk.get('db_tournaments_v1'),confirmedCache,'manual close alone never publishes the proposal');const reloaded=harness(h.persistence);for(const [k,v]of h.cacheDisk)reloaded.cacheDisk.set(k,v);reloaded.change(t=>t.value=7);await reloaded.ready();assert.equal(reloaded.c.tournamentMutationBusy('t'),true);await reloaded.c.loadSecureTournament('t');assert.equal(JSON.parse(reloaded.cacheDisk.get('db_tournaments_v1')).tournaments[0].value,7,'required fresh GET supersedes the old cache, never proposal42');assert.equal(h.persistence.rows.size,0);assert.equal(reloaded.c.tournamentMutationBusy('t'),false);assert.equal(reloaded.calls.every(c=>c.method==='GET'),true);
+ assert.equal(h.calls.filter(c=>c.method==='PUT').length,putCount);assert.equal(reloaded.c.data.tournaments[0].value,7,'fresh server state, never replay42');
 });
 test('two cards can resolve an operation only once; IDB/permission/state conflicts remain blocked',async()=>{
  const a=await unknownReview(),b=await unknownReview(a.persistence);await a.c.compareTournamentUnknown(a.review());await b.c.compareTournamentUnknown(b.review());await Promise.all([a.c.resolveTournamentUnknown(a.review(),true),b.c.resolveTournamentUnknown(b.review(),true)]);
