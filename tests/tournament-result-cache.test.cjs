@@ -3,6 +3,12 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {topFunction}=require('./helpers/source-functions.cjs');
 const source=fs.readFileSync(process.env.G2_BASELINE_INDEX||'index.html','utf8');
 const copy=x=>JSON.parse(JSON.stringify(x));
+test('G2 source exception restores the exact immutable main and rejects edits inside/outside its approved hunks',()=>{
+  const {restore}=require('./helpers/g2-source-contract.cjs'),crypto=require('node:crypto'),base=require('./fixtures/g2-source-contract.json');
+  assert.equal(crypto.createHash('sha256').update(restore(source)).digest('hex'),base.baseSha256);
+  assert.throws(()=>restore(source.replace("DB_KEY+'_tournaments_v1'","DB_KEY+'_tournaments_v2'")),/approved G2 source hunk/);
+  assert.throws(()=>restore(source.replace('const CLOUD_POLL_MS=30000','const CLOUD_POLL_MS=30001')),/Unapproved source change outside G2/);
+});
 function harness({large=true,deny=false}={}){
   const disk=new Map([['pointer','active'],['recovery','last-safe'],['completion:pending','UNKNOWN']]),writes=[],messages=[];
   const t={id:'t',createdByUid:'A',updatedAt:'2026-12-17',groups:[],unknown:{keep:42}};

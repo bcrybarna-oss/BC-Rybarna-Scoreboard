@@ -20,7 +20,7 @@ const cloudSource=process.env.PERF_UNIT_BASELINE?fs.readFileSync(path.join(__dir
 function cloudContext(quota=true,domainMode=false){
  const saved=new Map([['ts','1000']]);let writes=0,backups=0,renders=0,fcReads=0,seriesReads=0;
  const c={SERIES_AUTHORITY_ENABLED:domainMode,refreshSecureFederalConfig(){fcReads++;},refreshSecureSeriesView(){seriesReads++;},data:{matches:[],players:{}},match:null,DB_KEY:'db',CLOUD_LOCAL_TS_KEY:'ts',cloudPollInProgress:false,cloudSyncInProgress:false,cloudApplyingRemote:false,document:{hidden:false},cloudLastError:'',
- localStorage:{getItem:k=>saved.get(k)||null,setItem(k,v){if(k==='db'&&quota)throw Error('QuotaExceededError');saved.set(k,v);writes++;}},
+ localStorage:{getItem:k=>saved.get(k)||null,setItem(k,v){if(k==='db'&&quota)throw Error('QuotaExceededError');saved.set(k,v);writes++;},removeItem:k=>saved.delete(k)},
  normalizeDataObject:x=>x,loadDeviceActiveMatch:()=>null,saveDeviceActiveMatch(){},ensureCloudToken:async()=>true,cloudUrl:()=>'',fetch:async()=>({ok:true,json:async()=>({updatedAt:11000,data:{federalCup2026:{year:2026}}})}),saveSafetyBackup(){backups++;},mergeDataObjects:(a,b)=>({...a,...b}),refreshViewsAfterCloudLoad(){renders++;},setCloudStatus(){},console};
  vm.createContext(c);const start=cloudSource.includes('let cloudRuntimeDataTs=0')?cloudSource.indexOf('  // Applied in this tab'):cloudSource.indexOf('  function localCloudTimestamp(');
  const end=cloudSource.indexOf('  let cloudReports',start);vm.runInContext(cloudSource.slice(start,end),c);
