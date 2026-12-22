@@ -1,3 +1,11 @@
+## Jaroslav – G5A, detail zápasu na vyžádání (v4.51.161)
+Zadavatel: Jaroslav
+Datum: 22. 12. 2026
+Změny: Uložený zápas se po otevření v ověřené relaci načítá cíleně podle ID přes stávající MatchesLoadController a MatchesReadRepository.readById. Jedna karta sdílí rozpracované čtení, kontroluje identitu a revizi, odmítá cizí či opožděnou odpověď a používá původní ResultsHistoryRenderer. Offline a právě dokončovaný zápas zůstávají místní. Doplněny automatické regrese, měření, ověření původních zdrojů a návrh matchSummaries se stránkami po 10 v [dokumentaci G5A](docs/g5a-match-detail.md). Bez změn dat, schématu, Rules, ELO, MatchCompletion nebo recovery.
+Testy: Lokálně produkční Node 1 061 PASS, 0 FAIL, 4 SKIP včetně 16 nových kontrol G5A. Experiment 28 PASS a stejné 2 FAIL jako main. V izolovaném prohlížeči Chromium při šířkách 1440/390/320 px, 10 typů detailu se shodným HTML a snímky. Na šířku 22 otevření, 22 cílených GETů, 10 028 B a žádný GET kolekce. Navigace 1440/390 px na obou verzích 6 GETů /matches, 5 120 B. Testy relace, Federal Cupu, podrobného počítadla a čtyř PDF exportů prošly.
+Nasazení: Připraveno a otestováno ve větvi `feat/g5a-match-detail-on-demand` nad b5ba512. Bez merge, deploye i přístupu k produkční Firebase. Sloučení, nasazení, produkční zápisy a změny Rules vyžadují další schválení.
+Omezení: Login a souhrnné výpočty zatím potřebují plný archiv. Online detail přidává GET a může být čerstvější než seznam. Přenos měřen na syntetických odpovědích. Živé Auth/Rules ani fyzický iPhone nebyly ověřeny. Dvě původní experimentální chyby obnovy zůstávají. Před případným sloučením znovu ověřit verzi vůči main a koordinovat sdílené soubory s PR #109 a #117.
+
 ## Dominik – G2: turnajová cache mimo historický archiv (v4.51.160)
 Zadavatel: Dominik
 Datum: 17. 12. 2026

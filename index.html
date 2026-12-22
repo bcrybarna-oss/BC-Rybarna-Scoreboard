@@ -225,6 +225,7 @@
     .modal.show{display:flex}
     /* Detail statistik musí být nad Historií zápasů, pokud se otevírá z jejího modalu. */
     #matchStatsModal{z-index:140}
+    #matchStatsModal[aria-busy="true"] button:not(#matchStatsClose){display:none}
     .modal-card{
       width:min(520px,100%);
       max-height:calc(100vh - 40px);
@@ -1070,37 +1071,37 @@
     </div>
   </div>
 
-<script src="assets/js/federal-config-repository.js?v=4.51.160"></script>
-<script src="assets/js/tournament-series-repository.js?v=4.51.160"></script>
-<script src="assets/js/results-history-renderer.js?v=4.51.160"></script>
-<script src="assets/js/results-selectors.js?v=4.51.160"></script>
+<script src="assets/js/federal-config-repository.js?v=4.51.161"></script>
+<script src="assets/js/tournament-series-repository.js?v=4.51.161"></script>
+<script src="assets/js/results-history-renderer.js?v=4.51.161"></script>
+<script src="assets/js/results-selectors.js?v=4.51.161"></script>
 <script src="assets/js/federal-statistics.js?v=4.51.98"></script>
-<script src="assets/js/federal-report-renderer.js?v=4.51.160"></script>
-<script src="assets/js/federal-report-controller.js?v=4.51.160"></script>
-<script src="assets/js/stream-livescore-repository.js?v=4.51.160"></script>
-<script src="assets/js/livescore-reader.js?v=4.51.160"></script>
-<script src="assets/js/livescore-renderer.js?v=4.51.160"></script>
-<script src="assets/js/presence-repository.js?v=4.51.160"></script>
-<script src="assets/js/online-presence.js?v=4.51.160"></script>
-<script src="assets/js/match-challenge-actions.js?v=4.51.160"></script>
-<script src="assets/js/players-read-repository.js?v=4.51.160"></script>
-<script src="assets/js/user-mapping-repository.js?v=4.51.160"></script>
-<script src="assets/js/players-write-repository.js?v=4.51.160"></script>
-<script src="assets/js/matches-write-repository.js?v=4.51.160"></script>
-<script src="assets/js/matches-read-repository.js?v=4.51.160"></script>
-<script src="assets/js/matches-load-controller.js?v=4.51.160"></script>
-<script src="assets/js/reports-write-repository.js?v=4.51.160"></script>
-<script src="assets/js/league-write-repository.js?v=4.51.160"></script>
-<script src="assets/js/tournament-write-repository.js?v=4.51.160"></script>
-<script src="assets/js/tournament-read-repository.js?v=4.51.160"></script>
-<script src="assets/js/tournament-load-controller.js?v=4.51.160"></script>
-<script src="assets/js/match-challenges.js?v=4.51.160"></script>
-<script src="assets/js/notification-center.js?v=4.51.160"></script>
-<script src="assets/js/local-persistence-repository.js?v=4.51.160"></script>
-<script src="assets/js/completion-persistence-repository.js?v=4.51.160"></script>
-<script src="assets/js/match-completion.js?v=4.51.160"></script>
-<script src="assets/js/app-data-read-repository.js?v=4.51.160"></script>
-<script src="assets/js/app-data-sync-controller.js?v=4.51.160"></script>
+<script src="assets/js/federal-report-renderer.js?v=4.51.161"></script>
+<script src="assets/js/federal-report-controller.js?v=4.51.161"></script>
+<script src="assets/js/stream-livescore-repository.js?v=4.51.161"></script>
+<script src="assets/js/livescore-reader.js?v=4.51.161"></script>
+<script src="assets/js/livescore-renderer.js?v=4.51.161"></script>
+<script src="assets/js/presence-repository.js?v=4.51.161"></script>
+<script src="assets/js/online-presence.js?v=4.51.161"></script>
+<script src="assets/js/match-challenge-actions.js?v=4.51.161"></script>
+<script src="assets/js/players-read-repository.js?v=4.51.161"></script>
+<script src="assets/js/user-mapping-repository.js?v=4.51.161"></script>
+<script src="assets/js/players-write-repository.js?v=4.51.161"></script>
+<script src="assets/js/matches-write-repository.js?v=4.51.161"></script>
+<script src="assets/js/matches-read-repository.js?v=4.51.161"></script>
+<script src="assets/js/matches-load-controller.js?v=4.51.161"></script>
+<script src="assets/js/reports-write-repository.js?v=4.51.161"></script>
+<script src="assets/js/league-write-repository.js?v=4.51.161"></script>
+<script src="assets/js/tournament-write-repository.js?v=4.51.161"></script>
+<script src="assets/js/tournament-read-repository.js?v=4.51.161"></script>
+<script src="assets/js/tournament-load-controller.js?v=4.51.161"></script>
+<script src="assets/js/match-challenges.js?v=4.51.161"></script>
+<script src="assets/js/notification-center.js?v=4.51.161"></script>
+<script src="assets/js/local-persistence-repository.js?v=4.51.161"></script>
+<script src="assets/js/completion-persistence-repository.js?v=4.51.161"></script>
+<script src="assets/js/match-completion.js?v=4.51.161"></script>
+<script src="assets/js/app-data-read-repository.js?v=4.51.161"></script>
+<script src="assets/js/app-data-sync-controller.js?v=4.51.161"></script>
 <script src="assets/js/cloud-refresh.js?v=4.51.99"></script>
 <script src="assets/js/own-reports.js?v=4.51.102"></script>
 <script src="assets/js/federal-viewer.js?v=4.51.103"></script>
@@ -3216,7 +3217,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
           <span class="by">by</span>
           <span class="club">BC Rybárna</span>
         </div>
-        <small class="modern-brand-version">v4.51.160</small>
+        <small class="modern-brand-version">v4.51.161</small>
       </div>
     </div>
     <div class="nav">
@@ -3835,7 +3836,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
         </div>
         <div class="subpanel" style="min-width:210px;text-align:center;margin:0">
           <div class="muted" style="font-size:10px;font-weight:950;letter-spacing:1px">AKTUÁLNÍ VERZE</div>
-          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.160</div>
+          <div style="font-size:22px;font-weight:950;color:var(--gold2);margin-top:5px">v4.51.161</div>
         </div>
       </div>
     </div>
@@ -6613,7 +6614,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
       </div>
 
       <div id="groupPlayoffSeedStatus" class="muted" style="margin-top:12px;min-height:20px"></div>
-      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.160</div>
+      <div class="muted" style="margin-top:4px;font-size:11px">v4.51.161</div>
       <div class="modal-actions">
         <button id="groupPlayoffSeedApplyBtn" class="btn primary big" type="button">NASADIT DO PLAY-OFF</button>
         <button id="groupPlayoffSeedCancelBtn" class="btn">ZRUŠIT</button>
@@ -6811,6 +6812,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   let cloudUid='';
   // Explicit login, logout and UID changes end the lifetime of pending match reads.
   let cloudSessionGeneration=0;
+  let savedStatsView=null;
   let cloudAuthenticated=false;
   let cloudSyncTimer=null;
   let cloudSyncInProgress=false;
@@ -7836,7 +7838,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     const btn=$('submitReportBtn');if(btn)btn.disabled=true;
     try{
       const id=uid(),p=currentUserPlayerId?data.players?.[currentUserPlayerId]:null;
-      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.160',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
+      const report={id,createdByUid:cloudUid,createdByPlayerId:currentUserPlayerId||'',createdByName:p?playerSelectionLabel(p):(cloudUserEmail||'Uživatel'),email:cloudUserEmail||'',type,area,description,appVersion:'v4.51.161',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'new',adminNote:''};
       await reportRequest(id,'PUT',report);
       try{
         await writeReportUserMirror(report);
@@ -8658,6 +8660,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
   const secureMatchesLoader=window.MatchesLoadController.create({
     identity:()=>secureSeriesIdentity(),authenticated:()=>cloudAuthenticated,
     readCollection:context=>secureMatchesReader.readCollection(context),
+    readById:(id,context)=>secureMatchesReader.readById(id,null,context),
     publish:matches=>{data.matches=matches;},matches:()=>data.matches,
     repair:matches=>applyKnownHistoricalMatchMetadataRepairs(matches),normalize:m=>{if(m.status==null)m.status='complete';applyEffectiveConfirmationStatus(m);},
     isAdmin:()=>currentUserIsSystemAdmin(),repairCandidates:matches=>matches.filter(m=>m?.metadataCompatibilityRepair==='MR_DOUBLES_2026_09_19'),
@@ -9440,6 +9443,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
 
   function refreshAccountUI(){
     window.syncNotificationIdentity?.();
+    if(savedStatsView&&!savedStatsView.current())closeSavedStatsView();
     syncProfileOperationUI();
     syncMatchWriteUI();
     syncMatchCompletionUI();
@@ -9967,6 +9971,7 @@ html[data-theme="light"] #leagueSchedule .history-item .muted{
     }
   });
   function showScreen(name){
+    closeSavedStatsView();
     if(SERIES_AUTHORITY_ENABLED&&name==='tournament'&&cloudAuthenticated)refreshSecureSeriesView();
     if(SERIES_AUTHORITY_ENABLED&&name==='federal-cup-2026'&&cloudAuthenticated)refreshSecureFederalConfig();
     // Navigace nesmí měnit stav zápasu; před opuštěním skóre pouze vytvoříme záchranný snapshot.
@@ -26448,6 +26453,7 @@ function renderTournamentDetail(){
 
 function openMatchStatsCard(m,isCurrent=false){
     if(!m) return;
+    if(isCurrent)closeSavedStatsView();
     statsCardMatch=m;
     statsCardIsCurrent=isCurrent;
 
@@ -26494,11 +26500,64 @@ function openMatchStatsCard(m,isCurrent=false){
     }
   };
 
+  function closeSavedStatsView(){
+    if(!savedStatsView)return;
+    savedStatsView=null;
+    if(statsCardIsCurrent)return;
+    statsCardMatch=null;
+    $('matchStatsModal').classList.remove('show');
+    $('matchStatsModal').removeAttribute('aria-busy');
+    $('matchStatsResult').textContent='';
+    $('matchStatsBody').textContent='';
+  }
+  window.addEventListener('pagehide',closeSavedStatsView);
+
   window.showSavedMatchStats=function(id){
-    const m=data.matches.find(x=>x.id===id);
-    if(!m){ toast('Zápas nebyl nalezen.'); return; }
-    openMatchStatsCard(m,false);
+    if(statsCardIsCurrent)return;
+    if(savedStatsView&&savedStatsView.id===id&&savedStatsView.current())return savedStatsView.pending;
+    closeSavedStatsView();
+    // Explicit offline mode retains the local archive. Never use it to mask a denied cloud read.
+    if(!cloudAuthenticated&&!cloudUid){
+      const local=data.matches.find(m=>m.id===id);
+      if(!local){toast('Zápas nebyl nalezen.');return;}
+      openMatchStatsCard(local,false);
+      return;
+    }
+    if(!cloudAuthenticated||!cloudUid||!cloudEmailVerified){
+      toast('Pro zobrazení zápasu se přihlas ověřeným účtem.');
+      return;
+    }
+    const modal=$('matchStatsModal');
+    const view=secureMatchesLoader.detailRequest(id,()=>savedStatsView===view&&!statsCardIsCurrent&&modal.classList.contains('show'));
+    savedStatsView=view;
+    statsCardMatch=null;
+    $('matchStatsTitle').textContent='STATISTIKY ZÁPASU';
+    $('matchStatsResult').textContent='';
+    $('matchStatsBody').textContent='Načítám detail zápasu…';
+    $('matchStatsClose').textContent='ZAVŘÍT';
+    modal.setAttribute('aria-busy','true');
+    modal.classList.add('show');
+    view.pending=loadSavedStatsView(view);
+    return view.pending;
   };
+
+  async function loadSavedStatsView(view){
+    try{
+      const m=await view.read();
+      if(!view.current())return;
+      $('matchStatsModal').removeAttribute('aria-busy');
+      openMatchStatsCard(m,false);
+    }catch(error){
+      if(!view.current())return;
+      const code=error?.message;
+      closeSavedStatsView();
+      if(code==='MATCH_NOT_FOUND'||code==='MATCH_SECURE_404')toast('Zápas nebyl nalezen.');
+      else if(['NO_AUTH','MATCH_SECURE_401','MATCH_SECURE_403'].includes(code))toast('K tomuto zápasu nemáš přístup. Zkontroluj přihlášení.');
+      else toast('Detail zápasu se nepodařilo načíst. Zkus to znovu.');
+    }finally{
+      if(savedStatsView===view&&!view.current())closeSavedStatsView();
+    }
+  }
 
   $('matchStatsShare').onclick=()=>{
     if(statsCardMatch) shareMatchStats(statsCardMatch);
@@ -26522,6 +26581,7 @@ function openMatchStatsCard(m,isCurrent=false){
   };
 
   $('matchStatsClose').onclick=async()=>{
+    if(savedStatsView){closeSavedStatsView();return;}
     const operation=matchWriteOperation();
     try{
     $('matchStatsModal').classList.remove('show');

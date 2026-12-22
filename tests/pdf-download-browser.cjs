@@ -14,7 +14,13 @@ window.pdfTest={
  setup(m){data=defaultData();data.matches=[m];currentUserPlayerId='pdf-player';cloudAuthenticated=true;cloudUid='pdf-local';currentUserRole='player';
  data.players['pdf-player']={id:'pdf-player',name:'Dominik Test',firstName:'Dominik',lastName:'Test'};
  document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show'));showScreen('history');renderHistory();},
- details(){openMatchStatsCard(data.matches[0],false)},
+ async details(){
+   const archive=data.matches;
+   data.matches=[];
+   cloudEmailVerified=true;cloudIdToken='synthetic';cloudTokenExpiresAt=Date.now()+3600000;
+   try{await showSavedMatchStats(archive[0].id);}
+   finally{data.matches=archive;}
+ },
  club(){document.querySelectorAll('.modal.show').forEach(e=>e.classList.remove('show'));showScreen('stats')},
  personal(){showScreen('my-stats')},
  get exportData(){return pdfExportData},
@@ -26,8 +32,14 @@ assert.ok(html.includes('window.pdfTest='));
  const browser=await chromium.launch({channel:process.env.FC_BROWSER_CHANNEL||'chrome',headless:true});
  try{
  const context=await browser.newContext({acceptDownloads:true,serviceWorkers:'block'});let blocked=0;
+ const matchRequests=[];
  await context.route('**/*',async route=>{if(require('./helpers/federal-statistics.cjs').serve(route))return;
   const u=route.request().url();if(u==='https://pdf-isolated.local/')return route.fulfill({contentType:'text/html',body:html});
+  const url=new URL(u);
+  if(url.pathname.startsWith('/matches')){
+   matchRequests.push([route.request().method(),url.pathname]);
+   if(url.pathname==='/matches/'+fixture.id+'.json')return route.fulfill({json:fixture});
+  }
   const lib=Object.keys(libs).find(k=>u===('https://cdn.jsdelivr.net/npm/'+(k==='html2canvas.min.js'?'html2canvas@1.4.1/dist/':'jspdf@2.5.2/dist/')+k));
   if(lib)return route.fulfill({contentType:'application/javascript',body:libs[lib]});
   blocked++;return route.abort();
@@ -70,7 +82,10 @@ assert.ok(html.includes('window.pdfTest='));
  const repeated=await download(null,/^BC_Rybarna_.*\.pdf$/,'history-repeat');assert.ok(historyBytes.equals(repeated));
  await page.locator('#pdfExportClose').click();assert.equal(await page.locator('#pdfExportModal').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.querySelector('a[download]')===null),true);
+ const start=matchRequests.length;
  await page.evaluate(()=>pdfTest.details());await download('#matchStatsPdf',new RegExp('^'+expected.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'),'match-detail');await page.locator('#pdfExportClose').click();
+ assert.deepEqual(matchRequests.slice(start),[['GET','/matches/'+fixture.id+'.json']]);
+ await page.locator('#matchStatsClose').click();
  await page.evaluate(()=>pdfTest.club());await download('#statsPdfBtn',/^Poolcitadlo_statistiky_\d{4}-\d{2}-\d{2}\.pdf$/,'statistics');await page.locator('#pdfExportClose').click();
  await page.evaluate(()=>pdfTest.personal());await download('#myStatsPdfBtn',/^Poolcitadlo_moje_statistiky_Dominik_Test_\d{4}-\d{2}-\d{2}\.pdf$/,'my-statistics');
  await page.evaluate(()=>pdfShareMode='error');await page.locator('#pdfExportShare').click();await page.waitForFunction(()=>document.querySelector('#pdfExportStatus').textContent.includes('nepodařilo'));
