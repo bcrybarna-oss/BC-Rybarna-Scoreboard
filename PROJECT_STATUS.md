@@ -1,3 +1,13 @@
+# G5A – detail uloženého zápasu na vyžádání (Jaroslav, 22. 12. 2026)
+
+Aktuální verze: **v4.51.161** — kandidát ve větvi [`feat/g5a-match-detail-on-demand`](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/tree/feat/g5a-match-detail-on-demand) nad [main b5ba512](https://github.com/bcrybarna-oss/BC-Rybarna-Scoreboard/commit/b5ba512e8168ade97f84eff8534a979f729ecbfc) s v4.51.160 po PR #116. **Bez schválení neslučovat ani nenasazovat.** Stav živé verze se zde neověřoval.
+
+Přihlášený uživatel otevírá detail přes jeden GET podle ID. Opakované kliknutí při načítání sdílí požadavek. Offline režim a právě dokončovaný zápas dál používají místní data. V syntetickém testu vyvolalo 22 otevření 22 cílených GETů (10 028 B) bez čtení celé kolekce. Login a navigace dále čtou archiv, shodně s main 6 GETů / 5 120 B. Podrobnosti, omezení a návrh budoucích stránek po deseti jsou v [G5A](docs/g5a-match-detail.md).
+
+Lokální produkční sada má 1 061 úspěšných testů, žádné selhání a čtyři vynechané kontroly soukromých dat. Chromium potvrdilo shodu deseti typů detailu a čtyři PDF exporty. Experimentální sada nadále selhává ve dvou případech obnovy bez ověřené identity stejně jako na main. Živé Auth/Rules a fyzický iPhone neověřeny.
+
+Stávající databáze, Rules, historie, ELO, MatchCompletion a recovery zůstávají beze změny. Před případným vydáním ověřit aktuální main, verzi a souběh zejména s Dominikovými PR #109 a #117. Následují dřívější záznamy.
+
 CI repair PR116 (17.12.2026): přesně12 původních selhání reprodukováno FAIL→PASS;5 neúplných Storage/UI harnessů doplněno,7 source kontrol používá přesnou G2 reverzní výjimku a původní neměnné hashe. Produkční index/overlay/assets jsou bitově stejné jako a40af06, včetně0 serializací archivu a recovery. Cílené cache/recovery80 PASS/0 FAIL. GitHub úplná produkční/mobilní/streamová CI se ověří na novém commitu. Lokální plný běh Windows/CRLF nelze zaměnit za Linux CI; nesouvisející LF source kontrakty nebyly upravovány.
 
 Aktuální verze: **v4.51.160** — G2 draft, nenasazeno; produkce zůstává v4.51.159.
